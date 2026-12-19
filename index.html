@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Claudemir FIT">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,7 @@ input{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1p
 </style>
 </head>
 <body>
-<div id="splash"><div class="spx"><div class="orb"><svg class="anel" viewBox="0 0 200 200" aria-hidden="true"><circle class="a1" cx="100" cy="100" r="92"/><circle class="a2" cx="100" cy="100" r="80"/><circle class="a3" cx="100" cy="100" r="68"/></svg><i class="pt p1"></i><i class="pt p2"></i><i class="pt p3"></i><span class="spl" id="spl"><img src="icons/icon-192.png" alt=""></span></div><h1 class="spt" id="spt">Claudemir <em>FIT</em></h1><div class="spb"><i></i></div><small class="sps"><b id="spPct">0%</b> · <span id="spMsg">Preparando seus treinos…</span></small></div></div>
+<div id="splash"><div class="spx"><div class="orb"><svg class="anel" viewBox="0 0 200 200" aria-hidden="true"><circle class="a1" cx="100" cy="100" r="92"/><circle class="a2" cx="100" cy="100" r="80"/><circle class="a3" cx="100" cy="100" r="68"/></svg><i class="pt p1"></i><i class="pt p2"></i><i class="pt p3"></i><span class="spl" id="spl"><img src="icons/icon-192.png?v=2" alt=""></span></div><h1 class="spt" id="spt">Claudemir <em>FIT</em></h1><div class="spb"><i></i></div><small class="sps"><b id="spPct">0%</b> · <span id="spMsg">Preparando seus treinos…</span></small></div></div>
 <style>
 #splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(700px 420px at 0 0,rgba(18,140,90,.35),transparent 70%),radial-gradient(700px 420px at 100% 100%,rgba(26,63,156,.5),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 16px),#071D41;color:#fff;transition:opacity .4s .6s}
 #splash.sai{opacity:0}
@@ -71,18 +71,18 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
 <header id="topo">
  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
  <div class="wrap">
-  <div class="top"><div class="brand" id="brand"><span class="logo"><img src="icons/icon-192.png" alt=""></span><span><b>Claudemir <em>FIT</em></b><i>Treinos A · B · C · D</i></span></div><span class="sync" id="sync" hidden>…</span></div>
+  <div class="top"><div class="brand" id="brand"><span class="logo"><img src="icons/icon-192.png?v=2" alt=""></span><span><b>Claudemir <em>FIT</em></b><i>Treinos A · B · C · D</i></span></div><span class="sync" id="sync" hidden>…</span></div>
   <div class="aluno">
    <button class="av" id="hAv" aria-label="Abrir perfil"><span id="hAvI">C</span></button>
    <div class="alun"><small>Aluno</small><h1 id="hNome">Claudemir</h1><span class="imcc" id="hImcC">Complete seu perfil</span></div>
   </div>
-  <div class="mets"><div><b id="mIdade">–</b><span>idade</span></div><div><b id="mPeso">–</b><span>peso</span></div><div><b id="mAlt">–</b><span>altura</span></div><div class="mimc"><b id="mImc">–</b><span>IMC</span></div></div>
+  <div class="mets"><div><b id="mIdade">–</b><span>idade</span></div><div><b id="mPeso">–</b><span>peso</span></div><div><b id="mAlt">–</b><span>altura</span></div></div>
   <div class="stats"><div><b id="sMes">0</b><span>treinos no mês</span></div><div><b id="sSem">0</b><span>nesta semana</span></div><div><b id="sTot">0</b><span>no total</span></div></div>
  </div>
  <div class="tri"></div>
 </header>
 <div class="wrap" id="navw"><nav role="tablist"><button id="tTre" role="tab" aria-selected="true">Treinos</button><button id="tCal" role="tab" aria-selected="false">Calendário</button><button id="tPerf" role="tab" aria-selected="false">Perfil</button></nav></div>
-<div class="wrap" id="instw"><div class="instc" id="instc" hidden><span class="instl"><img src="icons/icon-192.png" alt=""></span><div><b>Instale o Claudemir FIT</b><small>Abre em tela cheia e funciona sem internet</small></div><button id="inst">Instalar</button><button id="instx" aria-label="Agora não">✕</button></div></div>
+<div class="wrap" id="instw"><div class="instc" id="instc" hidden><span class="instl"><img src="icons/icon-192.png?v=2" alt=""></span><div><b>Instale o Claudemir FIT</b><small>Abre em tela cheia e funciona sem internet</small></div><button id="inst">Instalar</button><button id="instx" aria-label="Agora não">✕</button></div></div>
 
 <style>
 #vTre{padding:18px 0 30px}
@@ -189,7 +189,6 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
    <label>Objetivo<select id="pObj"><option value="">—</option><option>Emagrecer</option><option>Ganhar massa</option><option>Definição</option><option>Condicionamento</option><option>Saúde e bem-estar</option></select></label>
   </div>
  </div>
- <div class="pcard imcbox" id="pImcBox"></div>
  <div class="pcard"><div class="peh"><b>Evolução do peso</b><button class="bkb pbt" id="pReg">Registrar peso de hoje</button></div><div id="pHist"></div></div>
 </section>
 <style>
@@ -982,15 +981,8 @@ function avatar(el,ini){if(perf.foto){el.style.backgroundImage=`url(${perf.foto}
 function pCab(){avatar($('hAv'),'hAvI');$('hNome').textContent=(perf.nome||'Claudemir').split(/\s+/).slice(0,2).join(' ');
  const i=idade(),p=num(perf.peso),a=altM(),m=imc(),cl=imcCl(m);
  $('mIdade').textContent=i?i+' anos':'–';$('mPeso').textContent=p?fmt(p,p%1?1:0)+' kg':'–';$('mAlt').textContent=a?fmt(a,2)+' m':'–';
- $('mImc').textContent=m?fmt(m):'–';$('mImc').parentNode.style.setProperty('--ic',cl?cl.c:'transparent');
- const hc=$('hImcC');hc.textContent=cl?cl.t:'Toque na foto e complete seu perfil';hc.style.setProperty('--ic',cl?cl.c:'rgba(255,255,255,.35)')}
-function pImcBox(){const m=imc(),cl=imcCl(m),a=altM(),box=$('pImcBox');
- if(!m){box.innerHTML='<b>IMC</b><p class="grp">Preencha altura e peso para calcular o seu IMC.</p>';return}
- const pos=Math.max(0,Math.min(100,(m-15)/(42-15)*100));const pi=18.5*a*a,pf=24.9*a*a;const meta=num(perf.meta),pe=num(perf.peso);
- box.innerHTML=`<div class="imct"><div><small>Seu IMC</small><b style="color:${cl.c}">${fmt(m)}</b></div><span class="imcl" style="--ic:${cl.c}">${cl.t}</span></div>
- <div class="imcs"><i style="left:${pos}%"></i></div><div class="imcsl"><span>18,5</span><span>25</span><span>30</span><span>35</span><span>40</span></div>
- <p class="grp">Faixa de peso considerada normal para ${fmt(a,2)} m: <b>${fmt(pi)} a ${fmt(pf)} kg</b>.${meta&&pe?` Meta: <b>${fmt(meta,meta%1?1:0)} kg</b> (${pe>meta?'faltam '+fmt(pe-meta)+' kg a perder':pe<meta?'faltam '+fmt(meta-pe)+' kg a ganhar':'meta atingida! 🎉'}).`:''}</p>
- <p class="grp" style="font-size:11.5px">O IMC é uma referência geral e não considera massa muscular. Para avaliação completa, consulte um profissional.</p>`}
+ const hc=$('hImcC');const ok=i&&p&&a;hc.hidden=!!ok;hc.textContent='Toque na foto e complete seu perfil';hc.style.setProperty('--ic','rgba(255,255,255,.35)')}
+function pImcBox(){}
 function pHist(){const l=perf.pesos.slice(-12);const el=$('pHist');
  if(!l.length){el.innerHTML='<p class="grp">Nenhum registro ainda. Registre o peso de tempos em tempos para ver a evolução.</p>';return}
  const vs=l.map(x=>x.kg),mn=Math.min(...vs),mx=Math.max(...vs),rg=mx-mn||1,W=300,H=70;
@@ -1149,6 +1141,11 @@ addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest
  .trh h2{font-size:18px!important}
  .grp{font-size:12px!important;margin-top:1px!important}
 }
+</style>
+<style>
+/* sem IMC: idade, peso e altura em três quadros iguais */
+.mets{grid-template-columns:repeat(3,1fr)!important}
+.imcc[hidden]{display:none!important}
 </style>
 </body>
 </html>
