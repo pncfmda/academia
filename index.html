@@ -839,9 +839,11 @@ function exHTML(L,e,i,ed){const un=isAer(e)?'min':'rep';const ok=e.s.length&&e.s
  <div class="ser"><button class="mini" data-a="mais">＋ Série</button><button class="mini" data-a="menos">− Série</button></div>
  ${(id=>id?`<div class="ytw"><div class="yt"><button class="ytb" data-a="play" data-id="${id}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)" aria-label="Assistir vídeo: ${esc(e.n)}"><span>▶</span></button></div><span class="ytl">Demonstração de até 20 s</span></div>`:`<a class="vid" href="${esc(busca(e))}" target="_blank" rel="noopener">▶ Procurar vídeo no YouTube</a>`)(vidId(e))}${ed?'':`<div class="trocaw"><button class="troca" data-a="trocar" aria-label="Trocar exercício">⇄ Trocar exercício</button></div>`}</div></div></div>`}
 
+const feitoHoje=()=>{const u=hist.length?hist[hist.length-1]:null;return u&&u.data===hoje()&&LET.includes(u.l)&&st.prox===LET[(LET.indexOf(u.l)+1)%LET.length]?u.l:null};
+const hojeL=()=>feitoHoje()||st.prox;
 function trHTML(L){const[f,t]=feitas(L);const and=st.and&&st.and.l===L;
- return `<article class="tr${st.prox===L?' prox':''}" style="--c:var(--${L})">
- <button class="trh" data-a="abrir" data-l="${L}"><span class="bad">${L}</span><span><h2>Treino ${L}${st.prox===L?'<span class="tag">Hoje</span>':''}${and?'<span class="tag and">Em andamento</span>':''}</h2><div class="grp">${grp(L)} · ${st.t[L].length} exercícios${f?` · ${f}/${t} séries`:''}</div></span><span class="seta">›</span></button>
+ return `<article class="tr${hojeL()===L?' prox':''}${feitoHoje()===L?' feito':''}" style="--c:var(--${L})">
+ <button class="trh" data-a="abrir" data-l="${L}"><span class="bad">${L}</span><span><h2>Treino ${L}${hojeL()===L?(feitoHoje()===L?'<span class="tag ok">✓ Feito hoje</span>':'<span class="tag">Hoje</span>'):''}${and?'<span class="tag and">Em andamento</span>':''}</h2><div class="grp">${grp(L)} · ${st.t[L].length} exercícios${f?` · ${f}/${t} séries`:''}</div></span><span class="seta">›</span></button>
  <div class="prog"><i style="width:${t?f/t*100:0}%"></i></div></article>`}
 
 function telaHTML(L){const[f,t]=feitas(L);const ed=editando.has(L);const nx=LET[(LET.indexOf(L)+1)%LET.length];
@@ -866,7 +868,7 @@ function criaTreino(src){const N=proxNova();if(!N)return;
  st.t[N]=src?JSON.parse(JSON.stringify(st.t[src])).map(e=>({...e,id:e.aq?e.id:Math.random().toString(36).slice(2,9),s:e.s.map(x=>({...x,f:false}))})):[];
  novoAb=false;garanteAQ();salvar();editando.add(N);location.hash=N;
  if(!src)setTimeout(()=>abreCat(N,-1),350);toast('Treino '+N+' criado')}
-function render(){const ord=[...LET.slice(LET.indexOf(st.prox)),...LET.slice(0,LET.indexOf(st.prox))];$('vTre').innerHTML=ord.map(trHTML).join('')+novoHTML();cab();
+function render(){const H=hojeL();const ord=[...LET.slice(LET.indexOf(H)),...LET.slice(0,LET.indexOf(H))];$('vTre').innerHTML=ord.map(trHTML).join('')+novoHTML();cab();
  const bs=$('brSub');if(bs)bs.textContent='Treinos '+LET.join(' · ');const lg=$('legT');if(lg)lg.innerHTML=LET.map(l=>`<span style="--c:var(--${l})">Treino ${l}</span>`).join('')}
 function rTr(L){if(cur===L)$('vEx').innerHTML=telaHTML(L);cab()}
 function atProg(L){const[f,t]=feitas(L);const o=$('vEx');o.querySelector('.prog i').style.width=(t?f/t*100:0)+'%';o.querySelector('.cnt').textContent=f+'/'+t}
@@ -977,6 +979,7 @@ function det(){const ss=hist.filter(h=>h.data===diaSel);
   return `<div class="sess" style="--c:var(--${s.l})"><h3>Treino ${esc(s.l)}</h3><div class="grp">${s.ini?esc(s.ini)+' às ':'Finalizado às '}${esc(s.fim)} · ${f}/${t} séries feitas</div><ul>${s.ex.map(e=>`<li><span>${esc(e.n)}</span><span>${e.s.map(x=>`${esc(x.r)}×${esc(x.k)}kg${x.f?'':'*'}`).join(' · ')}</span></li>`).join('')}</ul><div class="sessa"><button class="apg${apgId===s.id?' conf':''}" data-id="${esc(s.id)}">${apgId===s.id?'Toque de novo para apagar':'🗑 Apagar este registro'}</button></div></div>`}).join('')+'<p class="grp">* série não marcada como feita</p>':'<div class="vazio">Nenhum treino gravado neste dia.</div>')}
 $('grid').addEventListener('click',ev=>{const b=ev.target.closest('.dia[data-d]');if(!b)return;diaSel=b.dataset.d;cal()});
 let apgId=null;
+{let dAtual=hoje();setInterval(()=>{if(hoje()!==dAtual){dAtual=hoje();if(!cur)render()}},60000)}
 $('det').addEventListener('click',async ev=>{const b=ev.target.closest('.apg');if(!b)return;const id=b.dataset.id;
  if(apgId!==id){apgId=id;det();return}
  apgId=null;const i=hist.findIndex(h=>h.id===id);if(i<0){det();return}const r=hist[i];const ultimo=i===hist.length-1;
@@ -1209,6 +1212,14 @@ addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest
 .sessa{display:flex;justify-content:flex-end;margin-top:10px}
 .apg{min-height:36px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid #f3c3be;color:#b42318;font-weight:700;font-size:13.5px;box-shadow:none}
 .apg.conf{background:#b42318;color:#fff;border-color:#b42318}
+</style>
+<style>
+/* treino feito hoje: fica marcado até a meia-noite */
+.tr.prox.feito{outline-color:#16a34a!important}
+.tr.prox.feito .trh{box-shadow:inset 6px 0 0 #16a34a!important}
+.tr.prox.feito .bad::after{animation:none!important;display:none}
+.tag.ok{background:#16a34a!important;color:#fff!important}
+.tag.ok::before{display:none!important}
 </style>
 </body>
 </html>
