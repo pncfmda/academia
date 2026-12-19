@@ -72,12 +72,17 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
  <div class="wrap">
   <div class="top"><div class="brand" id="brand"><span class="logo"><img src="icons/icon-192.png" alt=""></span><span><b>Claudemir <em>FIT</em></b><i>Treinos A · B · C · D</i></span></div><span class="sync" id="sync" hidden>…</span></div>
-  <div class="hoje"><div class="letra" id="hLetra">A</div><div><h1 id="hTit">Treino A</h1><p id="hSub">Próximo treino da sequência</p></div></div>
+  <div class="aluno">
+   <button class="av" id="hAv" aria-label="Abrir perfil"><span id="hAvI">C</span></button>
+   <div class="alun"><small>Aluno</small><h1 id="hNome">Claudemir</h1><span class="imcc" id="hImcC">Complete seu perfil</span></div>
+   <button class="hojep" id="hHoje" aria-label="Abrir treino do dia"><span class="hl" id="hLetra">A</span><span><small id="hSub">Treino de hoje</small><b id="hTit">Treino A</b></span><i>›</i></button>
+  </div>
+  <div class="mets"><div><b id="mIdade">–</b><span>idade</span></div><div><b id="mPeso">–</b><span>peso</span></div><div><b id="mAlt">–</b><span>altura</span></div><div class="mimc"><b id="mImc">–</b><span>IMC</span></div></div>
   <div class="stats"><div><b id="sMes">0</b><span>treinos no mês</span></div><div><b id="sSem">0</b><span>nesta semana</span></div><div><b id="sTot">0</b><span>no total</span></div></div>
  </div>
  <div class="tri"></div>
 </header>
-<div class="wrap" id="navw"><nav role="tablist"><button id="tTre" role="tab" aria-selected="true">Treinos</button><button id="tCal" role="tab" aria-selected="false">Calendário</button></nav></div>
+<div class="wrap" id="navw"><nav role="tablist"><button id="tTre" role="tab" aria-selected="true">Treinos</button><button id="tCal" role="tab" aria-selected="false">Calendário</button><button id="tPerf" role="tab" aria-selected="false">Perfil</button></nav></div>
 <div class="wrap" id="instw"><div class="instc" id="instc" hidden><span class="instl"><img src="icons/icon-192.png" alt=""></span><div><b>Instale o Claudemir FIT</b><small>Abre em tela cheia e funciona sem internet</small></div><button id="inst">Instalar</button><button id="instx" aria-label="Agora não">✕</button></div></div>
 
 <style>
@@ -170,6 +175,23 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
   <div class="bkp" id="bkP" hidden><div class="bkbar"><i id="bkBar"></i></div><small id="bkPt">Preparando…</small></div>
   <div class="bkok" id="bkOk" hidden></div>
  </div>
+</section>
+<section id="vPerf" class="wrap" style="display:none">
+ <div class="pcard">
+  <div class="pfoto"><label class="pav" id="pAv" for="pFile"><span id="pAvI">C</span><em>📷</em></label><input type="file" id="pFile" accept="image/*" hidden>
+   <div><b>Foto do perfil</b><small>Toque na foto para trocar</small><button class="mini" id="pFotoX" hidden>Remover foto</button></div></div>
+  <div class="pform">
+   <label class="full">Nome<input id="pNome" autocomplete="name" placeholder="Seu nome"></label>
+   <label>Nascimento<input id="pNasc" type="date"></label>
+   <label>Sexo<select id="pSexo"><option value="">—</option><option value="M">Masculino</option><option value="F">Feminino</option></select></label>
+   <label>Altura (cm)<input id="pAlt" inputmode="decimal" placeholder="175"></label>
+   <label>Peso (kg)<input id="pPeso" inputmode="decimal" placeholder="80"></label>
+   <label>Meta de peso (kg)<input id="pMeta" inputmode="decimal" placeholder="75"></label>
+   <label>Objetivo<select id="pObj"><option value="">—</option><option>Emagrecer</option><option>Ganhar massa</option><option>Definição</option><option>Condicionamento</option><option>Saúde e bem-estar</option></select></label>
+  </div>
+ </div>
+ <div class="pcard imcbox" id="pImcBox"></div>
+ <div class="pcard"><div class="peh"><b>Evolução do peso</b><button class="bkb pbt" id="pReg">Registrar peso de hoje</button></div><div id="pHist"></div></div>
 </section>
 <style>
 #vEx{display:none;padding-bottom:120px}
@@ -672,6 +694,61 @@ header::before{content:"";position:absolute;inset:-50% -20%;background:linear-gr
 .brand .logo{width:60px;height:60px;border-radius:17px}
 .brand b{font-size:28px;letter-spacing:-.015em}
 .brand i{font-size:14px;margin-top:4px}
+
+/* ===== cabeçalho com aluno ===== */
+.aluno{display:flex;align-items:center;gap:12px;margin-top:18px}
+.av,.pav{flex:none;width:62px;height:62px;border-radius:50%;padding:0;display:grid;place-items:center;font:800 22px "Source Sans 3",sans-serif;color:#fff;
+ background:linear-gradient(135deg,#2a6fd6,#168821) center/cover no-repeat;border:3px solid rgba(255,255,255,.9);box-shadow:0 10px 24px -8px rgba(0,0,0,.6),0 0 0 4px rgba(52,211,153,.25);cursor:pointer;position:relative}
+.av.tem span,.pav.tem span{display:none}
+.alun{min-width:0;flex:1}
+.alun small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.alun h1{font:800 22px/1.1 "Source Sans 3",sans-serif;color:#fff;background:none;-webkit-background-clip:initial;background-clip:initial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.imcc{display:inline-flex;align-items:center;gap:6px;margin-top:5px;font-size:11.5px;font-weight:700;padding:2px 9px 2px 7px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.imcc::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ic);box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.hojep{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;min-height:0;border-radius:16px;color:#fff;text-align:left;
+ background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);box-shadow:none}
+.hojep .hl{width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;font:900 19px "Source Sans 3",sans-serif;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.hojep small{display:block;font-size:10px;opacity:.75;white-space:nowrap}
+.hojep b{display:block;font-size:14px;line-height:1.1}
+.hojep i{font-style:normal;font-size:20px;opacity:.8;margin-left:2px}
+.mets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.mets div{border-radius:14px;padding:8px 6px;text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.mets b{display:block;font:800 16px/1.15 "Source Sans 3",sans-serif;white-space:nowrap}
+.mets span{font-size:11px;opacity:.75}
+.mets .mimc{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.06));box-shadow:inset 0 -3px 0 var(--ic,transparent)}
+.stats{margin-top:8px;gap:8px}
+.stats div{padding:6px 10px;border-radius:12px;display:flex;align-items:baseline;gap:6px}
+.stats b{font-size:16px!important;display:inline}
+.stats span{font-size:11px}
+/* ===== página de perfil ===== */
+#vPerf{padding:18px 0 40px}
+.pcard{background:linear-gradient(180deg,#fff,#FBFCFF);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:16px;margin-bottom:14px}
+.pfoto{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.pfoto b{display:block;font-size:16px}.pfoto small{display:block;color:var(--mut);font-size:12.5px;margin:2px 0 6px}
+.pav{width:92px;height:92px;font-size:32px;border-color:#fff;box-shadow:0 12px 26px -10px rgba(12,45,99,.6),0 0 0 4px #DCEBFF}
+.pav em{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;background:linear-gradient(135deg,#1351B4,#168821);border:2px solid #fff}
+.pform{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pform label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mut)}
+.pform label.full{grid-column:1/-1}
+.pform input,.pform select{font:600 16px "Source Sans 3",sans-serif;color:var(--ink);background:#F4F7FC;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%;text-align:left}
+.pform input:focus,.pform select:focus{outline:2px solid #2a6fd6;background:#fff}
+.imct{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.imct small{display:block;color:var(--mut);font-size:12px;font-weight:700}
+.imct b{font:900 38px/1 "Source Sans 3",sans-serif}
+.imcl{font-size:13px;font-weight:800;color:#fff;background:var(--ic);padding:5px 12px;border-radius:99px;box-shadow:0 6px 14px -6px var(--ic)}
+.imcs{position:relative;height:12px;border-radius:99px;margin:16px 0 4px;background:linear-gradient(90deg,#2a6fd6 0 13%,#168821 13% 37%,#e0b100 37% 55.5%,#e8710a 55.5% 74%,#d9480f 74% 92.5%,#c92a2a 92.5%)}
+.imcs i{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #0B1F3A;transform:translate(-50%,-50%);box-shadow:0 4px 10px rgba(0,0,0,.3);transition:left .6s cubic-bezier(.2,.8,.2,1)}
+.imcsl{display:grid;grid-template-columns:13% 24% 18.5% 18.5% 18.5% 1fr;font-size:10.5px;color:var(--mut)}
+.imcsl span{text-align:right;transform:translateX(50%)}
+.imcbox p{margin:10px 0 0}
+.peh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.pbt{width:auto!important;padding:8px 14px!important;font-size:13px!important;min-height:0!important;color:#fff!important;background:linear-gradient(135deg,#1351B4,#168821)!important}
+.pspark{width:100%;height:80px;display:block}
+.plist{list-style:none;padding:0;margin:8px 0 0}
+.plist li{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid var(--line);font-size:14px}
+.plist li span{flex:1;color:var(--mut)}
+.pdel{min-height:0;width:28px;height:28px;padding:0;border-radius:50%;background:#F1F4FA;color:var(--mut);font-size:12px;box-shadow:none}
+@media (max-width:370px){.hojep small{display:none}.mets b{font-size:14px}}
 /* exercício recolhível */
 .exh[data-a=tog]{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;padding-right:22px}
 .exseta{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:20px;color:var(--mut);transition:transform .3s;line-height:1}
@@ -746,7 +823,7 @@ function feitas(L){let f=0,t=0;st.t[L].forEach(e=>e.s.forEach(s=>{t++;if(s.f)f++
 
 function cab(){const L=st.prox;$('hLetra').textContent=L;$('hLetra').style.color=`var(--${L})`;$('hTit').textContent='Treino '+L;
  const ult=hist.length?hist[hist.length-1]:null;
- $('hSub').textContent=st.and&&st.and.l===L?'Em andamento agora':ult&&ult.data===hoje()?`Treino ${ult.l} feito hoje · este fica para amanhã`:'Seu treino de hoje';
+ $('hSub').textContent=st.and&&st.and.l===L?'Em andamento':ult&&ult.data===hoje()?'Próximo (amanhã)':'Treino de hoje';
  const d=new Date(),mes=dstr(d).slice(0,7);const ini=new Date(d);ini.setDate(d.getDate()-((d.getDay()+6)%7));const ini_s=dstr(ini);
  $('sMes').textContent=hist.filter(h=>h.data.startsWith(mes)).length;$('sSem').textContent=hist.filter(h=>h.data>=ini_s).length;$('sTot').textContent=hist.length}
 
@@ -785,7 +862,7 @@ function render(){const ord=[...LET.slice(LET.indexOf(st.prox)),...LET.slice(0,L
 function rTr(L){if(cur===L)$('vEx').innerHTML=telaHTML(L);cab()}
 function atProg(L){const[f,t]=feitas(L);const o=$('vEx');o.querySelector('.prog i').style.width=(t?f/t*100:0)+'%';o.querySelector('.cnt').textContent=f+'/'+t}
 function mostrar(L){if(L!==cur)aberto.clear();cur=L;confirmando=null;const tela=!!L;
- for(const id of['topo','navw','instw','vTre','vCal'])$(id).style.display=tela?'none':'';
+ for(const id of['topo','navw','instw','vTre','vCal','vPerf'])$(id).style.display=tela?'none':'';
  if(!tela){aba(false)}
  $('vEx').style.display=tela?'block':'none';
  if(tela){$('vEx').innerHTML=telaHTML(L)}else{$('vEx').innerHTML='';render()}
@@ -886,15 +963,68 @@ function det(){const ss=hist.filter(h=>h.data===diaSel);
 $('grid').addEventListener('click',ev=>{const b=ev.target.closest('.dia[data-d]');if(!b)return;diaSel=b.dataset.d;cal()});
 $('mAnt').onclick=()=>{mesVer.setMonth(mesVer.getMonth()-1);cal()};$('mPro').onclick=()=>{mesVer.setMonth(mesVer.getMonth()+1);cal()};
 
-function aba(c){$('vTre').style.display=c?'none':'block';$('vCal').style.display=c?'block':'none';$('tTre').setAttribute('aria-selected',!c);$('tCal').setAttribute('aria-selected',c);if(c){cal()}}
-$('tTre').onclick=()=>aba(false);$('tCal').onclick=()=>aba(true);
+function aba(c){const v=c===true?'cal':c||'tre';$('vTre').style.display=v==='tre'?'block':'none';$('vCal').style.display=v==='cal'?'block':'none';$('vPerf').style.display=v==='perf'?'block':'none';$('tTre').setAttribute('aria-selected',v==='tre');$('tCal').setAttribute('aria-selected',v==='cal');$('tPerf').setAttribute('aria-selected',v==='perf');if(v==='cal')cal();if(v==='perf')pTela()}
+$('tTre').onclick=()=>aba('tre');$('tCal').onclick=()=>aba('cal');$('tPerf').onclick=()=>aba('perf');
+$('hAv').onclick=()=>{aba('perf');$('navw').scrollIntoView({behavior:'smooth'})};$('hHoje').onclick=()=>{location.hash=st.prox};
+
+/* ===== Perfil do aluno ===== */
+const PK='fitPerfil';
+let perf=(()=>{try{return JSON.parse(localStorage.getItem(PK))||{}}catch(e){return {}}})();
+if(!perf.nome)perf.nome='Claudemir';if(!perf.pesos)perf.pesos=[];
+function pSalva(){try{localStorage.setItem(PK,JSON.stringify(perf))}catch(e){toast('Não consegui salvar: a foto pode ser grande demais')}}
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)&&n>0?n:null};
+function idade(){if(!perf.nasc)return null;const n=new Date(perf.nasc+'T12:00'),d=new Date();let a=d.getFullYear()-n.getFullYear();if(d.getMonth()<n.getMonth()||(d.getMonth()===n.getMonth()&&d.getDate()<n.getDate()))a--;return a>0&&a<120?a:null}
+function altM(){const a=num(perf.alt);if(!a)return null;return a>3?a/100:a}
+function imc(){const p=num(perf.peso),a=altM();return p&&a?p/(a*a):null}
+function imcCl(v){if(v==null)return null;
+ if(v<18.5)return {t:'Abaixo do peso',c:'#2a6fd6'};if(v<25)return {t:'Peso normal',c:'#168821'};if(v<30)return {t:'Sobrepeso',c:'#d99a00'};
+ if(v<35)return {t:'Obesidade grau I',c:'#e8710a'};if(v<40)return {t:'Obesidade grau II',c:'#d9480f'};return {t:'Obesidade grau III',c:'#c92a2a'}}
+const fmt=(v,d=1)=>v==null?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const inic=()=>(perf.nome||'C').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+function avatar(el,ini){if(perf.foto){el.style.backgroundImage=`url(${perf.foto})`;el.classList.add('tem')}else{el.style.backgroundImage='';el.classList.remove('tem')}$(ini).textContent=inic()}
+function pCab(){avatar($('hAv'),'hAvI');$('hNome').textContent=(perf.nome||'Claudemir').split(/\s+/).slice(0,2).join(' ');
+ const i=idade(),p=num(perf.peso),a=altM(),m=imc(),cl=imcCl(m);
+ $('mIdade').textContent=i?i+' anos':'–';$('mPeso').textContent=p?fmt(p,p%1?1:0)+' kg':'–';$('mAlt').textContent=a?fmt(a,2)+' m':'–';
+ $('mImc').textContent=m?fmt(m):'–';$('mImc').parentNode.style.setProperty('--ic',cl?cl.c:'transparent');
+ const hc=$('hImcC');hc.textContent=cl?cl.t:'Toque na foto e complete seu perfil';hc.style.setProperty('--ic',cl?cl.c:'rgba(255,255,255,.35)')}
+function pImcBox(){const m=imc(),cl=imcCl(m),a=altM(),box=$('pImcBox');
+ if(!m){box.innerHTML='<b>IMC</b><p class="grp">Preencha altura e peso para calcular o seu IMC.</p>';return}
+ const pos=Math.max(0,Math.min(100,(m-15)/(42-15)*100));const pi=18.5*a*a,pf=24.9*a*a;const meta=num(perf.meta),pe=num(perf.peso);
+ box.innerHTML=`<div class="imct"><div><small>Seu IMC</small><b style="color:${cl.c}">${fmt(m)}</b></div><span class="imcl" style="--ic:${cl.c}">${cl.t}</span></div>
+ <div class="imcs"><i style="left:${pos}%"></i></div><div class="imcsl"><span>18,5</span><span>25</span><span>30</span><span>35</span><span>40</span></div>
+ <p class="grp">Faixa de peso considerada normal para ${fmt(a,2)} m: <b>${fmt(pi)} a ${fmt(pf)} kg</b>.${meta&&pe?` Meta: <b>${fmt(meta,meta%1?1:0)} kg</b> (${pe>meta?'faltam '+fmt(pe-meta)+' kg a perder':pe<meta?'faltam '+fmt(meta-pe)+' kg a ganhar':'meta atingida! 🎉'}).`:''}</p>
+ <p class="grp" style="font-size:11.5px">O IMC é uma referência geral e não considera massa muscular. Para avaliação completa, consulte um profissional.</p>`}
+function pHist(){const l=perf.pesos.slice(-12);const el=$('pHist');
+ if(!l.length){el.innerHTML='<p class="grp">Nenhum registro ainda. Registre o peso de tempos em tempos para ver a evolução.</p>';return}
+ const vs=l.map(x=>x.kg),mn=Math.min(...vs),mx=Math.max(...vs),rg=mx-mn||1,W=300,H=70;
+ const pts=l.map((x,i)=>[l.length>1?i/(l.length-1)*W:W/2,H-8-(x.kg-mn)/rg*(H-16)]);
+ const dif=l.length>1?l[l.length-1].kg-l[0].kg:0;
+ el.innerHTML=`<svg class="pspark" viewBox="-6 0 ${W+12} ${H}" preserveAspectRatio="none"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#1351B4"/><stop offset="1" stop-color="#168821"/></linearGradient></defs><polyline fill="none" stroke="url(#pg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(p=>p.join(',')).join(' ')}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#fff" stroke="#1351B4" stroke-width="2"/>`).join('')}</svg>
+ ${l.length>1?`<p class="grp">Variação no período: <b style="color:${dif<=0?'#168821':'#1351B4'}">${dif>0?'+':''}${fmt(dif)} kg</b></p>`:''}
+ <ul class="plist">${l.slice().reverse().map((x,i)=>`<li><span>${new Date(x.d+'T12:00').toLocaleDateString('pt-BR')}</span><b>${fmt(x.kg)} kg</b><button class="pdel" data-d="${x.d}" aria-label="Apagar registro">✕</button></li>`).join('')}</ul>`}
+function pTela(){$('pNome').value=perf.nome||'';$('pNasc').value=perf.nasc||'';$('pSexo').value=perf.sexo||'';$('pAlt').value=perf.alt||'';$('pPeso').value=perf.peso||'';$('pMeta').value=perf.meta||'';$('pObj').value=perf.obj||'';
+ avatar($('pAv'),'pAvI');$('pFotoX').hidden=!perf.foto;pImcBox();pHist()}
+const PCAMPOS={pNome:'nome',pNasc:'nasc',pSexo:'sexo',pAlt:'alt',pPeso:'peso',pMeta:'meta',pObj:'obj'};
+$('vPerf').addEventListener('input',ev=>{const k=PCAMPOS[ev.target.id];if(!k)return;perf[k]=ev.target.value.trim();pSalva();pCab();pImcBox();if(k==='nome')$('pAvI').textContent=inic()});
+$('vPerf').addEventListener('change',ev=>{if(PCAMPOS[ev.target.id])toast('✓ Perfil salvo')});
+$('pFile').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)return;const img=new Image();const u=URL.createObjectURL(f);
+ img.onload=()=>{const s=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=320;
+  c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,320,320);URL.revokeObjectURL(u);
+  perf.foto=c.toDataURL('image/jpeg',.82);pSalva();pTela();pCab();toast('✓ Foto atualizada')};
+ img.onerror=()=>toast('Não consegui abrir essa imagem');img.src=u;ev.target.value=''});
+$('pFotoX').onclick=()=>{delete perf.foto;pSalva();pTela();pCab()};
+$('pReg').onclick=()=>{const p=num(perf.peso);if(!p){toast('Informe o peso primeiro');$('pPeso').focus();return}
+ const d=hoje();perf.pesos=perf.pesos.filter(x=>x.d!==d);perf.pesos.push({d,kg:p});perf.pesos.sort((a,b)=>a.d<b.d?-1:1);pSalva();pHist();toast('✓ Peso de hoje registrado')};
+$('pHist').addEventListener('click',ev=>{const b=ev.target.closest('.pdel');if(!b)return;perf.pesos=perf.pesos.filter(x=>x.d!==b.dataset.d);pSalva();pHist()});
+pCab();
+
 
 const BKK='fitBackup';const bkCfg=()=>{try{return JSON.parse(localStorage.getItem(BKK))||{}}catch(e){return {}}};const bkSet=o=>{try{localStorage.setItem(BKK,JSON.stringify({...bkCfg(),...o}))}catch(e){}};
 function bkTela(){const c=bkCfg();const ok=!!c.url;$('bkCfg').hidden=ok;$('bkAcoes').hidden=!ok;
  $('bkSt').textContent=c.ultimo?'Último: '+new Date(c.ultimo).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'Nenhum backup ainda'}
 function bkProg(pct,txt){$('bkP').hidden=false;$('bkBar').style.width=pct+'%';$('bkPt').textContent=txt}
 function bkFim(ok,txt){setTimeout(()=>{$('bkP').hidden=true;const o=$('bkOk');o.hidden=false;o.className='bkok'+(ok?'':' erro');o.innerHTML=(ok?'✓ ':'⚠️ ')+txt;bkTela()},100)}
-async function bkEnvia(silencioso){const c=bkCfg();if(!c.url)return false;if(!silencioso)$('bkFaz').disabled=true;setTimeout(()=>$('bkFaz').disabled=false,2500);const dados={app:'Claudemir FIT',versao:1,em:new Date().toISOString(),t:st.t,prox:st.prox,hist};
+async function bkEnvia(silencioso){const c=bkCfg();if(!c.url)return false;if(!silencioso)$('bkFaz').disabled=true;setTimeout(()=>$('bkFaz').disabled=false,2500);const dados={app:'Claudemir FIT',versao:1,em:new Date().toISOString(),t:st.t,prox:st.prox,hist,perfil:perf};
  const txt=JSON.stringify(dados);if(!silencioso){$('bkOk').hidden=true;bkProg(15,'Preparando…')}
  try{if(!silencioso)bkProg(55,'Enviando…');
   const r=await fetch(c.url.split('?')[0],{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:c.k,dados})});
