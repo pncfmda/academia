@@ -542,9 +542,6 @@ input:focus{background:#fff;border-color:var(--c,#2a6fd6);box-shadow:0 0 0 4px c
 .fbar[style*="--C"] .fin{color:#3A2A00}
 .conf{background:#FFF8DB;border-color:#F2C200;color:var(--ink)}
 /* versículo */
-.vers{background:radial-gradient(260px 140px at 100% 0,rgba(255,205,7,.28),transparent 70%),linear-gradient(150deg,#FFFDF3,#FFF6D6);border:1px solid #F5D66B;box-shadow:0 12px 28px -16px rgba(226,170,0,.6)}
-.vers blockquote{color:#0C2D63}.vers figcaption{color:#9A6A00}
-.versk{background:#0C2D63;color:#FFCD07}
 /* calendário e histórico */
 .dia{background:#F3F6FB;color:var(--ink);border:1px solid transparent}
 .dia:hover{border-color:#C9D7EE;background:#fff}
@@ -623,6 +620,32 @@ header::before{content:"";position:absolute;inset:-50% -20%;background:linear-gr
 .tr.prox .seta{animation:aponta 1.4s ease-in-out infinite}
 @keyframes aponta{50%{transform:translateX(5px)}}
 
+
+/* ===== Palavra do dia (versão profissional) ===== */
+.vers{position:relative;margin:16px 0 6px;padding:26px 22px 22px;border-radius:24px;text-align:center;overflow:hidden;isolation:isolate;
+ background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#1351B4,#168821 45%,#FFCD07) border-box;border:1.5px solid transparent;
+ box-shadow:0 18px 40px -22px rgba(12,45,99,.55),0 2px 6px rgba(12,45,99,.06);animation:vEntra .7s cubic-bezier(.2,.8,.2,1) both}
+.vers::before{content:"";position:absolute;inset:0;z-index:-1;width:auto;background:
+ radial-gradient(220px 140px at 0% 0%,rgba(19,81,180,.10),transparent 70%),
+ radial-gradient(220px 140px at 100% 100%,rgba(255,205,7,.16),transparent 70%),
+ radial-gradient(160px 90px at 100% 0%,rgba(22,136,33,.08),transparent 70%)}
+.vers::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-18deg);animation:vBrilho 5.5s ease-in-out 1s infinite}
+.versk{display:inline-flex;align-items:center;gap:10px;background:none;color:#1351B4;padding:0;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.versk::before,.versk::after{content:"";width:28px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#1351B4)}
+.versk::after{background:linear-gradient(90deg,#1351B4,transparent)}
+.vers .vq{display:block;height:34px;margin:8px auto -6px;font:700 64px/1 Georgia,"Times New Roman",serif;background:linear-gradient(135deg,#1351B4,#168821);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;animation:vPulsa 4s ease-in-out infinite}
+.vers blockquote{margin:10px auto 14px;max-width:30ch;font:italic 600 21px/1.38 Georgia,"Times New Roman",serif;color:#0B1F3A;letter-spacing:-.005em;text-wrap:balance}
+.vers blockquote .w{display:inline-block;opacity:0;transform:translateY(8px);filter:blur(3px);animation:vPal .55s cubic-bezier(.2,.8,.2,1) forwards}
+.vers figcaption{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#0C2D63;background:linear-gradient(135deg,#EEF4FF,#FFF8DB);border:1px solid #DCE6F7;padding:5px 14px;border-radius:99px;box-shadow:0 4px 12px -8px rgba(12,45,99,.5);animation:vSobe .6s .9s both}
+.vers figcaption small{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#168821}
+.vers .vbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#1351B4,#168821,#FFCD07,#1351B4);background-size:300% 100%;animation:vFlui 6s linear infinite}
+@keyframes vEntra{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes vBrilho{0%,70%{left:-60%}100%{left:130%}}
+@keyframes vPulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes vPal{to{opacity:1;transform:none;filter:none}}
+@keyframes vSobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes vFlui{to{background-position:300% 0}}
+@media (prefers-reduced-motion:reduce){.vers,.vers::after,.vers .vq,.vers blockquote .w,.vers figcaption,.vers .vbar{animation:none!important;opacity:1;transform:none;filter:none}}
 /* exercício recolhível */
 .exh[data-a=tog]{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;padding-right:22px}
 .exseta{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:20px;color:var(--mut);transition:transform .3s;line-height:1}
@@ -724,7 +747,7 @@ function trHTML(L){const[f,t]=feitas(L);const and=st.and&&st.and.l===L;
 function telaHTML(L){const[f,t]=feitas(L);const ed=editando.has(L);const nx=LET[(LET.indexOf(L)+1)%4];
  return `<div class="tbar" style="--c:var(--${L})"><div class="wrap"><button class="volt" data-a="voltar" aria-label="Voltar para a lista de treinos">← Voltar</button><div><h2>Treino ${L}</h2><div class="tsub">${GRUPOS[L]} · <span class="cnt">${f}/${t}</span> séries</div></div></div></div>
  <div class="prog" style="--c:var(--${L})"><i style="width:${t?f/t*100:0}%"></i></div>
- <div class="wrap tela" style="--c:var(--${L})">${(v=>`<figure class="vers"><span class="versk">Palavra do dia</span><blockquote>“${esc(v[0])}”</blockquote><figcaption>${esc(v[1])} · ACF</figcaption></figure>`)(versDia())}${st.t[L].map((e,i)=>exHTML(L,e,i,ed)).join('')}
+ <div class="wrap tela" style="--c:var(--${L})">${(v=>`<figure class="vers"><span class="versk">Palavra do dia</span><span class="vq" aria-hidden="true">“</span><blockquote>${esc(v[0]).split(' ').map((w,k)=>`<span class="w" style="animation-delay:${.25+k*.06}s">${w}</span>`).join(' ')}</blockquote><figcaption>${esc(v[1])} <small>ACF</small></figcaption><span class="vbar" aria-hidden="true"></span></figure>`)(versDia())}${st.t[L].map((e,i)=>exHTML(L,e,i,ed)).join('')}
  ${ed?`<div class="ser"><button class="mini" data-a="add" data-l="${L}">＋ Adicionar exercício</button></div>`:''}
  <div class="acoes"><button class="sec" data-a="ed" data-l="${L}">${ed?'Concluir edição':'Editar exercícios'}</button>${st.prox!==L?`<button class="sec" data-a="hj" data-l="${L}">Fazer este hoje</button>`:''}${f?`<button class="sec" data-a="lim" data-l="${L}">Limpar checks</button>`:''}</div>
  ${confirmando===L?`<div class="conf" id="conf"><p>Finalizar o Treino ${L} com <b>${f} de ${t}</b> séries feitas? Ele será gravado no calendário de hoje e o próximo passa a ser o Treino ${nx}.</p><div class="ser"><button class="fin" data-a="ok" data-l="${L}">Sim, finalizar</button><button class="sec" data-a="nao">Cancelar</button></div></div>`:''}
