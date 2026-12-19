@@ -71,7 +71,7 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
 <header id="topo">
  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
  <div class="wrap">
-  <div class="top"><div class="brand" id="brand"><span class="logo"><img src="icons/icon-192.png?v=2" alt=""></span><span><b>Claudemir <em>FIT</em></b><i>Treinos A · B · C · D</i></span></div><span class="sync" id="sync" hidden>…</span></div>
+  <div class="top"><div class="brand" id="brand"><span class="logo"><img src="icons/icon-192.png?v=2" alt=""></span><span><b>Claudemir <em>FIT</em></b><i id="brSub">Treinos A · B · C · D</i></span></div><span class="sync" id="sync" hidden>…</span></div>
   <div class="aluno">
    <button class="av" id="hAv" aria-label="Abrir perfil"><span id="hAvI">C</span></button>
    <div class="alun"><small>Aluno</small><h1 id="hNome">Claudemir</h1><span class="imcc" id="hImcC">Complete seu perfil</span></div>
@@ -164,7 +164,7 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
  <div class="cal">
   <div class="calh"><button id="mAnt" aria-label="Mês anterior">‹</button><h2 id="mTit">Mês</h2><button id="mPro" aria-label="Próximo mês">›</button></div>
   <div class="grid" id="grid"></div>
-  <div class="leg"><span style="--c:var(--A)">Treino A</span><span style="--c:var(--B)">Treino B</span><span style="--c:var(--C)">Treino C</span><span style="--c:var(--D)">Treino D</span></div>
+  <div class="leg" id="legT"><span style="--c:var(--A)">Treino A</span><span style="--c:var(--B)">Treino B</span><span style="--c:var(--C)">Treino C</span><span style="--c:var(--D)">Treino D</span></div>
  </div>
  <div class="det" id="det"></div>
  <div class="bkc" id="bkc">
@@ -778,8 +778,9 @@ header::before{content:"";position:absolute;inset:-50% -20%;background:linear-gr
 </style>
 <script>
 {
-const LET=['A','B','C','D'];
+let LET=['A','B','C','D'];const BASE=['A','B','C','D'];
 const GRUPOS={A:'Aeróbico · Perna anterior',B:'Aeróbico · Bíceps · Costas',C:'Aeróbico · Perna posterior · Panturrilha',D:'Abdômen · Ombro · Peitoral · Tríceps'};
+const grp=L=>GRUPOS[L]||[...new Set((st.t[L]||[]).filter(e=>!e.aq).map(e=>e.g))].join(' · ')||'Monte com o catálogo';
 const mk=(n,g,qt,r,k)=>({id:Math.random().toString(36).slice(2,9),n,g,s:(Array.isArray(k)?k:Array(qt).fill(k)).map(x=>({r,k:x,f:false}))});
 const PADRAO=()=>({
  A:[mk('Extensora - Cadeira Articulada','Perna - Anterior',4,12,40),mk('Leg Press 45° - Máquina Articulada','Perna - Anterior',4,12,100),mk('Passada - Duplo Halter','Perna - Anterior',4,12,0),mk('Agachamento Guiado - Hack','Perna - Anterior',4,12,20),mk('Afundo - Halter','Perna - Anterior',4,12,0),mk('Panturrilha no Smith com Step','Perna - Anterior',4,12,20),mk('Bicicleta','Aeróbico',1,12,0)],
@@ -809,7 +810,7 @@ function catalogo(){const m=new Map();const add=(n,g,v)=>{if(!m.has(n))m.set(n,{
  Object.values(PADRAO()).flat().forEach(e=>add(e.n,e.g,VID[e.n]||''));NOVOS.forEach(([n,g,v])=>add(n,g,v));
  add('Bicicleta','Aeróbico',VID['Bicicleta']);return [...m.values()].filter(x=>x.n!=='Aeróbico').sort((a,b)=>(ORDEM_G.indexOf(a.g)-ORDEM_G.indexOf(b.g))||a.n.localeCompare(b.n))}
 const AQ=()=>({id:'aq'+Math.random().toString(36).slice(2,7),n:'Esteira',g:'Aeróbico',v:'5hZ22OvMLrc',aq:true,s:[{r:10,k:0,f:false}]});
-function garanteAQ(){const cm=new Map(catalogo().map(x=>[x.n,x.v]));for(const L of LET){if(!st.t[L])st.t[L]=[];if(!st.t[L][0]?.aq)st.t[L].unshift(AQ());st.t[L].forEach(e=>{if(/^[\w-]{11}$/.test(e.v||'')&&cm.get(e.n))e.v=cm.get(e.n)})}}
+function garanteAQ(){LET=[...new Set([...BASE,...Object.keys(st.t||{}).filter(k=>/^[A-Z]$/.test(k))])].sort();const cm=new Map(catalogo().map(x=>[x.n,x.v]));for(const L of LET){if(!st.t[L])st.t[L]=[];if(!st.t[L][0]?.aq)st.t[L].unshift(AQ());st.t[L].forEach(e=>{if(/^[\w-]{11}$/.test(e.v||'')&&cm.get(e.n))e.v=cm.get(e.n)})}}
 function carregarLocal(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.t){st={t:j.t,prox:j.prox||'A',and:j.and||null};hist=j.hist||[];garanteAQ();return}}catch(e){}st={t:PADRAO(),prox:'A',and:null};hist=[];garanteAQ()}
 function salvarLocal(){try{localStorage.setItem(KEY,JSON.stringify({...st,hist}))}catch(e){}}
 function salvar(){salvarLocal();if(!db||!dbPronto)return;clearTimeout(tEsc);tEsc=setTimeout(enviar,700)}
@@ -830,31 +831,43 @@ function figHTML(e){const r=imgEx(e);if(r<0)return '<span class="exi exv" aria-h
 function exHTML(L,e,i,ed){const un=isAer(e)?'min':'rep';const ok=e.s.length&&e.s.every(s=>s.f);const ab=ed||aberto.has(L+':'+i);const fe=e.s.filter(s=>s.f).length;
  return `<div class="ex${ok?' ok':''}${ab?' ab':''}" data-l="${L}" data-i="${i}">
  ${ed?`<div class="edit"><input data-f="n" value="${esc(e.n)}" aria-label="Nome do exercício"><div class="ser"><input data-f="g" value="${esc(e.g)}" aria-label="Grupo muscular"><button class="mini del" data-a="del">Remover</button></div></div>`
- :`<div class="exh" data-a="tog" role="button" tabindex="0" aria-expanded="${ab}">${figHTML(e)}<div class="exn">${e.aq?'<span class="aqs">🔥 Aquecimento · 10 min</span>':''}<h3>${esc(e.n)}</h3><div class="grp">${esc(e.g)}</div></div><div class="exr"><span class="num">${fe?`<b>${fe}/${e.s.length}</b> · `:''}${e.s.length} × ${esc(e.s[0]?.r??'')}${un==='min'?' min':''}</span><button class="troca" data-a="trocar" aria-label="Trocar exercício">⇄ Trocar</button></div><span class="exseta" aria-hidden="true">⌄</span></div>`}<div class="exc"><div class="exci">
+ :`<div class="exh" data-a="tog" role="button" tabindex="0" aria-expanded="${ab}">${figHTML(e)}<div class="exn">${e.aq?'<span class="aqs">🔥 Aquecimento · 10 min</span>':''}<h3>${esc(e.n)}</h3><div class="grp">${esc(e.g)}</div></div><div class="exr"><span class="num">${fe?`<b>${fe}/${e.s.length}</b> · `:''}${e.s.length} × ${esc(e.s[0]?.r??'')}${un==='min'?' min':''}</span></div><span class="exseta" aria-hidden="true">⌄</span></div>`}<div class="exc"><div class="exci">
  ${ed?`<div class="edit" style="margin-top:8px"><input data-f="v" value="${esc(e.v||'')}" placeholder="Colar link do YouTube para trocar o vídeo" aria-label="Link do vídeo"></div>`:''}
  
  <div class="row cab"><span>Série</span><span>${un==='min'?'Minutos':'Repetições'}</span><span>${un==='min'?'Nível':'Peso (kg)'}</span><span>Feito</span></div>
  ${e.s.map((s,j)=>`<div class="row" data-j="${j}"><span class="n">${j+1}</span><input inputmode="numeric" data-f="r" value="${esc(s.r)}" aria-label="${un} da série ${j+1}"><input inputmode="decimal" data-f="k" value="${esc(s.k)}" aria-label="Peso da série ${j+1}"><button class="chk${s.f?' on':''}" data-a="chk" aria-pressed="${s.f}" aria-label="Série ${j+1} feita">✓</button></div>`).join('')}
  <div class="ser"><button class="mini" data-a="mais">＋ Série</button><button class="mini" data-a="menos">− Série</button></div>
- ${(id=>id?`<div class="ytw"><div class="yt"><button class="ytb" data-a="play" data-id="${id}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)" aria-label="Assistir vídeo: ${esc(e.n)}"><span>▶</span></button></div><span class="ytl">Demonstração de até 20 s</span></div>`:`<a class="vid" href="${esc(busca(e))}" target="_blank" rel="noopener">▶ Procurar vídeo no YouTube</a>`)(vidId(e))}</div></div></div>`}
+ ${(id=>id?`<div class="ytw"><div class="yt"><button class="ytb" data-a="play" data-id="${id}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)" aria-label="Assistir vídeo: ${esc(e.n)}"><span>▶</span></button></div><span class="ytl">Demonstração de até 20 s</span></div>`:`<a class="vid" href="${esc(busca(e))}" target="_blank" rel="noopener">▶ Procurar vídeo no YouTube</a>`)(vidId(e))}${ed?'':`<div class="trocaw"><button class="troca" data-a="trocar" aria-label="Trocar exercício">⇄ Trocar exercício</button></div>`}</div></div></div>`}
 
 function trHTML(L){const[f,t]=feitas(L);const and=st.and&&st.and.l===L;
  return `<article class="tr${st.prox===L?' prox':''}" style="--c:var(--${L})">
- <button class="trh" data-a="abrir" data-l="${L}"><span class="bad">${L}</span><span><h2>Treino ${L}${st.prox===L?'<span class="tag">Hoje</span>':''}${and?'<span class="tag and">Em andamento</span>':''}</h2><div class="grp">${GRUPOS[L]} · ${st.t[L].length} exercícios${f?` · ${f}/${t} séries`:''}</div></span><span class="seta">›</span></button>
+ <button class="trh" data-a="abrir" data-l="${L}"><span class="bad">${L}</span><span><h2>Treino ${L}${st.prox===L?'<span class="tag">Hoje</span>':''}${and?'<span class="tag and">Em andamento</span>':''}</h2><div class="grp">${grp(L)} · ${st.t[L].length} exercícios${f?` · ${f}/${t} séries`:''}</div></span><span class="seta">›</span></button>
  <div class="prog"><i style="width:${t?f/t*100:0}%"></i></div></article>`}
 
-function telaHTML(L){const[f,t]=feitas(L);const ed=editando.has(L);const nx=LET[(LET.indexOf(L)+1)%4];
- return `<div class="tbar" style="--c:var(--${L})"><div class="wrap"><button class="volt" data-a="voltar" aria-label="Voltar para a lista de treinos">← Voltar</button><div><h2>Treino ${L}</h2><div class="tsub">${GRUPOS[L]} · <span class="cnt">${f}/${t}</span> séries</div></div></div></div>
+function telaHTML(L){const[f,t]=feitas(L);const ed=editando.has(L);const nx=LET[(LET.indexOf(L)+1)%LET.length];
+ return `<div class="tbar" style="--c:var(--${L})"><div class="wrap"><button class="volt" data-a="voltar" aria-label="Voltar para a lista de treinos">← Voltar</button><div><h2>Treino ${L}</h2><div class="tsub">${grp(L)} · <span class="cnt">${f}/${t}</span> séries</div></div></div></div>
  <div class="prog" style="--c:var(--${L})"><i style="width:${t?f/t*100:0}%"></i></div>
  <div class="wrap tela" style="--c:var(--${L})">${(v=>`<figure class="vers"><span class="versk">Palavra do dia</span><span class="vq" aria-hidden="true">“</span><blockquote>${esc(v[0]).split(' ').map((w,k)=>`<span class="w" style="animation-delay:${.25+k*.06}s">${w}</span>`).join(' ')}</blockquote><figcaption>${esc(v[1])} <small>ACF</small></figcaption><span class="vbar" aria-hidden="true"></span></figure>`)(versDia())}${st.t[L].map((e,i)=>exHTML(L,e,i,ed)).join('')}
  ${ed?`<div class="ser"><button class="mini" data-a="add" data-l="${L}">＋ Adicionar exercício</button></div>`:''}
- <div class="acoes"><button class="sec" data-a="ed" data-l="${L}">${ed?'Concluir edição':'Editar exercícios'}</button>${st.prox!==L?`<button class="sec" data-a="hj" data-l="${L}">Fazer este hoje</button>`:''}${f?`<button class="sec" data-a="lim" data-l="${L}">Limpar checks</button>`:''}</div>
+ <div class="acoes"><button class="sec" data-a="ed" data-l="${L}">${ed?'Concluir edição':'Editar exercícios'}</button>${ed&&!BASE.includes(L)?`<button class="sec excl" data-a="excl" data-l="${L}">${exclL===L?'Toque de novo para excluir':'Excluir Treino '+L}</button>`:''}${st.prox!==L?`<button class="sec" data-a="hj" data-l="${L}">Fazer este hoje</button>`:''}${f?`<button class="sec" data-a="lim" data-l="${L}">Limpar checks</button>`:''}</div>
  ${confirmando===L?`<div class="conf" id="conf"><p>Finalizar o Treino ${L} com <b>${f} de ${t}</b> séries feitas? Ele será gravado no calendário de hoje e o próximo passa a ser o Treino ${nx}.</p><div class="ser"><button class="fin" data-a="ok" data-l="${L}">Sim, finalizar</button><button class="sec" data-a="nao">Cancelar</button></div></div>`:''}
  </div>
  <div class="fbar" style="--c:var(--${L})"><button class="volt2" data-a="voltar">← Voltar</button><button class="fin" data-a="fin" data-l="${L}">Finalizar Treino ${L}</button></div>`}
 
-let cur=null;
-function render(){const ord=[...LET.slice(LET.indexOf(st.prox)),...LET.slice(0,LET.indexOf(st.prox))];$('vTre').innerHTML=ord.map(trHTML).join('');cab()}
+let cur=null,exclL=null;
+let novoAb=false;
+const proxNova=()=>{for(let c=69;c<=90;c++){const k=String.fromCharCode(c);if(!st.t[k])return k}return null};
+function novoHTML(){const N=proxNova();if(!N)return'';
+ if(!novoAb)return `<button class="trnovo" data-a="novo">＋ Criar Treino ${N}</button>`;
+ return `<div class="novoc"><div class="novoh"><b>Como montar o Treino ${N}?</b><button class="catx" data-a="novox" aria-label="Fechar">✕</button></div>
+ <button class="novob" data-a="novocat"><span class="bad" style="--c:var(--${N})">${N}</span><span><b>Montar com o catálogo</b><small>Escolha os exercícios do estoque, um a um</small></span></button>
+ <p class="novop">Ou comece copiando um treino que já existe:</p><div class="novol">${LET.map(l=>`<button class="novob mini2" data-a="novocp" data-l="${l}" style="--c:var(--${l})"><span class="bad">${l}</span><span><b>Copiar Treino ${l}</b><small>${esc(grp(l))}</small></span></button>`).join('')}</div></div>`}
+function criaTreino(src){const N=proxNova();if(!N)return;
+ st.t[N]=src?JSON.parse(JSON.stringify(st.t[src])).map(e=>({...e,id:e.aq?e.id:Math.random().toString(36).slice(2,9),s:e.s.map(x=>({...x,f:false}))})):[];
+ novoAb=false;garanteAQ();salvar();editando.add(N);location.hash=N;
+ if(!src)setTimeout(()=>abreCat(N,-1),350);toast('Treino '+N+' criado')}
+function render(){const ord=[...LET.slice(LET.indexOf(st.prox)),...LET.slice(0,LET.indexOf(st.prox))];$('vTre').innerHTML=ord.map(trHTML).join('')+novoHTML();cab();
+ const bs=$('brSub');if(bs)bs.textContent='Treinos '+LET.join(' · ');const lg=$('legT');if(lg)lg.innerHTML=LET.map(l=>`<span style="--c:var(--${l})">Treino ${l}</span>`).join('')}
 function rTr(L){if(cur===L)$('vEx').innerHTML=telaHTML(L);cab()}
 function atProg(L){const[f,t]=feitas(L);const o=$('vEx');o.querySelector('.prog i').style.width=(t?f/t*100:0)+'%';o.querySelector('.cnt').textContent=f+'/'+t}
 function mostrar(L){if(L!==cur)aberto.clear();cur=L;confirmando=null;const tela=!!L;
@@ -866,7 +879,12 @@ function mostrar(L){if(L!==cur)aberto.clear();cur=L;confirmando=null;const tela=
 function rota(){const L=decodeURIComponent(location.hash.slice(1));mostrar(LET.includes(L)?L:null)}
 addEventListener('hashchange',rota);
 function voltar(){if(LET.includes(location.hash.slice(1)))history.back();else mostrar(null)}
-$('vTre').addEventListener('click',ev=>{const b=ev.target.closest('button[data-a=abrir]');if(b)location.hash=b.dataset.l});
+$('vTre').addEventListener('click',ev=>{const b=ev.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='abrir'){location.hash=b.dataset.l;return}
+ if(a==='novo'){novoAb=true;render();setTimeout(()=>$('vTre').querySelector('.novoc')?.scrollIntoView({behavior:'smooth',block:'nearest'}),50);return}
+ if(a==='novox'){novoAb=false;render();return}
+ if(a==='novocat'){criaTreino(null);return}
+ if(a==='novocp'){criaTreino(b.dataset.l);return}});
 
 $('vEx').addEventListener('focusin',ev=>{const t=ev.target;if(t.matches('.row input'))setTimeout(()=>t.select(),0)});
 $('vEx').addEventListener('input',ev=>{const inp=ev.target,ex=inp.closest('.ex');if(!ex)return;const L=ex.dataset.l,e=st.t[L][+ex.dataset.i],f=inp.dataset.f;
@@ -894,6 +912,7 @@ $('vEx').addEventListener('click',ev=>{const b=ev.target.closest('button[data-a]
   if(a==='del'){if(e.aq){toast('O aquecimento de 10 min fica sempre no início. Use Trocar para mudar o aparelho.');return}st.t[L].splice(+ex.dataset.i,1)}
   salvar();rTr(L);return}
  if(a==='add'){abreCat(L,-1);return}
+ if(a==='excl'){if(exclL!==L){exclL=L;rTr(L);return}exclL=null;delete st.t[L];editando.delete(L);if(st.prox===L)st.prox='A';if(st.and&&st.and.l===L)st.and=null;garanteAQ();salvar();toast('Treino '+L+' excluído');voltar();return}
  if(a==='ed'){editando.has(L)?editando.delete(L):editando.add(L)}
  if(a==='hj'){st.prox=L;salvar();rTr(L);toast('Treino '+L+' marcado para hoje');return}
  if(a==='lim'){st.t[L].forEach(e=>e.s.forEach(s=>s.f=false));if(st.and&&st.and.l===L)st.and=null}
@@ -908,7 +927,7 @@ async function finalizar(L){const ini=st.and&&st.and.l===L?st.and.ini:null;const
   ex:st.t[L].map(e=>({n:e.n,g:e.g,s:e.s.map(s=>({r:s.r,k:s.k,f:s.f}))}))};
  hist.push(rec);hist.sort((a,b)=>a.id<b.id?-1:1);
  st.t[L].forEach(e=>e.s.forEach(s=>s.f=false));st.and=null;confirmando=null;
- const nx=LET[(LET.indexOf(L)+1)%4];st.prox=nx;
+ const nx=LET[(LET.indexOf(L)+1)%LET.length];st.prox=nx;
  salvar();if(LET.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);mostrar(null);diaSel=hoje();mesVer=new Date();mesVer.setDate(1);cal();
  confete();celebra({ic:'🔥',t:'Treino '+L+' finalizado!',m:frase(),stats:[[sf,'séries'],[vol>=1000?(vol/1000).toFixed(1).replace('.',',')+' t':vol+' kg','volume'],[dur?dur+' min':'—','duração']],extra:'Gravado no calendário. Amanhã: Treino '+nx+'.',bt:'Fechar',conf:0});
  bkEnvia(true);
@@ -1147,6 +1166,25 @@ addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest
 <style>
 /* nome completo no cabeçalho */
 .alun h1{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15!important}
+</style>
+<style>
+/* treinos extras (E em diante) e botão de criar */
+:root{--E:#7c3aed;--F:#db2777;--G:#0e7490;--H:#ea580c;--I:#65a30d;--J:#9333ea;--K:#be123c;--L:#0369a1;--M:#a16207;--N:#047857;--O:#6d28d9;--P:#c026d3;--Q:#0f766e;--R:#b45309;--S:#4338ca;--T:#15803d;--U:#9f1239;--V:#1d4ed8;--W:#854d0e;--X:#7e22ce;--Y:#0d9488;--Z:#c2410c}
+.trnovo{width:100%;margin:4px 0 10px;min-height:52px;border-radius:18px;border:2px dashed var(--line);background:transparent;color:var(--ink);font-weight:800;font-size:16px;box-shadow:none}
+.trnovo:hover{border-color:#1351B4;color:#1351B4}
+.novoc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin:4px 0 12px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 22px -12px rgba(15,23,42,.18)}
+.novoh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.novoh b{font-size:16px}
+.novob{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:8px 10px;color:var(--ink);box-shadow:none;margin-top:6px}
+.novob .bad{width:40px!important;height:40px!important;font-size:20px!important;border-radius:12px!important;animation:none!important}
+.novob b{display:block;font-size:15px}.novob small{display:block;font-size:12px;color:var(--mut)}
+.novop{margin:10px 2px 0;font-size:13px;color:var(--mut)}
+.excl{color:#b42318!important;border-color:#f3c3be!important}
+</style>
+<style>
+/* Trocar só aparece com o exercício aberto, no final */
+.trocaw{display:flex;justify-content:flex-end;margin-top:12px}
+.trocaw .troca{min-height:38px;padding:0 16px}
 </style>
 </body>
 </html>
