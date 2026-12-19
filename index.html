@@ -651,6 +651,20 @@ header::before{content:"";position:absolute;inset:-50% -20%;background:linear-gr
 @keyframes vSobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes vFlui{to{background-position:300% 0}}
 @media (prefers-reduced-motion:reduce){.vers,.vers::after,.vers .vq,.vers blockquote .w,.vers figcaption,.vers .vbar{animation:none!important;opacity:1;transform:none;filter:none}}
+
+/* versículo compacto em fundo escuro */
+.vers{margin:12px 0 4px;padding:16px 16px 15px;border-radius:20px;
+ background:linear-gradient(135deg,#0C2D63,#071D41) padding-box,linear-gradient(135deg,#2a6fd6,#168821 55%,#34d399) border-box;border:1.5px solid transparent;
+ box-shadow:0 14px 30px -16px rgba(7,29,65,.8)}
+.vers::before{background:radial-gradient(200px 120px at 0% 0%,rgba(42,111,214,.45),transparent 70%),radial-gradient(200px 120px at 100% 100%,rgba(22,136,33,.40),transparent 70%)}
+.vers::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent)}
+.versk{color:#9cc3ff;font-size:10px;letter-spacing:.2em}
+.versk::before{background:linear-gradient(90deg,transparent,#9cc3ff)}.versk::after{background:linear-gradient(90deg,#9cc3ff,transparent)}
+.vers .vq{height:22px;margin:4px auto -4px;font-size:42px;background:linear-gradient(135deg,#7FB2FF,#4ADE80);-webkit-background-clip:text;background-clip:text}
+.vers blockquote{margin:6px auto 10px;font-size:17px;line-height:1.35;color:#fff}
+.vers figcaption{font-size:11.5px;padding:3px 12px;color:#fff;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);box-shadow:none}
+.vers figcaption small{color:#4ADE80}
+.vers .vbar{height:3px;background:linear-gradient(90deg,#1351B4,#168821,#34d399,#1351B4);background-size:300% 100%}
 /* exercício recolhível */
 .exh[data-a=tog]{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;padding-right:22px}
 .exseta{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:20px;color:var(--mut);transition:transform .3s;line-height:1}
