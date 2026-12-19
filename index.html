@@ -792,7 +792,7 @@ async function bkRestaura(){const c=bkCfg();if(!c.url)return;const o=$('bkOk');
   st={t:j.dados.t,prox:j.dados.prox||'A',and:null};hist=j.dados.hist||[];garanteAQ();salvar();render();cal();
   bkProg(100,'Concluído');bkFim(true,`Restaurado o backup de ${new Date(j.dados.em||j.quando).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})} · ${hist.length} treino(s)`)}
  catch(e){bkProg(100,'Falhou');bkFim(false,e.message==='vazio'?'Ainda não há backup no Drive.':e.message==='chave'?'Link de conexão inválido.':'Não consegui buscar o backup. Tente de novo.')}}
-$('bkSalvar').onclick=()=>{const v=$('bkUrl').value.trim();let u;try{u=new URL(v)}catch(e){toast('Cole o link completo de conexão');return}
+$('bkSalvar').onclick=()=>{const v=(($('bkUrl').value.match(/https:\/\/script\.google\.com\/macros\/s\/[^\s]+/)||[''])[0]).replace('/dev?','/exec?');let u;try{u=new URL(v)}catch(e){toast('Cole o link completo de conexão');return}
  const k=u.searchParams.get('k');if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(v)||!k){toast('Link inválido: precisa ser do Google Apps Script e ter ?k=');return}bkSet({url:v,k});bkTela();bkEnvia(false)};
 $('bkFaz').onclick=()=>bkEnvia(false);$('bkVolta').onclick=bkRestaura;$('bkTroca').onclick=()=>{try{localStorage.removeItem(BKK)}catch(e){}$('bkOk').hidden=true;bkTela()};
 bkTela();

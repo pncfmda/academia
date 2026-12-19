@@ -33,5 +33,9 @@ function doGet(e) {
   return out({ ok: true, dados: JSON.parse(f.getBlob().getDataAsString()), quando: f.getLastUpdated() });
 }
 function gerarLink() {
-  Logger.log(ScriptApp.getService().getUrl() + '?k=' + chave());
+  const link = ScriptApp.getService().getUrl().replace(/\/dev$/, '/exec') + '?k=' + chave();
+  const nome = 'LINK DE CONEXÃO - copie e cole no app.txt';
+  const it = pasta().getFilesByName(nome);
+  if (it.hasNext()) it.next().setContent(link); else pasta().createFile(nome, link, 'text/plain');
+  Logger.log('Link salvo na pasta Claudemir FIT');
 }
