@@ -1,5 +1,5 @@
 // Claudemir FIT — service worker (funciona offline)
-const CACHE = 'claudemirfit-v8';
+const CACHE = 'claudemirfit-v9';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

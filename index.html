@@ -29,11 +29,11 @@ input{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1p
 </style>
 </head>
 <body>
-<div id="splash"><div class="spx"><span class="spl" id="spl"><img src="icons/icon-192.png" alt=""></span><h1 class="spt" id="spt">Claudemir <em>FIT</em></h1><div class="spb"><i></i></div><small class="sps">Carregando seus treinos…</small></div></div>
+<div id="splash"><div class="spx"><div class="orb"><svg class="anel" viewBox="0 0 200 200" aria-hidden="true"><circle class="a1" cx="100" cy="100" r="92"/><circle class="a2" cx="100" cy="100" r="80"/><circle class="a3" cx="100" cy="100" r="68"/></svg><i class="pt p1"></i><i class="pt p2"></i><i class="pt p3"></i><span class="spl" id="spl"><img src="icons/icon-192.png" alt=""></span></div><h1 class="spt" id="spt">Claudemir <em>FIT</em></h1><div class="spb"><i></i></div><small class="sps"><b id="spPct">0%</b> · <span id="spMsg">Preparando seus treinos…</span></small></div></div>
 <style>
 #splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(700px 420px at 0 0,rgba(18,140,90,.35),transparent 70%),radial-gradient(700px 420px at 100% 100%,rgba(26,63,156,.5),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 16px),#071D41;color:#fff;transition:opacity .4s .6s}
 #splash.sai{opacity:0}
-#splash{animation:spFora .4s 6.5s forwards}@keyframes spFora{to{opacity:0;visibility:hidden}}
+#splash{animation:spFora .4s 7.5s forwards}@keyframes spFora{to{opacity:0;visibility:hidden}}
 .spx{display:flex;flex-direction:column;align-items:center;gap:14px}
 .spl{width:112px;height:112px;border-radius:30px;overflow:hidden;box-shadow:0 20px 50px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);animation:spIn .7s cubic-bezier(.3,1.4,.5,1) both;transform-origin:top left}
 .spl img{width:100%;height:100%;display:block}
@@ -591,6 +591,41 @@ input:focus{background:#fff;border-color:var(--c,#2a6fd6);box-shadow:0 0 0 4px c
 .sps{color:#56698A}
 @media (hover:none){.tr:hover,.cati:hover,.troca:hover,.fin:hover{transform:none}}
 </style>
+<style>
+/* abertura moderna */
+.orb{position:relative;width:200px;height:200px;display:grid;place-items:center;animation:spIn .8s cubic-bezier(.3,1.4,.5,1) both}
+.anel{position:absolute;inset:0;width:100%;height:100%}
+.anel circle{fill:none;stroke-linecap:round;stroke-width:6;transform-origin:100px 100px}
+.anel .a1{stroke:#168821;stroke-dasharray:140 440;animation:gira 2.2s linear infinite}
+.anel .a2{stroke:#FFCD07;stroke-dasharray:110 393;animation:gira 1.6s linear infinite reverse}
+.anel .a3{stroke:#1351B4;stroke-dasharray:90 337;animation:gira 1.2s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.pt{position:absolute;width:10px;height:10px;border-radius:50%;left:50%;top:50%;margin:-5px;animation:orbita 3s linear infinite}
+.p1{background:#168821;--r:112px}.p2{background:#FFCD07;--r:112px;animation-delay:-1s}.p3{background:#1351B4;--r:112px;animation-delay:-2s}
+@keyframes orbita{from{transform:rotate(0) translateX(var(--r)) scale(1)}50%{transform:rotate(180deg) translateX(var(--r)) scale(1.6)}to{transform:rotate(360deg) translateX(var(--r)) scale(1)}}
+.orb .spl{width:104px;height:104px;animation:pulsaLogo 1.6s ease-in-out infinite}
+@keyframes pulsaLogo{50%{transform:scale(1.07);box-shadow:0 0 0 10px rgba(19,81,180,.12),0 24px 50px -16px rgba(7,29,65,.55)}}
+#splash.voa .orb{animation:none}
+#splash.voa .anel,#splash.voa .pt{opacity:0;transition:opacity .3s}
+#splash.voa .spl{animation:none}
+.spb{width:220px;height:6px}
+.spb i{animation:spEnche 4s linear forwards!important}
+.sps b{color:#1351B4;font-variant-numeric:tabular-nums}
+/* movimento na página inicial */
+header::before{content:"";position:absolute;inset:-50% -20%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.10) 50%,transparent 60%);animation:luz 6s ease-in-out infinite;pointer-events:none}
+@keyframes luz{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+.tri{background:linear-gradient(90deg,#168821,#FFCD07,#1351B4,#168821);background-size:300% 100%;animation:fluxo 6s linear infinite}
+@keyframes fluxo{to{background-position:300% 0}}
+.stats div{animation:sobe .6s both}.stats div:nth-child(2){animation-delay:.1s}.stats div:nth-child(3){animation-delay:.2s}
+.bad{animation:respira 3.5s ease-in-out infinite}
+.tr:nth-child(2) .bad{animation-delay:.4s}.tr:nth-child(3) .bad{animation-delay:.8s}.tr:nth-child(4) .bad{animation-delay:1.2s}
+@keyframes respira{50%{transform:translateY(-3px) rotate(-3deg)}}
+.tr.prox .seta{animation:aponta 1.4s ease-in-out infinite}
+@keyframes aponta{50%{transform:translateX(5px)}}
+/* barra do backup com listras animadas */
+.bkbar i{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.35) 0 8px,transparent 8px 16px),linear-gradient(90deg,#168821,#FFCD07,#1351B4);background-size:22px 22px,100% 100%;animation:listras .6s linear infinite;transition:width .25s ease}
+@keyframes listras{to{background-position:22px 0,0 0}}
+</style>
 <script>
 {
 const LET=['A','B','C','D'];
@@ -776,10 +811,10 @@ const BKK='fitBackup';const bkCfg=()=>{try{return JSON.parse(localStorage.getIte
 function bkTela(){const c=bkCfg();const ok=!!c.url;$('bkCfg').hidden=ok;$('bkAcoes').hidden=!ok;
  $('bkSt').textContent=c.ultimo?'Último: '+new Date(c.ultimo).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'Nenhum backup ainda'}
 function bkProg(pct,txt){$('bkP').hidden=false;$('bkBar').style.width=pct+'%';$('bkPt').textContent=txt}
-function bkFim(ok,txt){setTimeout(()=>{$('bkP').hidden=true;const o=$('bkOk');o.hidden=false;o.className='bkok'+(ok?'':' erro');o.innerHTML=(ok?'✓ ':'⚠️ ')+txt;bkTela()},350)}
+function bkFim(ok,txt){setTimeout(()=>{$('bkP').hidden=true;const o=$('bkOk');o.hidden=false;o.className='bkok'+(ok?'':' erro');o.innerHTML=(ok?'✓ ':'⚠️ ')+txt;bkTela()},100)}
 async function bkEnvia(silencioso){const c=bkCfg();if(!c.url)return false;if(!silencioso)$('bkFaz').disabled=true;setTimeout(()=>$('bkFaz').disabled=false,2500);const dados={app:'Claudemir FIT',versao:1,em:new Date().toISOString(),t:st.t,prox:st.prox,hist};
  const txt=JSON.stringify(dados);if(!silencioso){$('bkOk').hidden=true;bkProg(15,'Preparando…')}
- try{if(!silencioso)bkProg(50,'Enviando…');
+ try{if(!silencioso)bkProg(55,'Enviando…');
   const r=await fetch(c.url.split('?')[0],{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:c.k,dados})});
   if(!silencioso)bkProg(85,'Confirmando…');const j=await r.json();if(!j.ok)throw new Error(j.erro||'falha');
   bkSet({ultimo:j.quando||new Date().toISOString()});
@@ -820,7 +855,7 @@ addEventListener('appinstalled',()=>{$('instc').hidden=true;toast('App instalado
   for(const r of faltam){try{await db.doc('historico/'+r.id).set({j:JSON.stringify(r)})}catch(e){}}
  }catch(e){clearTimeout(timer);sync('✓ Salvo')}})();
 
-(function(){const sp=$('splash');if(!sp)return;const br=$('brand');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function(){const sp=$('splash');if(!sp)return;{const t0=performance.now(),msgs=['Preparando seus treinos…','Carregando exercícios…','Buscando a Palavra do dia…','Tudo pronto!'];const tick=()=>{const p=Math.min(1,(performance.now()-t0)/4000);const e=p;if($('spPct'))$('spPct').textContent=Math.round(e*100)+'%';if($('spMsg'))$('spMsg').textContent=msgs[Math.min(3,Math.floor(p*4))];if(p<1&&document.getElementById('splash'))requestAnimationFrame(tick)};requestAnimationFrame(tick)}const br=$('brand');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  br.classList.add('esconde');
  const fim=()=>{br.classList.remove('esconde');sp.classList.add('sai');setTimeout(()=>sp.remove(),900)};
  setTimeout(()=>{
@@ -829,7 +864,7 @@ addEventListener('appinstalled',()=>{$('instc').hidden=true;toast('App instalado
   const a=L1.getBoundingClientRect(),b=L2.getBoundingClientRect(),c=T1.getBoundingClientRect(),d=T2.getBoundingClientRect();
   L1.style.animation='none';T1.style.animation='none';sp.classList.add('voa');
   requestAnimationFrame(()=>{L1.style.transform=`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width})`;T1.style.transform=`translate(${d.left-c.left}px,${d.top-c.top}px) scale(${d.height/c.height})`});
-  setTimeout(fim,1000)},3000)})();
+  setTimeout(fim,1000)},4000)})();
 addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest('.tr,.ex');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px')},{passive:true});
 
 }
