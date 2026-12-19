@@ -978,7 +978,7 @@ function imcCl(v){if(v==null)return null;
 const fmt=(v,d=1)=>v==null?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const inic=()=>(perf.nome||'C').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 function avatar(el,ini){if(perf.foto){el.style.backgroundImage=`url(${perf.foto})`;el.classList.add('tem')}else{el.style.backgroundImage='';el.classList.remove('tem')}$(ini).textContent=inic()}
-function pCab(){avatar($('hAv'),'hAvI');$('hNome').textContent=(perf.nome||'Claudemir').split(/\s+/).slice(0,2).join(' ');
+function pCab(){avatar($('hAv'),'hAvI');$('hNome').textContent=(perf.nome||'Claudemir').trim().replace(/\s+/g,' ');
  const i=idade(),p=num(perf.peso),a=altM(),m=imc(),cl=imcCl(m);
  $('mIdade').textContent=i?i+' anos':'–';$('mPeso').textContent=p?fmt(p,p%1?1:0)+' kg':'–';$('mAlt').textContent=a?fmt(a,2)+' m':'–';
  const hc=$('hImcC');const ok=i&&p&&a;hc.hidden=!!ok;hc.textContent='Toque na foto e complete seu perfil';hc.style.setProperty('--ic','rgba(255,255,255,.35)')}
@@ -1143,6 +1143,10 @@ addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest
 /* carregamento inicial: 2 segundos, sem transição */
 #splash{animation:none!important}
 .spb i{animation:spEnche 2s linear forwards!important}
+</style>
+<style>
+/* nome completo no cabeçalho */
+.alun h1{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15!important}
 </style>
 </body>
 </html>
