@@ -10,13 +10,12 @@
  <rect width="512" height="512" fill="url(#gv)"/>
  <rect width="512" height="512" fill="url(#gb)"/>
  <rect width="512" height="512" fill="url(#st)"/>
- <g transform="rotate(-25 256 200)">
-  <rect x="140" y="186" width="232" height="28" rx="14" fill="#fff"/>
-  <rect x="104" y="124" width="46" height="152" rx="16" fill="url(#m)"/>
-  <rect x="362" y="124" width="46" height="152" rx="16" fill="url(#m)"/>
-  <rect x="72" y="152" width="34" height="96" rx="13" fill="#fff"/>
-  <rect x="406" y="152" width="34" height="96" rx="13" fill="#fff"/>
+ <g id="kb">
+  <path d="M184 262 V176 q0-58 58-58 h28 q58 0 58 58 V262" fill="none" stroke="url(#m)" stroke-width="36" stroke-linejoin="round"/>
+  <path d="M170 372 A106 106 0 1 1 342 372 Z" fill="url(#m)"/>
+  <rect x="176" y="364" width="160" height="18" rx="9" fill="#D89E00"/>
+  <ellipse cx="214" cy="248" rx="26" ry="15" fill="#fff" opacity=".4" transform="rotate(-35 214 248)"/>
  </g>
- <text x="256" y="408" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="104" fill="#fff" letter-spacing="2">FIT</text>
+ <text x="256" y="458" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="78" fill="#fff" letter-spacing="2">FIT</text>
  <rect x="0" y="476" width="171" height="36" fill="#168821"/><rect x="171" y="476" width="170" height="36" fill="#FFCD07"/><rect x="341" y="476" width="171" height="36" fill="#1351B4"/>
 </svg>
