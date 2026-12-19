@@ -164,9 +164,9 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
  </div>
  <div class="det" id="det"></div>
  <div class="bkc" id="bkc">
-  <div class="bkh"><span class="bki"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#FFCD07" d="M7.7 3h8.6l6.2 10.6-4.3 7.4H5.8L1.5 13.6z" opacity=".25"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M7.7 3h8.6l6.2 10.6-4.3 7.4H5.8L1.5 13.6z"/><path stroke="#FFCD07" stroke-width="2" stroke-linecap="round" d="M12 9v7m-3-3 3 3 3-3"/></svg></span><div><b>Backup no Google Drive</b><small id="bkSt">Não conectado</small></div></div>
-  <div id="bkCfg" hidden><p class="grp">Cole aqui o link de conexão do seu Drive (feito uma única vez):</p><input id="bkUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec?k=…" style="text-align:left"><button class="bkb" id="bkSalvar">Conectar ao Drive</button></div>
-  <div id="bkAcoes" hidden><div class="ser"><button class="bkb" id="bkFaz">⬆ Fazer backup agora</button><button class="sec" id="bkVolta">⬇ Restaurar</button></div><button class="bkl" id="bkTroca">Trocar conexão</button></div>
+  <div class="bkh"><span class="bki"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#FFCD07" d="M7.7 3h8.6l6.2 10.6-4.3 7.4H5.8L1.5 13.6z" opacity=".25"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M7.7 3h8.6l6.2 10.6-4.3 7.4H5.8L1.5 13.6z"/><path stroke="#FFCD07" stroke-width="2" stroke-linecap="round" d="M12 9v7m-3-3 3 3 3-3"/></svg></span><div><b>Backup</b><small id="bkSt">Nenhum backup ainda</small></div></div>
+  <div id="bkCfg" hidden><p class="grp">Cole o link de conexão (uma vez só):</p><input id="bkUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec?k=…" style="text-align:left"><button class="bkb" id="bkSalvar">Conectar</button></div>
+  <div id="bkAcoes" hidden><button class="bkb" id="bkFaz">Backup</button></div>
   <div class="bkp" id="bkP" hidden><div class="bkbar"><i id="bkBar"></i></div><small id="bkPt">Preparando…</small></div>
   <div class="bkok" id="bkOk" hidden></div>
  </div>
@@ -437,12 +437,13 @@ input{background:#071733;border-color:#1b3566}
 .bkc{margin-top:18px;padding:16px;border-radius:20px;background:radial-gradient(260px 120px at 0 0,rgba(18,140,90,.35),transparent 70%),linear-gradient(150deg,#0C2D63,#071D41);border:1px solid var(--line);box-shadow:var(--sh)}
 .bkh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.bki{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08)}
 .bkh b{display:block;font-size:17px}.bkh small{color:var(--mut)}
-.bkb{flex:1;min-height:48px;border-radius:14px;font-weight:800;color:#071D41;background:#FFCD07;margin-top:8px;width:100%}
+.bkb{flex:1;min-height:56px;font-size:18px;border-radius:14px;font-weight:800;color:#071D41;background:#FFCD07;margin-top:8px;width:100%}
 #bkAcoes .ser .bkb{margin-top:0}#bkAcoes .sec{flex:1;border-radius:14px}
 .bkl{background:none;color:var(--mut);text-decoration:underline;font-size:13px;min-height:36px;margin-top:4px}
 .bkp{margin-top:12px}.bkbar{height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.bkbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#168821,#FFCD07,#1351B4);transition:width .4s ease}
 .bkp small{display:block;margin-top:6px;color:var(--mut)}
 .bkok{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(37,176,97,.15);border:1px solid rgba(37,176,97,.5);font-size:14px;animation:sobe .35s both}
+.bkok:not(.erro):not(.aviso){text-align:center;font-weight:800;font-size:18px;color:#13924F}
 .bkok.erro{background:rgba(220,60,60,.15);border-color:rgba(220,60,60,.5)}.bkok.aviso{background:rgba(255,205,7,.12);border-color:rgba(255,205,7,.5)}
 
 .exn{flex:1;min-width:0}.exr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
@@ -773,17 +774,17 @@ $('tTre').onclick=()=>aba(false);$('tCal').onclick=()=>aba(true);
 
 const BKK='fitBackup';const bkCfg=()=>{try{return JSON.parse(localStorage.getItem(BKK))||{}}catch(e){return {}}};const bkSet=o=>{try{localStorage.setItem(BKK,JSON.stringify({...bkCfg(),...o}))}catch(e){}};
 function bkTela(){const c=bkCfg();const ok=!!c.url;$('bkCfg').hidden=ok;$('bkAcoes').hidden=!ok;
- $('bkSt').textContent=!ok?'Não conectado':c.ultimo?'Último backup: '+new Date(c.ultimo).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'Conectado · nenhum backup ainda'}
+ $('bkSt').textContent=c.ultimo?'Último: '+new Date(c.ultimo).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'Nenhum backup ainda'}
 function bkProg(pct,txt){$('bkP').hidden=false;$('bkBar').style.width=pct+'%';$('bkPt').textContent=txt}
-function bkFim(ok,txt){setTimeout(()=>{$('bkP').hidden=true;const o=$('bkOk');o.hidden=false;o.className='bkok'+(ok?'':' erro');o.innerHTML=(ok?'✅ ':'⚠️ ')+txt;bkTela()},350)}
-async function bkEnvia(silencioso){const c=bkCfg();if(!c.url)return false;const dados={app:'Claudemir FIT',versao:1,em:new Date().toISOString(),t:st.t,prox:st.prox,hist};
- const txt=JSON.stringify(dados);if(!silencioso){$('bkOk').hidden=true;bkProg(15,'Preparando seus dados…')}
- try{if(!silencioso)bkProg(45,`Enviando ${(txt.length/1024).toFixed(1).replace('.',',')} KB ao Google Drive…`);
+function bkFim(ok,txt){setTimeout(()=>{$('bkP').hidden=true;const o=$('bkOk');o.hidden=false;o.className='bkok'+(ok?'':' erro');o.innerHTML=(ok?'✓ ':'⚠️ ')+txt;bkTela()},350)}
+async function bkEnvia(silencioso){const c=bkCfg();if(!c.url)return false;if(!silencioso)$('bkFaz').disabled=true;setTimeout(()=>$('bkFaz').disabled=false,2500);const dados={app:'Claudemir FIT',versao:1,em:new Date().toISOString(),t:st.t,prox:st.prox,hist};
+ const txt=JSON.stringify(dados);if(!silencioso){$('bkOk').hidden=true;bkProg(15,'Preparando…')}
+ try{if(!silencioso)bkProg(50,'Enviando…');
   const r=await fetch(c.url.split('?')[0],{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:c.k,dados})});
-  if(!silencioso)bkProg(80,'Confirmando gravação…');const j=await r.json();if(!j.ok)throw new Error(j.erro||'falha');
+  if(!silencioso)bkProg(85,'Confirmando…');const j=await r.json();if(!j.ok)throw new Error(j.erro||'falha');
   bkSet({ultimo:j.quando||new Date().toISOString()});
-  if(!silencioso){bkProg(100,'Concluído');bkFim(true,`Backup salvo no seu Drive (pasta <b>Claudemir FIT</b>) · ${hist.length} treino(s) · ${(j.bytes/1024).toFixed(1).replace('.',',')} KB`)}else{bkTela();toast('☁ Backup salvo no Drive')}
-  return true}catch(e){if(!silencioso){bkProg(100,'Falhou');bkFim(false,e.message==='chave'?'Link de conexão inválido. Toque em “Trocar conexão”.':'Não consegui falar com o Drive. Confira a internet e tente de novo.')}return false}}
+  if(!silencioso){bkProg(100,'Concluído');bkFim(true,'Salvo')}else{bkTela();toast('✓ Backup salvo')}
+  return true}catch(e){if(!silencioso){bkProg(100,'Falhou');bkFim(false,'Não foi possível salvar. Tente de novo.')}return false}}
 let bkConf=false;
 async function bkRestaura(){const c=bkCfg();if(!c.url)return;const o=$('bkOk');
  if(!bkConf){bkConf=true;o.hidden=false;o.className='bkok aviso';o.innerHTML='Restaurar substitui os treinos e o histórico deste celular pelo último backup do Drive. Toque em <b>⬇ Restaurar</b> de novo para confirmar.';setTimeout(()=>bkConf=false,8000);return}
@@ -795,7 +796,7 @@ async function bkRestaura(){const c=bkCfg();if(!c.url)return;const o=$('bkOk');
  catch(e){bkProg(100,'Falhou');bkFim(false,e.message==='vazio'?'Ainda não há backup no Drive.':e.message==='chave'?'Link de conexão inválido.':'Não consegui buscar o backup. Tente de novo.')}}
 $('bkSalvar').onclick=()=>{const v=(($('bkUrl').value.match(/https:\/\/script\.google\.com\/macros\/s\/[^\s]+/)||[''])[0]).replace('/dev?','/exec?');let u;try{u=new URL(v)}catch(e){toast('Cole o link completo de conexão');return}
  const k=u.searchParams.get('k');if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(v)||!k){toast('Link inválido: precisa ser do Google Apps Script e ter ?k=');return}bkSet({url:v,k});bkTela();bkEnvia(false)};
-$('bkFaz').onclick=()=>bkEnvia(false);$('bkVolta').onclick=bkRestaura;$('bkTroca').onclick=()=>{try{localStorage.removeItem(BKK)}catch(e){}$('bkOk').hidden=true;bkTela()};
+$('bkFaz').onclick=()=>bkEnvia(false);const bkTrocaFn=()=>{try{localStorage.removeItem(BKK)}catch(e){}$('bkOk').hidden=true;bkTela()};
 bkTela();
 
 carregarLocal();render();cal();rota();
