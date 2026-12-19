@@ -1,5 +1,5 @@
 // Academia · Claudemir — service worker (funciona offline)
-const CACHE = 'academia-v2';
+const CACHE = 'academia-v3';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
