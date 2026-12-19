@@ -413,8 +413,6 @@ header{background:radial-gradient(600px 300px at 0 0,rgba(18,140,90,.35),transpa
 nav{background:rgba(11,31,69,.9);border:1px solid var(--line);backdrop-filter:blur(10px)}
 nav button[aria-selected=true]{background:var(--grad);box-shadow:0 8px 22px -6px rgba(42,111,214,.8)}
 .tr,.ex,.cal,.sess{background:linear-gradient(160deg,rgba(16,41,90,.95),rgba(11,31,69,.95));border:1px solid var(--line)}
-.tr[style*="--C"] .bad,.tbar[style*="--C"],.fbar[style*="--C"] .fin,.tag:where(.tr[style*="--C"] *){color:#071D41}
-.tbar[style*="--C"] .volt{color:#071D41;border-color:rgba(7,29,65,.3);background:rgba(255,255,255,.35)}
 .tbar{background:var(--g),#071D41}
 input{background:#071733;border-color:#1b3566}
 .mini,.sec,.volt2{background:#0a1c3e;border-color:var(--line)}
@@ -479,8 +477,8 @@ input{background:#071733;border-color:#1b3566}
 :root,:root[data-theme=dark]{color-scheme:light;
 --bg:#F4F7FC;--card:#FFFFFF;--card2:#F8FAFE;--ink:#0B1F3A;--mut:#56698A;--line:#E1E8F3;
 --navy:#071D41;--acc:#1351B4;--acc2:#2a6fd6;
---A:#1D5FD1;--B:#13924F;--C:#E3A300;--D:#5468E8;
---gA:linear-gradient(135deg,#3B82F6,#1351B4);--gB:linear-gradient(135deg,#34C77B,#0E7A43);--gC:linear-gradient(135deg,#FFD84A,#F2A900);--gD:linear-gradient(135deg,#8093FF,#3F51D6);
+--A:#1D5FD1;--B:#13924F;--C:#0E95A0;--D:#1F6E8C;
+--gA:radial-gradient(120% 90% at 100% 0%,rgba(56,189,248,.55),transparent 60%),linear-gradient(135deg,#3B82F6,#1351B4);--gB:radial-gradient(120% 90% at 100% 0%,rgba(163,230,53,.45),transparent 60%),linear-gradient(135deg,#34C77B,#0E7A43);--gC:radial-gradient(120% 90% at 0% 100%,rgba(52,211,153,.6),transparent 60%),linear-gradient(135deg,#22C3D6,#0A7C8C);--gD:radial-gradient(120% 90% at 100% 0%,rgba(34,197,94,.65),transparent 60%),linear-gradient(135deg,#1351B4,#0C2D63);
 --grad:linear-gradient(135deg,#2a6fd6,#0C2D63);
 --sh:0 1px 2px rgba(11,31,58,.06),0 8px 24px -10px rgba(19,81,180,.22);--sh2:0 2px 4px rgba(11,31,58,.06),0 18px 40px -14px rgba(19,81,180,.35)}
 html,body{color-scheme:light}
@@ -512,14 +510,12 @@ nav button[aria-selected=true]{color:#fff;background:var(--grad);box-shadow:0 8p
 .tr.prox::before{opacity:.18}
 .trh h2{color:var(--ink)}.grp{color:var(--mut)}
 .bad{box-shadow:0 10px 20px -8px var(--c),inset 0 -3px 0 rgba(0,0,0,.08)}
-.tr[style*="--C"] .bad{color:#3A2A00}
 .seta{color:var(--c)}
 .prog{background:#E9EEF7}
-.tag{color:#fff}.tr[style*="--C"] .tag{color:#3A2A00}
+.tag{color:#fff}
 .tag.and{background:#FFCD07;color:#3A2A00}
 /* tela do treino */
 .tbar{box-shadow:0 12px 30px -14px var(--c)}
-.tbar[style*="--C"]{color:#3A2A00}
 .ex.ok{background:linear-gradient(180deg,#F1FBF5,#FFFFFF);box-shadow:0 0 0 2px #22A45D,0 14px 30px -16px rgba(34,164,93,.55)}
 .exh h3{color:var(--ink)}
 .exi{box-shadow:0 6px 16px -6px rgba(11,31,58,.35)}
@@ -539,7 +535,7 @@ input:focus{background:#fff;border-color:var(--c,#2a6fd6);box-shadow:0 0 0 4px c
 .ytl{color:var(--acc)}
 .fbar{background:rgba(255,255,255,.9);border-top:1px solid var(--line);box-shadow:0 -10px 30px -12px rgba(11,31,58,.18)}
 .fin:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.fbar[style*="--C"] .fin{color:#3A2A00}
+
 .conf{background:#FFF8DB;border-color:#F2C200;color:var(--ink)}
 /* versículo */
 /* calendário e histórico */
@@ -621,6 +617,15 @@ header::before{content:"";position:absolute;inset:-50% -20%;background:linear-gr
 @keyframes aponta{50%{transform:translateX(5px)}}
 
 
+
+/* manchas suaves (verde/azul) nos elementos coloridos de cada treino */
+.tbar,.bad,.fbar .fin{position:relative;overflow:hidden;isolation:isolate}
+.tbar::after,.bad::after{content:"";position:absolute;inset:-40%;z-index:-1;pointer-events:none;background:
+ radial-gradient(35% 45% at 20% 30%,rgba(255,255,255,.22),transparent 70%),
+ radial-gradient(30% 40% at 80% 75%,rgba(22,136,33,.28),transparent 70%),
+ radial-gradient(28% 36% at 65% 15%,rgba(56,189,248,.25),transparent 70%);animation:mDeriva 12s ease-in-out infinite alternate}
+@keyframes mDeriva{to{transform:translate(8%,-6%) rotate(12deg) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.tbar::after,.bad::after{animation:none}}
 /* ===== Palavra do dia (versão profissional) ===== */
 .vers{position:relative;margin:16px 0 6px;padding:26px 22px 22px;border-radius:24px;text-align:center;overflow:hidden;isolation:isolate;
  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#1351B4,#168821 45%,#FFCD07) border-box;border:1.5px solid transparent;
