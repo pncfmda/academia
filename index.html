@@ -1056,16 +1056,8 @@ addEventListener('appinstalled',()=>{$('instc').hidden=true;toast('App instalado
   for(const r of faltam){try{await db.doc('historico/'+r.id).set({j:JSON.stringify(r)})}catch(e){}}
  }catch(e){clearTimeout(timer);sync('✓ Salvo')}})();
 
-(function(){const sp=$('splash');if(!sp)return;{const t0=performance.now(),msgs=['Preparando seus treinos…','Carregando exercícios…','Buscando a Palavra do dia…','Tudo pronto!'];const tick=()=>{const p=Math.min(1,(performance.now()-t0)/2500);const e=p;if($('spPct'))$('spPct').textContent=Math.round(e*100)+'%';if($('spMsg'))$('spMsg').textContent=msgs[Math.min(3,Math.floor(p*4))];if(p<1&&document.getElementById('splash'))requestAnimationFrame(tick)};requestAnimationFrame(tick)}const br=$('brand');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- br.classList.add('esconde');
- const fim=()=>{br.classList.remove('esconde');sp.classList.add('sai');setTimeout(()=>sp.remove(),900)};
- setTimeout(()=>{
-  if(rm||cur||getComputedStyle($('topo')).display==='none'){fim();return}
-  const L1=$('spl'),T1=$('spt'),L2=br.querySelector('.logo'),T2=br.querySelector('b');
-  const a=L1.getBoundingClientRect(),b=L2.getBoundingClientRect(),c=T1.getBoundingClientRect(),d=T2.getBoundingClientRect();
-  L1.style.animation='none';T1.style.animation='none';sp.classList.add('voa');
-  requestAnimationFrame(()=>{L1.style.transform=`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width})`;T1.style.transform=`translate(${d.left-c.left}px,${d.top-c.top}px) scale(${d.height/c.height})`});
-  setTimeout(fim,800)},2500)})();
+(function(){const sp=$('splash');if(!sp)return;{const t0=performance.now(),msgs=['Preparando seus treinos…','Carregando exercícios…','Buscando a Palavra do dia…','Tudo pronto!'];const tick=()=>{const p=Math.min(1,(performance.now()-t0)/2000);const e=p;if($('spPct'))$('spPct').textContent=Math.round(e*100)+'%';if($('spMsg'))$('spMsg').textContent=msgs[Math.min(3,Math.floor(p*4))];if(p<1&&document.getElementById('splash'))requestAnimationFrame(tick)};requestAnimationFrame(tick)}const br=$('brand');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ setTimeout(()=>{sp.remove()},2000)})();
 addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest('.tr,.ex');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px')},{passive:true});
 
 }
@@ -1146,6 +1138,11 @@ addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest
 /* sem IMC: idade, peso e altura em três quadros iguais */
 .mets{grid-template-columns:repeat(3,1fr)!important}
 .imcc[hidden]{display:none!important}
+</style>
+<style>
+/* carregamento inicial: 2 segundos, sem transição */
+#splash{animation:none!important}
+.spb i{animation:spEnche 2s linear forwards!important}
 </style>
 </body>
 </html>
