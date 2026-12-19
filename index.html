@@ -6,7 +6,7 @@
 <title>Claudemir FIT</title>
 <meta name="claude:search" content="Claudemir FIT: ficha de treino com os treinos A, B, C e D, cada um em sua própria tela. Cada exercício tem séries com repetições e peso editáveis e um check por série. Ao finalizar, o treino é gravado num calendário de histórico e o próximo treino da sequência fica marcado para o dia seguinte. Cada exercício traz um vídeo do YouTube embutido mostrando a execução.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#071D41">
+<meta name="theme-color" content="#0C2D63">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -183,6 +183,7 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
 .volt2{flex:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:0 14px;font-weight:600}
 </style>
 <section id="vEx"></section>
+<div class="manchas" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="cat" id="cat" hidden></div>
 <div class="pop" id="pop" hidden></div>
 <div class="toast" id="toast"></div>
@@ -471,6 +472,123 @@ input{background:#071733;border-color:#1b3566}
 .vers figcaption{font-size:13px;font-weight:700;color:#FFCD07}
 
 </style>
+<style>
+/* ===================== TEMA CLARO PROFISSIONAL ===================== */
+:root,:root[data-theme=dark]{color-scheme:light;
+--bg:#F4F7FC;--card:#FFFFFF;--card2:#F8FAFE;--ink:#0B1F3A;--mut:#56698A;--line:#E1E8F3;
+--navy:#071D41;--acc:#1351B4;--acc2:#2a6fd6;
+--A:#1D5FD1;--B:#13924F;--C:#E3A300;--D:#5468E8;
+--gA:linear-gradient(135deg,#3B82F6,#1351B4);--gB:linear-gradient(135deg,#34C77B,#0E7A43);--gC:linear-gradient(135deg,#FFD84A,#F2A900);--gD:linear-gradient(135deg,#8093FF,#3F51D6);
+--grad:linear-gradient(135deg,#2a6fd6,#0C2D63);
+--sh:0 1px 2px rgba(11,31,58,.06),0 8px 24px -10px rgba(19,81,180,.22);--sh2:0 2px 4px rgba(11,31,58,.06),0 18px 40px -14px rgba(19,81,180,.35)}
+html,body{color-scheme:light}
+body{color:var(--ink);background:
+ radial-gradient(520px 380px at 8% 12%,rgba(42,111,214,.14),transparent 70%),
+ radial-gradient(460px 360px at 95% 30%,rgba(22,136,33,.10),transparent 70%),
+ radial-gradient(520px 420px at 60% 100%,rgba(255,205,7,.14),transparent 70%),#F4F7FC;background-attachment:fixed}
+/* manchas animadas ao fundo */
+.manchas{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.manchas i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:mancha 18s ease-in-out infinite alternate}
+.manchas i:nth-child(1){width:340px;height:340px;background:#9cc3ff;left:-120px;top:30%}
+.manchas i:nth-child(2){width:300px;height:300px;background:#a7f0c6;right:-110px;top:55%;animation-duration:22s}
+.manchas i:nth-child(3){width:260px;height:260px;background:#ffe28a;left:35%;bottom:-120px;animation-duration:26s}
+@keyframes mancha{to{transform:translate(40px,-50px) scale(1.15)}}
+/* cabeçalho continua com degradê institucional */
+header{box-shadow:0 18px 40px -18px rgba(7,29,65,.55)}
+.hoje h1{background-image:linear-gradient(90deg,#fff,#dbe7ff)}
+nav{background:rgba(255,255,255,.92);border:1px solid var(--line);box-shadow:var(--sh2);backdrop-filter:blur(12px)}
+nav button{color:var(--ink)}
+nav button:hover{background:#EEF3FB}
+nav button[aria-selected=true]{color:#fff;background:var(--grad);box-shadow:0 8px 20px -6px rgba(19,81,180,.55)}
+/* cartões */
+.tr,.ex,.cal,.sess{background:linear-gradient(180deg,#FFFFFF,#FBFCFF);border:1px solid var(--line);box-shadow:var(--sh)}
+.tr,.ex{position:relative;isolation:isolate}
+.tr::after,.ex::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(260px 180px at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c,#2a6fd6) 14%,transparent),transparent 70%)}
+.tr:hover::after,.ex:hover::after{opacity:1}
+.tr:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--c) 35%,var(--line))}
+.tr.prox{outline:2px solid var(--c);outline-offset:-1px;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--c) 6%,#fff))}
+.tr.prox::before{opacity:.18}
+.trh h2{color:var(--ink)}.grp{color:var(--mut)}
+.bad{box-shadow:0 10px 20px -8px var(--c),inset 0 -3px 0 rgba(0,0,0,.08)}
+.tr[style*="--C"] .bad{color:#3A2A00}
+.seta{color:var(--c)}
+.prog{background:#E9EEF7}
+.tag{color:#fff}.tr[style*="--C"] .tag{color:#3A2A00}
+.tag.and{background:#FFCD07;color:#3A2A00}
+/* tela do treino */
+.tbar{box-shadow:0 12px 30px -14px var(--c)}
+.tbar[style*="--C"]{color:#3A2A00}
+.ex.ok{background:linear-gradient(180deg,#F1FBF5,#FFFFFF);box-shadow:0 0 0 2px #22A45D,0 14px 30px -16px rgba(34,164,93,.55)}
+.exh h3{color:var(--ink)}
+.exi{box-shadow:0 6px 16px -6px rgba(11,31,58,.35)}
+.exi:hover{transform:scale(1.06)}
+input{background:#F3F6FB;border:1.5px solid #DCE5F2;color:var(--ink);font-weight:700}
+input:hover{border-color:#BFD0EA}
+input:focus{background:#fff;border-color:var(--c,#2a6fd6);box-shadow:0 0 0 4px color-mix(in srgb,var(--c,#2a6fd6) 18%,transparent)}
+.row.cab{color:var(--mut)}.row .n{color:var(--mut)}
+.chk{background:#F3F6FB;border:2px solid #CFDAEA}
+.chk:hover{border-color:#22A45D;background:#EAF8F0}
+.chk.on{background:linear-gradient(135deg,#34C77B,#13924F);border-color:transparent;color:#fff;box-shadow:0 8px 16px -6px rgba(19,146,79,.6)}
+.mini,.sec,.volt2{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(11,31,58,.05)}
+.mini:hover,.sec:hover,.volt2:hover{background:#EEF3FB;border-color:#C9D7EE}
+.troca{color:#3A2A00;background:linear-gradient(135deg,#FFE066,#FFC400);box-shadow:0 6px 14px -6px rgba(242,169,0,.7)}
+.troca:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.aqs{background:linear-gradient(135deg,#34C77B,#13924F)}
+.ytl{color:var(--acc)}
+.fbar{background:rgba(255,255,255,.9);border-top:1px solid var(--line);box-shadow:0 -10px 30px -12px rgba(11,31,58,.18)}
+.fin:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.fbar[style*="--C"] .fin{color:#3A2A00}
+.conf{background:#FFF8DB;border-color:#F2C200;color:var(--ink)}
+/* versículo */
+.vers{background:radial-gradient(260px 140px at 100% 0,rgba(255,205,7,.28),transparent 70%),linear-gradient(150deg,#FFFDF3,#FFF6D6);border:1px solid #F5D66B;box-shadow:0 12px 28px -16px rgba(226,170,0,.6)}
+.vers blockquote{color:#0C2D63}.vers figcaption{color:#9A6A00}
+.versk{background:#0C2D63;color:#FFCD07}
+/* calendário e histórico */
+.dia{background:#F3F6FB;color:var(--ink);border:1px solid transparent}
+.dia:hover{border-color:#C9D7EE;background:#fff}
+.dia.sel{color:#fff;background:var(--grad)}
+.dow{color:var(--mut)}
+.leg{color:var(--mut)}
+.sess li{border-top-color:var(--line)}
+.vazio{color:var(--mut)}
+/* backup */
+.bkc{background:radial-gradient(300px 160px at 0 0,rgba(22,136,33,.12),transparent 70%),linear-gradient(160deg,#FFFFFF,#F2F7FF);border:1px solid var(--line);box-shadow:var(--sh)}
+.bki{background:#0C2D63}
+.bkh small,.bkp small{color:var(--mut)}
+.bkb{color:#3A2A00;background:linear-gradient(135deg,#FFE066,#FFC400);box-shadow:0 8px 18px -8px rgba(242,169,0,.8)}
+.bkbar{background:#E6ECF5}
+.bkok{color:var(--ink);background:#EAF8F0;border-color:#9ADDB7}.bkok.erro{background:#FDECEC;border-color:#F2A7A7}.bkok.aviso{background:#FFF8DB;border-color:#F2C200}
+.bkl{color:var(--mut)}
+/* instalar */
+.instc{background:radial-gradient(260px 120px at 0 0,rgba(52,199,123,.35),transparent 70%),linear-gradient(120deg,#1351B4,#0C2D63)}
+/* catálogo */
+.cat{background:rgba(11,31,58,.35)}
+.cats{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:0 -20px 50px -20px rgba(11,31,58,.4)}
+.cats::before{background:#D3DCE9}
+.catx{background:#EEF3FB;color:var(--ink)}
+.catg button{background:#F3F6FB;color:var(--ink);border-color:var(--line)}
+.catg button.on{color:#fff;background:var(--grad)}
+.cati{background:#F8FAFE;border-color:var(--line);color:var(--ink);transition:transform .15s,box-shadow .2s,border-color .2s}
+.cati:hover{transform:translateY(-2px);box-shadow:var(--sh);border-color:#BFD0EA;background:#fff}
+.cati.at{border-color:#F2B705;background:#FFFBEA}
+.catt{background-color:#E6ECF5}
+.catok{color:#1351B4}
+/* pop-ups de comemoração */
+.pop{background:rgba(11,31,58,.35)}
+.popc{background:radial-gradient(280px 160px at 0 0,rgba(52,199,123,.2),transparent 70%),radial-gradient(280px 160px at 100% 0,rgba(42,111,214,.2),transparent 70%),#fff;border:1px solid var(--line);box-shadow:0 30px 60px -24px rgba(11,31,58,.5)}
+.popc h3{background-image:linear-gradient(90deg,#0C2D63,#1351B4,#13924F)}
+.popm{color:var(--ink)}.pope{color:var(--mut)}
+.pops div{background:#F3F6FB;border-color:var(--line)}.pops b{color:#0C2D63}.pops span{color:var(--mut)}
+.flut{color:#13924F;text-shadow:0 2px 6px rgba(255,255,255,.9)}
+.toast{background:linear-gradient(135deg,#0C2D63,#1351B4);color:#fff}
+/* abertura clara */
+#splash{background:radial-gradient(600px 400px at 0 0,rgba(42,111,214,.25),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(22,136,33,.18),transparent 70%),radial-gradient(500px 300px at 100% 0,rgba(255,205,7,.25),transparent 70%),#F4F7FC;color:#0C2D63}
+.spl{box-shadow:0 24px 50px -16px rgba(7,29,65,.55)}
+.spt em{color:#E3A300}
+.spb{background:#DCE5F2}
+.sps{color:#56698A}
+@media (hover:none){.tr:hover,.cati:hover,.troca:hover,.fin:hover{transform:none}}
+</style>
 <script>
 {
 const LET=['A','B','C','D'];
@@ -710,6 +828,8 @@ addEventListener('appinstalled',()=>{$('instc').hidden=true;toast('App instalado
   L1.style.animation='none';T1.style.animation='none';sp.classList.add('voa');
   requestAnimationFrame(()=>{L1.style.transform=`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width})`;T1.style.transform=`translate(${d.left-c.left}px,${d.top-c.top}px) scale(${d.height/c.height})`});
   setTimeout(fim,760)},1500)})();
+addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest('.tr,.ex');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px')},{passive:true});
+
 }
 </script>
 </body>
