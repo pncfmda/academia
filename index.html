@@ -162,11 +162,13 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
   <div class="leg"><span style="--c:var(--A)">Treino A</span><span style="--c:var(--B)">Treino B</span><span style="--c:var(--C)">Treino C</span><span style="--c:var(--D)">Treino D</span></div>
  </div>
  <div class="det" id="det"></div>
- <details class="bk"><summary>Cópia de segurança</summary>
-  <p class="grp">Copie o texto abaixo para guardar seus dados, ou cole um texto salvo e toque em Restaurar.</p>
-  <textarea id="bkTxt" aria-label="Dados de backup"></textarea>
-  <div class="ser"><button class="mini" id="bkCop">Copiar</button><button class="mini" id="bkRes">Restaurar</button></div>
- </details>
+ <div class="bkc" id="bkc">
+  <div class="bkh"><span class="bki"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#FFCD07" d="M7.7 3h8.6l6.2 10.6-4.3 7.4H5.8L1.5 13.6z" opacity=".25"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M7.7 3h8.6l6.2 10.6-4.3 7.4H5.8L1.5 13.6z"/><path stroke="#FFCD07" stroke-width="2" stroke-linecap="round" d="M12 9v7m-3-3 3 3 3-3"/></svg></span><div><b>Backup no Google Drive</b><small id="bkSt">Não conectado</small></div></div>
+  <div id="bkCfg" hidden><p class="grp">Cole aqui o link de conexão do seu Drive (feito uma única vez):</p><input id="bkUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec?k=…" style="text-align:left"><button class="bkb" id="bkSalvar">Conectar ao Drive</button></div>
+  <div id="bkAcoes" hidden><div class="ser"><button class="bkb" id="bkFaz">⬆ Fazer backup agora</button><button class="sec" id="bkVolta">⬇ Restaurar</button></div><button class="bkl" id="bkTroca">Trocar conexão</button></div>
+  <div class="bkp" id="bkP" hidden><div class="bkbar"><i id="bkBar"></i></div><small id="bkPt">Preparando…</small></div>
+  <div class="bkok" id="bkOk" hidden></div>
+ </div>
 </section>
 <style>
 #vEx{display:none;padding-bottom:120px}
@@ -181,6 +183,7 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
 .volt2{flex:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:0 14px;font-weight:600}
 </style>
 <section id="vEx"></section>
+<div class="cat" id="cat" hidden></div>
 <div class="pop" id="pop" hidden></div>
 <div class="toast" id="toast"></div>
 
@@ -429,6 +432,38 @@ input{background:#071733;border-color:#1b3566}
 .popbar{background:linear-gradient(90deg,#168821,#FFCD07,#1351B4)}
 .flut{color:#FFCD07}
 .brand.esconde{visibility:hidden}
+.bkc{margin-top:18px;padding:16px;border-radius:20px;background:radial-gradient(260px 120px at 0 0,rgba(18,140,90,.35),transparent 70%),linear-gradient(150deg,#0C2D63,#071D41);border:1px solid var(--line);box-shadow:var(--sh)}
+.bkh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.bki{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.bkh b{display:block;font-size:17px}.bkh small{color:var(--mut)}
+.bkb{flex:1;min-height:48px;border-radius:14px;font-weight:800;color:#071D41;background:#FFCD07;margin-top:8px;width:100%}
+#bkAcoes .ser .bkb{margin-top:0}#bkAcoes .sec{flex:1;border-radius:14px}
+.bkl{background:none;color:var(--mut);text-decoration:underline;font-size:13px;min-height:36px;margin-top:4px}
+.bkp{margin-top:12px}.bkbar{height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.bkbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#168821,#FFCD07,#1351B4);transition:width .4s ease}
+.bkp small{display:block;margin-top:6px;color:var(--mut)}
+.bkok{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(37,176,97,.15);border:1px solid rgba(37,176,97,.5);font-size:14px;animation:sobe .35s both}
+.bkok.erro{background:rgba(220,60,60,.15);border-color:rgba(220,60,60,.5)}.bkok.aviso{background:rgba(255,205,7,.12);border-color:rgba(255,205,7,.5)}
+
+.exn{flex:1;min-width:0}.exr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.troca{min-height:32px;padding:0 10px;border-radius:99px;font-size:13px;font-weight:700;color:#071D41;background:#FFCD07;box-shadow:0 4px 12px -4px rgba(255,205,7,.6)}
+.aqs{display:inline-block;margin-bottom:3px;font-size:11.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#25b061,#0b6b3a);padding:2px 8px;border-radius:99px}
+.cat{position:fixed;inset:0;z-index:45;background:rgba(2,8,22,.6);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+.cat[hidden]{display:none}.cat.on{opacity:1}
+.cats{width:min(640px,100%);max-height:86vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#0C2D63,#071D41);border:1px solid #1b3566;border-bottom:0;border-radius:24px 24px 0 0;padding:14px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 50px -20px rgba(0,0,0,.8)}
+.cat.on .cats{transform:none}
+.cats::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin:0 auto 10px}
+.cath{position:relative;padding-right:44px}.cath b{display:block;font-size:20px}.cath small{color:var(--mut)}
+.catx{position:absolute;right:0;top:-4px;width:40px;min-height:40px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff}
+#catq{margin:12px 0 8px;text-align:left;padding-left:14px}
+.catg{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.catg::-webkit-scrollbar{display:none}
+.catg button{flex:none;min-height:36px;padding:0 12px;border-radius:99px;background:#0a1c3e;color:var(--ink);border:1px solid var(--line);font-size:14px;font-weight:600}
+.catg button.on{background:var(--grad);border-color:transparent}
+.catl{overflow-y:auto;display:grid;gap:8px;padding-bottom:6px}
+.cati{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:8px;color:var(--ink);min-height:68px}
+.cati.at{border-color:#FFCD07}
+.catt{width:64px;height:48px;flex:none;border-radius:10px;background:#0a1c3e center/cover no-repeat}
+.catn{flex:1;min-width:0}.catn b{display:block;font-size:15.5px;line-height:1.2}.catn small{color:var(--mut);font-size:12.5px}
+.catok{font-size:24px;color:#FFCD07;padding:0 4px}
+
 .vers{position:relative;margin:14px 0 4px;padding:16px 16px 14px 18px;border-radius:20px;background:radial-gradient(260px 120px at 100% 0,rgba(255,205,7,.18),transparent 70%),linear-gradient(150deg,#0C2D63,#071D41);border:1px solid rgba(255,205,7,.35);box-shadow:0 12px 30px -14px rgba(255,205,7,.35);overflow:hidden;animation:sobe .5s both}
 .vers::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#168821,#FFCD07,#1351B4)}
 .versk{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#071D41;background:#FFCD07;padding:2px 9px;border-radius:99px}
@@ -463,7 +498,14 @@ const busca=e=>'https://www.youtube.com/results?search_query='+encodeURIComponen
 let st,hist=[],editando=new Set(),confirmando=null,db=null,dbPronto=false,tEsc=null,ocupado=false,pend=false;
 let mesVer=new Date();mesVer.setDate(1);let diaSel=hoje();
 
-function carregarLocal(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.t){st={t:j.t,prox:j.prox||'A',and:j.and||null};hist=j.hist||[];return}}catch(e){}st={t:PADRAO(),prox:'A',and:null};hist=[]}
+const NOVOS=[["Agachamento no Smith", "Perna - Anterior", "uCT5wfQIQpk"], ["Agachamento Búlgaro - Halteres", "Perna - Anterior", "MzjO0-M-wns"], ["Leg Press Horizontal", "Perna - Anterior", "wFoqZSP0Yug"], ["Stiff - Barra", "Perna - Posterior", "BHfY5-jGNDA"], ["Glúteo Coice - Polia", "Perna - Posterior", "S2_Rsx-Ud2w"], ["Cadeira Adutora", "Perna - Posterior", "goQVyEGMYMM"], ["Remada Unilateral - Halter (Serrote)", "Costas", "34HQ55Yds6o"], ["Puxada Frente - Triângulo", "Costas", "093htCVTlOE"], ["Rosca Direta - Barra W", "Bíceps", "017j7Gbxipo"], ["Rosca Scott", "Bíceps", "9WXNkESgmzY"], ["Supino Reto - Barra", "Peitoral", "vIGvt-vgrvY"], ["Supino Inclinado - Halteres", "Peitoral", "G-i3jMIbDmo"], ["Crucifixo Reto - Halteres", "Peitoral", "ITbQH-1HYZI"], ["Crossover - Polia Alta", "Peitoral", "E3aha5zhlc0"], ["Tríceps Testa - Barra W", "Tríceps", "bJ-bYXxxAbc"], ["Tríceps Corda - Polia Alta", "Tríceps", "YQ6MRBeyIAE"], ["Tríceps Francês - Halter", "Tríceps", "-rHAOhEMmWg"], ["Desenvolvimento - Máquina", "Ombro", "Q7K6DI9R-A8"], ["Crucifixo Invertido - Peck Deck", "Ombro", "5-HhI9yCuUo"], ["Crucifixo Inverso - Halteres", "Ombro", "neiVTL2U5Qo"], ["Abdominal na Polia - Ajoelhado", "Abdômen", "eB-LUPltCfM"], ["Prancha Lateral", "Abdômen", "A0RGKVDnUok"], ["Panturrilha no Leg Press", "Panturrilha", "F7_8z_7Kwks"], ["Esteira", "Aeróbico", "k2GwaQ-b9yo"], ["Elíptico (Transport)", "Aeróbico", "Rltlu55sBLE"]];
+const ORDEM_G=['Aeróbico','Perna - Anterior','Perna - Posterior','Panturrilha','Costas','Bíceps','Peitoral','Tríceps','Ombro','Abdômen'];
+function catalogo(){const m=new Map();const add=(n,g,v)=>{if(!m.has(n))m.set(n,{n,g,v})};
+ Object.values(PADRAO()).flat().forEach(e=>add(e.n,e.g,VID[e.n]||''));NOVOS.forEach(([n,g,v])=>add(n,g,v));
+ add('Bicicleta','Aeróbico',VID['Bicicleta']);return [...m.values()].filter(x=>x.n!=='Aeróbico').sort((a,b)=>(ORDEM_G.indexOf(a.g)-ORDEM_G.indexOf(b.g))||a.n.localeCompare(b.n))}
+const AQ=()=>({id:'aq'+Math.random().toString(36).slice(2,7),n:'Esteira',g:'Aeróbico',v:'k2GwaQ-b9yo',aq:true,s:[{r:10,k:0,f:false}]});
+function garanteAQ(){for(const L of LET){if(!st.t[L])st.t[L]=[];if(!st.t[L][0]?.aq)st.t[L].unshift(AQ())}}
+function carregarLocal(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.t){st={t:j.t,prox:j.prox||'A',and:j.and||null};hist=j.hist||[];garanteAQ();return}}catch(e){}st={t:PADRAO(),prox:'A',and:null};hist=[];garanteAQ()}
 function salvarLocal(){try{localStorage.setItem(KEY,JSON.stringify({...st,hist}))}catch(e){}}
 function salvar(){salvarLocal();if(!db||!dbPronto)return;clearTimeout(tEsc);tEsc=setTimeout(enviar,700)}
 async function enviar(){if(ocupado){pend=true;return}ocupado=true;sync('Salvando…');try{await db.doc('app/estado').set({t:JSON.stringify(st.t),prox:st.prox,and:st.and?JSON.stringify(st.and):''});sync('✓ Salvo')}catch(e){sync('✓ Salvo')}ocupado=false;if(pend){pend=false;enviar()}}
@@ -481,10 +523,10 @@ function cab(){const L=st.prox;$('hLetra').textContent=L;$('hLetra').style.color
 function exHTML(L,e,i,ed){const un=isAer(e)?'min':'rep';const vid=vidId(e);const ok=e.s.length&&e.s.every(s=>s.f);
  return `<div class="ex${ok?' ok':''}" data-l="${L}" data-i="${i}">
  ${ed?`<div class="edit"><input data-f="n" value="${esc(e.n)}" aria-label="Nome do exercício"><div class="ser"><input data-f="g" value="${esc(e.g)}" aria-label="Grupo muscular"><button class="mini del" data-a="del">Remover</button></div></div>`
- :`<div class="exh">${vid?`<button class="exi" data-a="ver" style="background-image:url(https://i.ytimg.com/vi/${vid}/mqdefault.jpg)" aria-label="Ver vídeo de ${esc(e.n)}"></button>`:'<span class="exi exv">🏋</span>'}<div><h3>${esc(e.n)}</h3><div class="grp">${esc(e.g)}</div></div><span class="num">${e.s.length} × ${esc(e.s[0]?.r??'')}</span></div>`}
+ :`<div class="exh">${vid?`<button class="exi" data-a="ver" style="background-image:url(https://i.ytimg.com/vi/${vid}/mqdefault.jpg)" aria-label="Ver vídeo de ${esc(e.n)}"></button>`:'<span class="exi exv">🏋</span>'}<div class="exn">${e.aq?'<span class="aqs">🔥 Aquecimento · 10 min</span>':''}<h3>${esc(e.n)}</h3><div class="grp">${esc(e.g)}</div></div><div class="exr"><span class="num">${e.s.length} × ${esc(e.s[0]?.r??'')}${un==='min'?' min':''}</span><button class="troca" data-a="trocar" aria-label="Trocar exercício">⇄ Trocar</button></div></div>`}
  ${ed?`<div class="edit" style="margin-top:8px"><input data-f="v" value="${esc(e.v||'')}" placeholder="Colar link do YouTube para trocar o vídeo" aria-label="Link do vídeo"></div>`:''}
  ${(id=>id?`<div class="yt"><button class="ytb" data-a="play" data-id="${id}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)" aria-label="Assistir vídeo: ${esc(e.n)}"><span>▶</span></button></div><a class="ytl" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Abrir no YouTube ↗</a>`:`<a class="vid" href="${esc(busca(e))}" target="_blank" rel="noopener">▶ Procurar vídeo no YouTube</a>`)(vidId(e))}
- <div class="row cab"><span>Série</span><span>${un==='min'?'Minutos':'Repetições'}</span><span>Peso (kg)</span><span>Feito</span></div>
+ <div class="row cab"><span>Série</span><span>${un==='min'?'Minutos':'Repetições'}</span><span>${un==='min'?'Nível':'Peso (kg)'}</span><span>Feito</span></div>
  ${e.s.map((s,j)=>`<div class="row" data-j="${j}"><span class="n">${j+1}</span><input inputmode="numeric" data-f="r" value="${esc(s.r)}" aria-label="${un} da série ${j+1}"><input inputmode="decimal" data-f="k" value="${esc(s.k)}" aria-label="Peso da série ${j+1}"><button class="chk${s.f?' on':''}" data-a="chk" aria-pressed="${s.f}" aria-label="Série ${j+1} feita">✓</button></div>`).join('')}
  <div class="ser"><button class="mini" data-a="mais">＋ Série</button><button class="mini" data-a="menos">− Série</button></div></div>`}
 
@@ -528,6 +570,7 @@ $('vEx').addEventListener('click',ev=>{const b=ev.target.closest('button[data-a]
  if(a==='voltar'){voltar();return}
  if(a==='ver'){const y=b.closest('.ex').querySelector('.yt');if(y){y.scrollIntoView({behavior:'smooth',block:'center'});y.querySelector('.ytb')?.click()}return}
  if(a==='play'){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&mute=1&rel=0&playsinline=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Vídeo do exercício';b.replaceWith(f);return}const ex=b.closest('.ex');const L=b.dataset.l||ex?.dataset.l;
+ if(a==='trocar'){abreCat(L,+ex.dataset.i);return}
  if(ex){const e=st.t[L][+ex.dataset.i];
   if(a==='chk'){try{navigator.vibrate?.(e.s[+b.closest('.row').dataset.j].f?0:25)}catch(_){}const j=+b.closest('.row').dataset.j;e.s[j].f=!e.s[j].f;b.classList.toggle('on',e.s[j].f);b.setAttribute('aria-pressed',e.s[j].f);
    if(e.s[j].f&&!(st.and&&st.and.l===L)){st.and={l:L,ini:Date.now()};salvar();rTr(L);return}
@@ -538,9 +581,9 @@ $('vEx').addEventListener('click',ev=>{const b=ev.target.closest('button[data-a]
    return}
   if(a==='mais'){const u=e.s[e.s.length-1]||{r:12,k:0};e.s.push({r:u.r,k:u.k,f:false})}
   if(a==='menos'&&e.s.length>1)e.s.pop();
-  if(a==='del'){st.t[L].splice(+ex.dataset.i,1)}
+  if(a==='del'){if(e.aq){toast('O aquecimento de 10 min fica sempre no início. Use Trocar para mudar o aparelho.');return}st.t[L].splice(+ex.dataset.i,1)}
   salvar();rTr(L);return}
- if(a==='add'){st.t[L].push(mk('Novo exercício','Grupo',3,12,0))}
+ if(a==='add'){abreCat(L,-1);return}
  if(a==='ed'){editando.has(L)?editando.delete(L):editando.add(L)}
  if(a==='hj'){st.prox=L;salvar();rTr(L);toast('Treino '+L+' marcado para hoje');return}
  if(a==='lim'){st.t[L].forEach(e=>e.s.forEach(s=>s.f=false));if(st.and&&st.and.l===L)st.and=null}
@@ -550,7 +593,7 @@ $('vEx').addEventListener('click',ev=>{const b=ev.target.closest('button[data-a]
  salvar();rTr(L)});
 
 async function finalizar(L){const ini=st.and&&st.and.l===L?st.and.ini:null;const agora=new Date();
- let sf=0,vol=0;st.t[L].forEach(e=>e.s.forEach(s=>{if(s.f){sf++;vol+=(+s.r||0)*(+s.k||0)}}));const dur=ini?Math.max(1,Math.round((agora-ini)/60000)):0;
+ let sf=0,vol=0;st.t[L].forEach(e=>e.s.forEach(s=>{if(s.f){sf++;if(!isAer(e))vol+=(+s.r||0)*(+s.k||0)}}));const dur=ini?Math.max(1,Math.round((agora-ini)/60000)):0;
  const rec={id:hoje()+'_'+L+'_'+agora.getTime(),data:hoje(),l:L,ini:ini?new Date(ini).toTimeString().slice(0,5):'',fim:agora.toTimeString().slice(0,5),
   ex:st.t[L].map(e=>({n:e.n,g:e.g,s:e.s.map(s=>({r:s.r,k:s.k,f:s.f}))}))};
  hist.push(rec);hist.sort((a,b)=>a.id<b.id?-1:1);
@@ -558,8 +601,27 @@ async function finalizar(L){const ini=st.and&&st.and.l===L?st.and.ini:null;const
  const nx=LET[(LET.indexOf(L)+1)%4];st.prox=nx;
  salvar();if(LET.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);mostrar(null);diaSel=hoje();mesVer=new Date();mesVer.setDate(1);cal();
  confete();celebra({ic:'🔥',t:'Treino '+L+' finalizado!',m:frase(),stats:[[sf,'séries'],[vol>=1000?(vol/1000).toFixed(1).replace('.',',')+' t':vol+' kg','volume'],[dur?dur+' min':'—','duração']],extra:'Gravado no calendário. Amanhã: Treino '+nx+'.',bt:'Fechar',conf:0});
+ bkEnvia(true);
  if(db&&dbPronto){try{await db.doc('historico/'+rec.id).set({j:JSON.stringify(rec)});sync('✓ Salvo')}catch(e){sync('✓ Salvo')}}}
 
+
+let catCtx=null,catG='Todos';
+function abreCat(L,i){const e=i>=0?st.t[L][i]:null;catCtx={L,i};const gs=new Set(catalogo().map(x=>x.g));catG=e&&gs.has(e.g)?e.g:'Todos';
+ $('cat').innerHTML=`<div class="cats" role="dialog" aria-label="Catálogo de exercícios"><div class="cath"><b>${e?'Trocar exercício':'Adicionar exercício'}</b>${e?`<small>No lugar de: ${esc(e.n)}</small>`:''}<button class="catx" data-c="x" aria-label="Fechar">✕</button></div><input id="catq" type="search" placeholder="Buscar exercício…" autocomplete="off"><div class="catg" id="catg"></div><div class="catl" id="catl"></div></div>`;
+ $('cat').hidden=false;requestAnimationFrame(()=>$('cat').classList.add('on'));catLista();$('catq').addEventListener('input',catLista)}
+function catLista(){const q=($('catq')?.value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const all=catalogo();const gs=['Todos',...ORDEM_G.filter(g=>all.some(x=>x.g===g))];
+ $('catg').innerHTML=gs.map(g=>`<button class="${g===catG?'on':''}" data-c="g" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+ const atual=catCtx.i>=0?st.t[catCtx.L][catCtx.i].n:'';
+ const l=all.filter(x=>(catG==='Todos'||x.g===catG)&&(!q||x.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)));
+ $('catl').innerHTML=l.length?l.map((x,k)=>`<button class="cati${x.n===atual?' at':''}" data-c="i" data-n="${esc(x.n)}"><span class="catt" style="${x.v?`background-image:url(https://i.ytimg.com/vi/${x.v}/mqdefault.jpg)`:''}"></span><span class="catn"><b>${esc(x.n)}</b><small>${esc(x.g)}${x.n===atual?' · atual':''}</small></span><span class="catok">›</span></button>`).join(''):'<p class="vazio">Nenhum exercício encontrado.</p>'}
+function fechaCat(){$('cat').classList.remove('on');setTimeout(()=>{$('cat').hidden=true;$('cat').innerHTML=''},250)}
+$('cat').addEventListener('click',ev=>{if(ev.target===$('cat')){fechaCat();return}const b=ev.target.closest('[data-c]');if(!b)return;
+ if(b.dataset.c==='x'){fechaCat();return}
+ if(b.dataset.c==='g'){catG=b.dataset.g;catLista();return}
+ if(b.dataset.c==='i'){const x=catalogo().find(y=>y.n===b.dataset.n);if(!x)return;const{L,i}=catCtx;
+  if(i>=0){const e=st.t[L][i];const mud=e.n!==x.n;e.n=x.n;e.g=x.g;e.v=x.v;if(mud)e.s.forEach(s=>{s.k=isAer(e)?0:0;s.f=false;if(isAer(e)&&e.aq)s.r=10})}
+  else{const n=mk(x.n,x.g,isAer(x)?1:3,isAer(x)?10:12,0);n.v=x.v;st.t[L].push(n)}
+  salvar();fechaCat();rTr(L);toast(i>=0?'Exercício trocado: '+x.n:'Exercício adicionado: '+x.n)}});
 
 const VERS=[["Posso todas as coisas em Cristo que me fortalece.", "Filipenses 4:13"], ["O meu Deus, segundo as suas riquezas, suprirá todas as vossas necessidades em glória, por Cristo Jesus.", "Filipenses 4:19"], ["Aquele que em vós começou a boa obra a aperfeiçoará até ao dia de Jesus Cristo.", "Filipenses 1:6"], ["Dá força ao cansado, e multiplica as forças ao que não tem nenhum vigor.", "Isaías 40:29"], ["Os que esperam no Senhor renovarão as forças, subirão com asas como águias.", "Isaías 40:31"], ["Não temas, porque eu sou contigo; não te assombres, porque eu sou teu Deus.", "Isaías 41:10"], ["Eu, o Senhor teu Deus, te tomo pela tua mão direita; e te digo: Não temas, que eu te ajudo.", "Isaías 41:13"], ["Quando passares pelas águas estarei contigo.", "Isaías 43:2"], ["A minha benignidade não se desviará de ti.", "Isaías 54:10"], ["Tu conservarás em paz aquele cuja mente está firme em ti; porque ele confia em ti.", "Isaías 26:3"], ["O Senhor te guiará continuamente.", "Isaías 58:11"], ["Eis que Deus é a minha salvação; nele confiarei, e não temerei.", "Isaías 12:2"], ["A palavra de nosso Deus subsiste eternamente.", "Isaías 40:8"], ["Esforça-te, e tem bom ânimo; não temas, nem te espantes; porque o Senhor teu Deus é contigo.", "Josué 1:9"], ["Ele não te deixará nem te desamparará.", "Deuteronômio 31:6"], ["O Senhor, pois, é aquele que vai adiante de ti; ele será contigo.", "Deuteronômio 31:8"], ["É Deus o que me cinge de força e aperfeiçoa o meu caminho.", "Salmos 18:32"], ["O Senhor é a minha força e o meu escudo.", "Salmos 28:7"], ["Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.", "Salmos 46:1"], ["O Senhor é o meu pastor, nada me faltará.", "Salmos 23:1"], ["Não temeria mal algum, porque tu estás comigo.", "Salmos 23:4"], ["O Senhor é a minha luz e a minha salvação; a quem temerei?", "Salmos 27:1"], ["Provai, e vede que o Senhor é bom.", "Salmos 34:8"], ["Deleita-te também no Senhor, e te concederá os desejos do teu coração.", "Salmos 37:4"], ["Entrega o teu caminho ao Senhor; confia nele, e ele o fará.", "Salmos 37:5"], ["Lança o teu cuidado sobre o Senhor, e ele te susterá.", "Salmos 55:22"], ["Aos seus anjos dará ordem a teu respeito, para te guardarem em todos os teus caminhos.", "Salmos 91:11"], ["Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará.", "Salmos 91:1"], ["O meu socorro vem do Senhor que fez o céu e a terra.", "Salmos 121:2"], ["O Senhor guardará a tua entrada e a tua saída, desde agora e para sempre.", "Salmos 121:8"], ["Este é o dia que fez o Senhor; regozijemo-nos, e alegremo-nos nele.", "Salmos 118:24"], ["Deus é a fortaleza do meu coração, e a minha porção para sempre.", "Salmos 73:26"], ["Só ele é a minha rocha e a minha salvação.", "Salmos 62:2"], ["Instruir-te-ei, e ensinar-te-ei o caminho que deves seguir.", "Salmos 32:8"], ["Tenho posto o Senhor continuamente diante de mim.", "Salmos 16:8"], ["Bendize, ó minha alma, ao Senhor, e não te esqueças de nenhum de seus benefícios.", "Salmos 103:2"], ["O choro pode durar uma noite, mas a alegria vem pela manhã.", "Salmos 30:5"], ["Não negará bem algum aos que andam na retidão.", "Salmos 84:11"], ["O Senhor aperfeiçoará o que me toca.", "Salmos 138:8"], ["Perto está o Senhor de todos os que o invocam.", "Salmos 145:18"], ["Sara os quebrantados de coração, e lhes ata as suas feridas.", "Salmos 147:3"], ["Em paz também me deitarei e dormirei, porque só tu, Senhor, me fazes habitar em segurança.", "Salmos 4:8"], ["Lâmpada para os meus pés é tua palavra, e luz para o meu caminho.", "Salmos 119:105"], ["O Senhor é a minha rocha, e o meu lugar forte, e o meu libertador.", "Salmos 18:2"], ["Os que confiam no Senhor serão como o monte de Sião, que não se abala.", "Salmos 125:1"], ["Confia no Senhor de todo o teu coração.", "Provérbios 3:5"], ["Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.", "Provérbios 3:6"], ["Confia ao Senhor as tuas obras, e teus pensamentos serão estabelecidos.", "Provérbios 16:3"], ["Torre forte é o nome do Senhor; a ela correrá o justo, e estará em alto refúgio.", "Provérbios 18:10"], ["Sete vezes cairá o justo, e se levantará.", "Provérbios 24:16"], ["A alegria do Senhor é a vossa força.", "Neemias 8:10"], ["O Senhor pelejará por vós, e vos calareis.", "Êxodo 14:14"], ["O Senhor é a minha força, e o meu cântico.", "Êxodo 15:2"], ["O Senhor te abençoe e te guarde.", "Números 6:24"], ["Eu bem sei os pensamentos que tenho a vosso respeito: pensamentos de paz, e não de mal.", "Jeremias 29:11"], ["Clama a mim, e responder-te-ei.", "Jeremias 33:3"], ["Bendito o homem que confia no Senhor, e cuja esperança é o Senhor.", "Jeremias 17:7"], ["As suas misericórdias não têm fim; novas são cada manhã.", "Lamentações 3:22-23"], ["O Senhor é bom, ele serve de fortaleza no dia da angústia.", "Naum 1:7"], ["O Senhor teu Deus, o poderoso, está no meio de ti.", "Sofonias 3:17"], ["O Senhor Deus é a minha força.", "Habacuque 3:19"], ["Não por força nem por violência, mas sim pelo meu Espírito, diz o Senhor.", "Zacarias 4:6"], ["Buscai primeiro o reino de Deus, e a sua justiça, e todas estas coisas vos serão acrescentadas.", "Mateus 6:33"], ["Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.", "Mateus 11:28"], ["Eu estou convosco todos os dias, até a consumação dos séculos.", "Mateus 28:20"], ["Para Deus todas as coisas são possíveis.", "Mateus 19:26"], ["Pedi, e dar-se-vos-á; buscai, e encontrareis; batei, e abrir-se-vos-á.", "Mateus 7:7"], ["Tudo é possível ao que crê.", "Marcos 9:23"], ["Para Deus nada é impossível.", "Lucas 1:37"], ["Deixo-vos a paz, a minha paz vos dou.", "João 14:27"], ["Tende bom ânimo, eu venci o mundo.", "João 16:33"], ["Eu vim para que tenham vida, e a tenham com abundância.", "João 10:10"], ["Não se turbe o vosso coração; credes em Deus, crede também em mim.", "João 14:1"], ["Se, pois, o Filho vos libertar, verdadeiramente sereis livres.", "João 8:36"], ["Todas as coisas contribuem juntamente para o bem daqueles que amam a Deus.", "Romanos 8:28"], ["Se Deus é por nós, quem será contra nós?", "Romanos 8:31"], ["Em todas estas coisas somos mais do que vencedores, por aquele que nos amou.", "Romanos 8:37"], ["O Deus de esperança vos encha de todo o gozo e paz em crença.", "Romanos 15:13"], ["Fiel é Deus, que vos não deixará tentar acima do que podeis.", "1 Coríntios 10:13"], ["O vosso trabalho não é vão no Senhor.", "1 Coríntios 15:58"], ["Fazei tudo para glória de Deus.", "1 Coríntios 10:31"], ["O vosso corpo é o templo do Espírito Santo, que habita em vós.", "1 Coríntios 6:19"], ["A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza.", "2 Coríntios 12:9"], ["Se alguém está em Cristo, nova criatura é.", "2 Coríntios 5:17"], ["O interior, contudo, se renova de dia em dia.", "2 Coríntios 4:16"], ["Não nos cansemos de fazer bem, porque a seu tempo ceifaremos, se não houvermos desfalecido.", "Gálatas 6:9"], ["Fortalecei-vos no Senhor e na força do seu poder.", "Efésios 6:10"], ["Ele é poderoso para fazer tudo muito mais abundantemente além daquilo que pedimos ou pensamos.", "Efésios 3:20"], ["Tudo quanto fizerdes, fazei-o de todo o coração, como ao Senhor.", "Colossenses 3:23"], ["Fiel é o Senhor, que vos confirmará, e guardará do maligno.", "2 Tessalonicenses 3:3"], ["A piedade para tudo é proveitosa, tendo a promessa da vida presente e da que há de vir.", "1 Timóteo 4:8"], ["Deus não nos deu o espírito de temor, mas de fortaleza, e de amor, e de moderação.", "2 Timóteo 1:7"], ["Não te deixarei, nem te desampararei.", "Hebreus 13:5"], ["Corramos com paciência a carreira que nos está proposta.", "Hebreus 12:1"], ["Cheguemos, pois, com confiança ao trono da graça.", "Hebreus 4:16"], ["Fiel é o que prometeu.", "Hebreus 10:23"], ["Se algum de vós tem falta de sabedoria, peça-a a Deus, e ser-lhe-á dada.", "Tiago 1:5"], ["Chegai-vos a Deus, e ele se chegará a vós.", "Tiago 4:8"], ["Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.", "1 Pedro 5:7"], ["Maior é o que está em vós do que o que está no mundo.", "1 João 4:4"], ["Esta é a vitória que vence o mundo, a nossa fé.", "1 João 5:4"], ["Amado, desejo que te vá bem em todas as coisas, e que tenhas saúde.", "3 João 1:2"], ["Deus limpará de seus olhos toda a lágrima.", "Apocalipse 21:4"]];
 function versDia(){const d=hoje();let x=0;for(const c of d)x=(x*31+c.charCodeAt(0))>>>0;return VERS[x%VERS.length]}
@@ -587,11 +649,35 @@ function det(){const ss=hist.filter(h=>h.data===diaSel);
 $('grid').addEventListener('click',ev=>{const b=ev.target.closest('.dia[data-d]');if(!b)return;diaSel=b.dataset.d;cal()});
 $('mAnt').onclick=()=>{mesVer.setMonth(mesVer.getMonth()-1);cal()};$('mPro').onclick=()=>{mesVer.setMonth(mesVer.getMonth()+1);cal()};
 
-function aba(c){$('vTre').style.display=c?'none':'block';$('vCal').style.display=c?'block':'none';$('tTre').setAttribute('aria-selected',!c);$('tCal').setAttribute('aria-selected',c);if(c){cal();$('bkTxt').value=JSON.stringify({...st,hist})}}
+function aba(c){$('vTre').style.display=c?'none':'block';$('vCal').style.display=c?'block':'none';$('tTre').setAttribute('aria-selected',!c);$('tCal').setAttribute('aria-selected',c);if(c){cal()}}
 $('tTre').onclick=()=>aba(false);$('tCal').onclick=()=>aba(true);
-$('bkCop').onclick=async()=>{try{await navigator.clipboard.writeText($('bkTxt').value);toast('Dados copiados')}catch(e){$('bkTxt').select();toast('Selecione e copie o texto')}};
-$('bkRes').onclick=async()=>{try{const j=JSON.parse($('bkTxt').value);if(!j.t||!j.hist)throw 0;st={t:j.t,prox:j.prox||'A',and:j.and||null};hist=j.hist;salvar();render();cal();toast('Dados restaurados');
- if(db&&dbPronto)for(const r of hist){try{await db.doc('historico/'+r.id).set({j:JSON.stringify(r)})}catch(e){}}}catch(e){toast('Texto inválido')}};
+
+const BKK='fitBackup';const bkCfg=()=>{try{return JSON.parse(localStorage.getItem(BKK))||{}}catch(e){return {}}};const bkSet=o=>{try{localStorage.setItem(BKK,JSON.stringify({...bkCfg(),...o}))}catch(e){}};
+function bkTela(){const c=bkCfg();const ok=!!c.url;$('bkCfg').hidden=ok;$('bkAcoes').hidden=!ok;
+ $('bkSt').textContent=!ok?'Não conectado':c.ultimo?'Último backup: '+new Date(c.ultimo).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'Conectado · nenhum backup ainda'}
+function bkProg(pct,txt){$('bkP').hidden=false;$('bkBar').style.width=pct+'%';$('bkPt').textContent=txt}
+function bkFim(ok,txt){setTimeout(()=>{$('bkP').hidden=true;const o=$('bkOk');o.hidden=false;o.className='bkok'+(ok?'':' erro');o.innerHTML=(ok?'✅ ':'⚠️ ')+txt;bkTela()},350)}
+async function bkEnvia(silencioso){const c=bkCfg();if(!c.url)return false;const dados={app:'Claudemir FIT',versao:1,em:new Date().toISOString(),t:st.t,prox:st.prox,hist};
+ const txt=JSON.stringify(dados);if(!silencioso){$('bkOk').hidden=true;bkProg(15,'Preparando seus dados…')}
+ try{if(!silencioso)bkProg(45,`Enviando ${(txt.length/1024).toFixed(1).replace('.',',')} KB ao Google Drive…`);
+  const r=await fetch(c.url.split('?')[0],{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:c.k,dados})});
+  if(!silencioso)bkProg(80,'Confirmando gravação…');const j=await r.json();if(!j.ok)throw new Error(j.erro||'falha');
+  bkSet({ultimo:j.quando||new Date().toISOString()});
+  if(!silencioso){bkProg(100,'Concluído');bkFim(true,`Backup salvo no seu Drive (pasta <b>Claudemir FIT</b>) · ${hist.length} treino(s) · ${(j.bytes/1024).toFixed(1).replace('.',',')} KB`)}else{bkTela();toast('☁ Backup salvo no Drive')}
+  return true}catch(e){if(!silencioso){bkProg(100,'Falhou');bkFim(false,e.message==='chave'?'Link de conexão inválido. Toque em “Trocar conexão”.':'Não consegui falar com o Drive. Confira a internet e tente de novo.')}return false}}
+let bkConf=false;
+async function bkRestaura(){const c=bkCfg();if(!c.url)return;const o=$('bkOk');
+ if(!bkConf){bkConf=true;o.hidden=false;o.className='bkok aviso';o.innerHTML='Restaurar substitui os treinos e o histórico deste celular pelo último backup do Drive. Toque em <b>⬇ Restaurar</b> de novo para confirmar.';setTimeout(()=>bkConf=false,8000);return}
+ bkConf=false;o.hidden=true;bkProg(20,'Buscando o backup no Drive…');
+ try{const r=await fetch(c.url.split('?')[0]+'?k='+encodeURIComponent(c.k));bkProg(70,'Conferindo os dados…');const j=await r.json();if(!j.ok)throw new Error(j.erro||'falha');
+  if(!j.dados||!j.dados.t)throw new Error('vazio');
+  st={t:j.dados.t,prox:j.dados.prox||'A',and:null};hist=j.dados.hist||[];garanteAQ();salvar();render();cal();
+  bkProg(100,'Concluído');bkFim(true,`Restaurado o backup de ${new Date(j.dados.em||j.quando).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})} · ${hist.length} treino(s)`)}
+ catch(e){bkProg(100,'Falhou');bkFim(false,e.message==='vazio'?'Ainda não há backup no Drive.':e.message==='chave'?'Link de conexão inválido.':'Não consegui buscar o backup. Tente de novo.')}}
+$('bkSalvar').onclick=()=>{const v=$('bkUrl').value.trim();let u;try{u=new URL(v)}catch(e){toast('Cole o link completo de conexão');return}
+ const k=u.searchParams.get('k');if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(v)||!k){toast('Link inválido: precisa ser do Google Apps Script e ter ?k=');return}bkSet({url:v,k});bkTela();bkEnvia(false)};
+$('bkFaz').onclick=()=>bkEnvia(false);$('bkVolta').onclick=bkRestaura;$('bkTroca').onclick=()=>{try{localStorage.removeItem(BKK)}catch(e){}$('bkOk').hidden=true;bkTela()};
+bkTela();
 
 carregarLocal();render();cal();rota();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -609,7 +695,7 @@ addEventListener('appinstalled',()=>{$('instc').hidden=true;toast('App instalado
   hs.docs.forEach(x=>{try{const r=JSON.parse(x.data().j);map[r.id]=r;nuvem.add(r.id)}catch(e){}});
   const faltam=hist.filter(h=>!nuvem.has(h.id));
   hist=Object.values(map).sort((a,b)=>a.id<b.id?-1:1);
-  dbPronto=true;clearTimeout(timer);salvarLocal();render();cal();if(cur)$('vEx').innerHTML=telaHTML(cur);sync('✓ Salvo');
+  garanteAQ();dbPronto=true;clearTimeout(timer);salvarLocal();render();cal();if(cur)$('vEx').innerHTML=telaHTML(cur);sync('✓ Salvo');
   if(!sn.exists&&sn.metadata?.fromCache===false&&(hist.length||localStorage.getItem(KEY)))enviar();
   for(const r of faltam){try{await db.doc('historico/'+r.id).set({j:JSON.stringify(r)})}catch(e){}}
  }catch(e){clearTimeout(timer);sync('✓ Salvo')}})();
