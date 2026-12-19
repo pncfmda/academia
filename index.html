@@ -622,6 +622,29 @@ header::before{content:"";position:absolute;inset:-50% -20%;background:linear-gr
 @keyframes respira{50%{transform:translateY(-3px) rotate(-3deg)}}
 .tr.prox .seta{animation:aponta 1.4s ease-in-out infinite}
 @keyframes aponta{50%{transform:translateX(5px)}}
+
+/* exercício recolhível */
+.exh[data-a=tog]{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;padding-right:22px}
+.exseta{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:20px;color:var(--mut);transition:transform .3s;line-height:1}
+.ex.ab .exseta{transform:translateY(-50%) rotate(180deg)}
+.exc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
+.exc>*{min-height:0}
+.ex.ab .exc{grid-template-rows:1fr}
+.exc{overflow:hidden}
+.ex:not(.ab) .exc>*{visibility:hidden}
+.ex.ab .exc{overflow:visible}
+.num b{color:#168821}
+/* ilustração */
+.exi.fig::after{display:none}
+.exi.fig{background:#fff;display:block;width:88px;height:66px;border-radius:12px}
+.exi.fig i{position:absolute;inset:0;background-image:url(icons/exercicios.jpg);background-size:200% 5800%;background-repeat:no-repeat}
+.exi.fig i+i{animation:figx 2.4s ease-in-out infinite}
+@keyframes figx{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.exi.fig i+i{animation:none}}
+/* vídeo menor, abaixo das séries */
+.ytw{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);text-align:center}
+.ytw .yt{width:50%;max-width:180px;aspect-ratio:3/4!important;max-height:none;margin:0 auto}
+.ytw .ytl{margin-top:6px}
 /* vídeos curtos (formato vertical) */
 .yt{aspect-ratio:3/4;max-width:340px;max-height:58vh;margin-left:auto;margin-right:auto}
 .ytl{display:block;text-align:center;font-size:12.5px;color:var(--mut)}.ytl a{color:var(--acc);font-weight:700}
@@ -678,15 +701,20 @@ function cab(){const L=st.prox;$('hLetra').textContent=L;$('hLetra').style.color
  const d=new Date(),mes=dstr(d).slice(0,7);const ini=new Date(d);ini.setDate(d.getDate()-((d.getDay()+6)%7));const ini_s=dstr(ini);
  $('sMes').textContent=hist.filter(h=>h.data.startsWith(mes)).length;$('sSem').textContent=hist.filter(h=>h.data>=ini_s).length;$('sTot').textContent=hist.length}
 
-function exHTML(L,e,i,ed){const un=isAer(e)?'min':'rep';const vid=vidId(e);const ok=e.s.length&&e.s.every(s=>s.f);
- return `<div class="ex${ok?' ok':''}" data-l="${L}" data-i="${i}">
+const IMG={"Extensora - Cadeira Articulada": 26, "Leg Press 45° - Máquina Articulada": 27, "Passada - Duplo Halter": 13, "Agachamento Guiado - Hack": 23, "Afundo - Halter": 14, "Panturrilha no Smith com Step": 38, "Bicicleta": 5, "Puxada Aberta - Pronada": 57, "Pulldown - Polia Alta": 48, "Remada Baixa - Barra Reta": 39, "Remada Cavalinho - Polia": 4, "Remada Curvada - Barra - Pronada": 3, "Rosca Alternada - Halteres - Em Pé": 11, "Rosca Martelo - Halter - Em Pé": 24, "Abdutor - Cadeira Articulada": 50, "Agachamento - Barra - Livre": 2, "Cadeira Flexora - Máquina Articulada": 41, "Agachamento Sumo - Barra": 49, "Flexora - Mesa/Cama - Unilateral": 30, "Elevação Pélvica - Máquina Articulada": 1, "Flexão Plantar - Máquina": 40, "Salto no Step": 16, "Crucifixo - Peck Deck": 6, "Supino Inclinado - Máquina Articulada": 28, "Tríceps Coice - Unilateral - Polia Baixa": 52, "Tríceps Pulley - Crossover - Barra - Polia Alta": 53, "Desenvolvimento - Duplo Halter": 15, "Elevação Frontal - Halter": 21, "Elevação Lateral - Halter": 43, "Abdominal Infra - Alternado": 20, "Abdominal Infra - Solo": 35, "Abdominal Supra - Unilateral": 10, "Prancha Alta - Isométrica": 33, "Esteira": 56, "Elíptico (Transport)": 19, "Agachamento no Smith": 44, "Agachamento Búlgaro - Halteres": 45, "Leg Press Horizontal": 31, "Stiff - Barra": 47, "Glúteo Coice - Polia": 22, "Cadeira Adutora": 51, "Remada Unilateral - Halter (Serrote)": 32, "Puxada Frente - Triângulo": 55, "Rosca Direta - Barra W": 17, "Rosca Scott": 34, "Supino Reto - Barra": 0, "Supino Inclinado - Halteres": 25, "Crucifixo Reto - Halteres": 12, "Crossover - Polia Alta": 7, "Tríceps Testa - Barra W": 18, "Tríceps Corda - Polia Alta": 54, "Tríceps Francês - Halter": 46, "Desenvolvimento - Máquina": 29, "Crucifixo Invertido - Peck Deck": 37, "Crucifixo Inverso - Halteres": 36, "Abdominal na Polia - Ajoelhado": 8, "Prancha Lateral": 42, "Panturrilha no Leg Press": 9};const NIMG=58;
+const aberto=new Set();
+function imgEx(e){if(e.n in IMG)return IMG[e.n];const b=String(e.n).split(' - ')[0];const k=Object.keys(IMG).find(n=>n.split(' - ')[0]===b);return k?IMG[k]:-1}
+function figHTML(e){const r=imgEx(e);if(r<0)return '<span class="exi exv" aria-hidden="true">🏋</span>';const y=NIMG>1?(r/(NIMG-1)*100):0;return `<span class="exi fig" aria-hidden="true"><i style="background-position:0 ${y}%"></i><i style="background-position:100% ${y}%"></i></span>`}
+function exHTML(L,e,i,ed){const un=isAer(e)?'min':'rep';const ok=e.s.length&&e.s.every(s=>s.f);const ab=ed||aberto.has(L+':'+i);const fe=e.s.filter(s=>s.f).length;
+ return `<div class="ex${ok?' ok':''}${ab?' ab':''}" data-l="${L}" data-i="${i}">
  ${ed?`<div class="edit"><input data-f="n" value="${esc(e.n)}" aria-label="Nome do exercício"><div class="ser"><input data-f="g" value="${esc(e.g)}" aria-label="Grupo muscular"><button class="mini del" data-a="del">Remover</button></div></div>`
- :`<div class="exh">${vid?`<button class="exi" data-a="ver" style="background-image:url(https://i.ytimg.com/vi/${vid}/mqdefault.jpg)" aria-label="Ver vídeo de ${esc(e.n)}"></button>`:'<span class="exi exv">🏋</span>'}<div class="exn">${e.aq?'<span class="aqs">🔥 Aquecimento · 10 min</span>':''}<h3>${esc(e.n)}</h3><div class="grp">${esc(e.g)}</div></div><div class="exr"><span class="num">${e.s.length} × ${esc(e.s[0]?.r??'')}${un==='min'?' min':''}</span><button class="troca" data-a="trocar" aria-label="Trocar exercício">⇄ Trocar</button></div></div>`}
+ :`<div class="exh" data-a="tog" role="button" tabindex="0" aria-expanded="${ab}">${figHTML(e)}<div class="exn">${e.aq?'<span class="aqs">🔥 Aquecimento · 10 min</span>':''}<h3>${esc(e.n)}</h3><div class="grp">${esc(e.g)}</div></div><div class="exr"><span class="num">${fe?`<b>${fe}/${e.s.length}</b> · `:''}${e.s.length} × ${esc(e.s[0]?.r??'')}${un==='min'?' min':''}</span><button class="troca" data-a="trocar" aria-label="Trocar exercício">⇄ Trocar</button></div><span class="exseta" aria-hidden="true">⌄</span></div>`}<div class="exc"><div class="exci">
  ${ed?`<div class="edit" style="margin-top:8px"><input data-f="v" value="${esc(e.v||'')}" placeholder="Colar link do YouTube para trocar o vídeo" aria-label="Link do vídeo"></div>`:''}
- ${(id=>id?`<div class="yt"><button class="ytb" data-a="play" data-id="${id}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)" aria-label="Assistir vídeo: ${esc(e.n)}"><span>▶</span></button></div><span class="ytl">Demonstração de até 20 s · <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">ver no YouTube ↗</a></span>`:`<a class="vid" href="${esc(busca(e))}" target="_blank" rel="noopener">▶ Procurar vídeo no YouTube</a>`)(vidId(e))}
+ 
  <div class="row cab"><span>Série</span><span>${un==='min'?'Minutos':'Repetições'}</span><span>${un==='min'?'Nível':'Peso (kg)'}</span><span>Feito</span></div>
  ${e.s.map((s,j)=>`<div class="row" data-j="${j}"><span class="n">${j+1}</span><input inputmode="numeric" data-f="r" value="${esc(s.r)}" aria-label="${un} da série ${j+1}"><input inputmode="decimal" data-f="k" value="${esc(s.k)}" aria-label="Peso da série ${j+1}"><button class="chk${s.f?' on':''}" data-a="chk" aria-pressed="${s.f}" aria-label="Série ${j+1} feita">✓</button></div>`).join('')}
- <div class="ser"><button class="mini" data-a="mais">＋ Série</button><button class="mini" data-a="menos">− Série</button></div></div>`}
+ <div class="ser"><button class="mini" data-a="mais">＋ Série</button><button class="mini" data-a="menos">− Série</button></div>
+ ${(id=>id?`<div class="ytw"><div class="yt"><button class="ytb" data-a="play" data-id="${id}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)" aria-label="Assistir vídeo: ${esc(e.n)}"><span>▶</span></button></div><span class="ytl">Demonstração de até 20 s · <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">ver no YouTube ↗</a></span></div>`:`<a class="vid" href="${esc(busca(e))}" target="_blank" rel="noopener">▶ Procurar vídeo no YouTube</a>`)(vidId(e))}</div></div></div>`}
 
 function trHTML(L){const[f,t]=feitas(L);const and=st.and&&st.and.l===L;
  return `<article class="tr${st.prox===L?' prox':''}" style="--c:var(--${L})">
@@ -707,7 +735,7 @@ let cur=null;
 function render(){const ord=[...LET.slice(LET.indexOf(st.prox)),...LET.slice(0,LET.indexOf(st.prox))];$('vTre').innerHTML=ord.map(trHTML).join('');cab()}
 function rTr(L){if(cur===L)$('vEx').innerHTML=telaHTML(L);cab()}
 function atProg(L){const[f,t]=feitas(L);const o=$('vEx');o.querySelector('.prog i').style.width=(t?f/t*100:0)+'%';o.querySelector('.cnt').textContent=f+'/'+t}
-function mostrar(L){cur=L;confirmando=null;const tela=!!L;
+function mostrar(L){if(L!==cur)aberto.clear();cur=L;confirmando=null;const tela=!!L;
  for(const id of['topo','navw','instw','vTre','vCal'])$(id).style.display=tela?'none':'';
  if(!tela){aba(false)}
  $('vEx').style.display=tela?'block':'none';
@@ -724,18 +752,20 @@ $('vEx').addEventListener('input',ev=>{const inp=ev.target,ex=inp.closest('.ex')
  salvar()});
 
 $('vEx').addEventListener('change',ev=>{const inp=ev.target;if(inp.dataset.f==='v'){rTr(inp.closest('.ex').dataset.l)}});
-$('vEx').addEventListener('click',ev=>{const b=ev.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;
+function togEx(hd){const ex=hd.closest('.ex');const L=ex.dataset.l,k=L+':'+ex.dataset.i;if(editando.has(L))return;const v=!aberto.has(k);v?aberto.add(k):aberto.delete(k);ex.classList.toggle('ab',v);hd.setAttribute('aria-expanded',v);if(!v){const f=ex.querySelector('.yt iframe');if(f){const id=f.src.split('/embed/')[1].split('?')[0];f.outerHTML=`<button class="ytb" data-a="play" data-id="${id}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)" aria-label="Assistir vídeo"><span>▶</span></button>`}}else setTimeout(()=>ex.scrollIntoView({behavior:'smooth',block:'nearest'}),60)}
+$('vEx').addEventListener('keydown',ev=>{const hd=ev.target.closest&&ev.target.closest('.exh[data-a=tog]');if(hd&&ev.target===hd&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();togEx(hd)}});
+$('vEx').addEventListener('click',ev=>{const b=ev.target.closest('button[data-a],.exh[data-a=tog]');if(!b)return;const a=b.dataset.a;
+ if(a==='tog'){togEx(b);return}
  if(a==='voltar'){voltar();return}
- if(a==='ver'){const y=b.closest('.ex').querySelector('.yt');if(y){y.scrollIntoView({behavior:'smooth',block:'center'});y.querySelector('.ytb')?.click()}return}
  if(a==='play'){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&mute=1&rel=0&playsinline=1&start=0&end=20&modestbranding=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Vídeo do exercício';b.replaceWith(f);return}const ex=b.closest('.ex');const L=b.dataset.l||ex?.dataset.l;
  if(a==='trocar'){abreCat(L,+ex.dataset.i);return}
  if(ex){const e=st.t[L][+ex.dataset.i];
   if(a==='chk'){try{navigator.vibrate?.(e.s[+b.closest('.row').dataset.j].f?0:25)}catch(_){}const j=+b.closest('.row').dataset.j;e.s[j].f=!e.s[j].f;b.classList.toggle('on',e.s[j].f);b.setAttribute('aria-pressed',e.s[j].f);
    if(e.s[j].f&&!(st.and&&st.and.l===L)){st.and={l:L,ini:Date.now()};salvar();rTr(L);return}
-   ex.classList.toggle('ok',e.s.every(s=>s.f));atProg(L);salvar();{const[f2,t2]=feitas(L);$('vEx').querySelector('.fbar .fin')?.classList.toggle('pronto',f2===t2)}
+   ex.classList.toggle('ok',e.s.every(s=>s.f));{const fe=e.s.filter(s=>s.f).length,nm=ex.querySelector('.num');if(nm)nm.innerHTML=(fe?`<b>${fe}/${e.s.length}</b> · `:'')+nm.innerHTML.replace(/^<b>.*?<\/b> · /,'')}atProg(L);salvar();{const[f2,t2]=feitas(L);$('vEx').querySelector('.fbar .fin')?.classList.toggle('pronto',f2===t2)}
    if(e.s[j].f){flutua(b,'+1 série');const exOk=e.s.every(s=>s.f);const[f3,t3]=feitas(L);
     if(f3===t3){setTimeout(()=>celebra({ic:'🏆',t:'Treino '+L+' completo!',m:frase(),extra:'Todas as '+t3+' séries feitas. Agora é só finalizar e salvar.',bt:'Finalizar e salvar',fn:()=>finalizar(L),conf:1}),450)}
-    else if(exOk){const nEx=st.t[L].filter(x=>x.s.every(s=>s.f)).length;burst(ex);setTimeout(()=>celebra({ic:'💪',t:e.n+' ✓',m:frase(),extra:nEx+' de '+st.t[L].length+' exercícios concluídos',auto:2200}),300)}}
+    else if(exOk){const nEx=st.t[L].filter(x=>x.s.every(s=>s.f)).length;burst(ex);{const i0=+ex.dataset.i;setTimeout(()=>{aberto.delete(L+':'+i0);const nx=st.t[L].findIndex((x,ii)=>ii>i0&&!x.s.every(s=>s.f));const n2=nx<0?st.t[L].findIndex(x=>!x.s.every(s=>s.f)):nx;if(n2>=0)aberto.add(L+':'+n2);rTr(L);if(n2>=0)setTimeout(()=>$('vEx').querySelector(`.ex[data-i="${n2}"]`)?.scrollIntoView({behavior:'smooth',block:'start'}),80)},2400)}setTimeout(()=>celebra({ic:'💪',t:e.n+' ✓',m:frase(),extra:nEx+' de '+st.t[L].length+' exercícios concluídos',auto:2200}),300)}}
    return}
   if(a==='mais'){const u=e.s[e.s.length-1]||{r:12,k:0};e.s.push({r:u.r,k:u.k,f:false})}
   if(a==='menos'&&e.s.length>1)e.s.pop();
