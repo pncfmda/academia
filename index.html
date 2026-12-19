@@ -1115,5 +1115,40 @@ addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest
 .tr:hover{box-shadow:0 2px 4px rgba(15,23,42,.06),0 14px 30px -14px rgba(15,23,42,.24)!important}
 .tr.prox{box-shadow:0 2px 4px rgba(15,23,42,.06),0 12px 28px -14px rgba(15,23,42,.26)!important}
 </style>
+<style>
+/* celular: telas mais baixas, espaços otimizados */
+@media (max-width:600px){
+ header{padding:calc(10px + env(safe-area-inset-top)) 0 50px!important}
+ .brand{gap:4px!important}
+ .brand .logo{width:48px!important;height:48px!important;border-radius:14px!important}
+ .brand b{font-size:22px!important}
+ .brand i{font-size:11px!important;margin-top:0!important}
+ .aluno{margin-top:10px!important;padding:7px 10px!important;gap:10px!important;border-radius:16px!important}
+ .av{width:46px!important;height:46px!important;font-size:18px!important;border-width:2px!important}
+ .alun small{font-size:9.5px!important}
+ .alun h1{font-size:17px!important}
+ .imcc{margin-top:3px!important;font-size:10.5px!important;padding:1px 8px 1px 6px!important}
+ .mets{gap:6px!important;margin-top:7px!important}
+ .mets div{min-height:40px!important;padding:4px 2px!important;border-radius:12px!important}
+ .mets b{font-size:14px!important}
+ .mets span{font-size:10px!important}
+ .stats{gap:6px!important;margin-top:6px!important}
+ .stats div{min-height:28px!important;padding:3px 6px!important;border-radius:11px!important}
+ .stats b{font-size:14px!important}
+ .stats span{font-size:10px!important}
+ nav{margin-top:-36px!important;padding:4px!important;border-radius:15px!important}
+ nav button{min-height:38px!important;padding:6px 8px!important;font-size:14px!important;border-radius:12px!important}
+ .instc{margin-top:8px!important;padding:7px 8px 7px 10px!important;gap:10px!important;border-radius:15px!important}
+ .instc b{font-size:13.5px!important}.instc small{font-size:11px!important}
+ #inst{min-height:34px!important;padding:0 12px!important}
+ .instl img{width:36px!important;height:36px!important;border-radius:10px!important}
+ #vTre{padding-top:10px!important}
+ .tr{margin-bottom:9px!important;border-radius:18px!important}
+ .trh{padding:10px 12px!important;gap:12px!important}
+ .bad{width:44px!important;height:44px!important;font-size:22px!important;border-radius:13px!important}
+ .trh h2{font-size:18px!important}
+ .grp{font-size:12px!important;margin-top:1px!important}
+}
+</style>
 </body>
 </html>
