@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Claudemir FIT">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,7 @@ input{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1p
 </style>
 </head>
 <body>
-<div id="splash"><div class="spx"><div class="orb"><svg class="anel" viewBox="0 0 200 200" aria-hidden="true"><circle class="a1" cx="100" cy="100" r="92"/><circle class="a2" cx="100" cy="100" r="80"/><circle class="a3" cx="100" cy="100" r="68"/></svg><i class="pt p1"></i><i class="pt p2"></i><i class="pt p3"></i><span class="spl" id="spl"><img src="icons/icon-192.png?v=2" alt=""></span></div><h1 class="spt" id="spt">Claudemir <em>FIT</em></h1><div class="spb"><i></i></div><small class="sps"><b id="spPct">0%</b> · <span id="spMsg">Preparando seus treinos…</span></small></div></div>
+<div id="splash"><div class="spx"><div class="orb"><svg class="anel" viewBox="0 0 200 200" aria-hidden="true"><circle class="a1" cx="100" cy="100" r="92"/><circle class="a2" cx="100" cy="100" r="80"/><circle class="a3" cx="100" cy="100" r="68"/></svg><i class="pt p1"></i><i class="pt p2"></i><i class="pt p3"></i><span class="spl" id="spl"><img src="icons/icon-192.png?v=3" alt=""></span></div><h1 class="spt" id="spt">Claudemir <em>FIT</em></h1><div class="spb"><i></i></div><small class="sps"><b id="spPct">0%</b> · <span id="spMsg">Preparando seus treinos…</span></small></div></div>
 <style>
 #splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(700px 420px at 0 0,rgba(18,140,90,.35),transparent 70%),radial-gradient(700px 420px at 100% 100%,rgba(26,63,156,.5),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 16px),#071D41;color:#fff;transition:opacity .4s .6s}
 #splash.sai{opacity:0}
@@ -71,7 +71,7 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
 <header id="topo">
  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
  <div class="wrap">
-  <div class="top"><div class="brand" id="brand"><span class="logo"><img src="icons/icon-192.png?v=2" alt=""></span><span><b>Claudemir <em>FIT</em></b><i id="brSub">Treinos A · B · C · D</i></span></div><span class="sync" id="sync" hidden>…</span></div>
+  <div class="top"><div class="brand" id="brand"><span class="logo"><img src="icons/icon-192.png?v=3" alt=""></span><span><b>Claudemir <em>FIT</em></b><i id="brSub">Treinos A · B · C · D</i></span></div><span class="sync" id="sync" hidden>…</span></div>
   <div class="aluno">
    <button class="av" id="hAv" aria-label="Abrir perfil"><span id="hAvI">C</span></button>
    <div class="alun"><small>Aluno</small><h1 id="hNome">Claudemir</h1><span class="imcc" id="hImcC">Complete seu perfil</span></div>
@@ -82,7 +82,7 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
  <div class="tri"></div>
 </header>
 <div class="wrap" id="navw"><nav role="tablist"><button id="tTre" role="tab" aria-selected="true">Treinos</button><button id="tCal" role="tab" aria-selected="false">Calendário</button><button id="tPerf" role="tab" aria-selected="false">Perfil</button></nav></div>
-<div class="wrap" id="instw"><div class="instc" id="instc" hidden><span class="instl"><img src="icons/icon-192.png?v=2" alt=""></span><div><b>Instale o Claudemir FIT</b><small>Abre em tela cheia e funciona sem internet</small></div><button id="inst">Instalar</button><button id="instx" aria-label="Agora não">✕</button></div></div>
+<div class="wrap" id="instw"><div class="instc" id="instc" hidden><span class="instl"><img src="icons/icon-192.png?v=3" alt=""></span><div><b>Instale o Claudemir FIT</b><small>Abre em tela cheia e funciona sem internet</small></div><button id="inst">Instalar</button><button id="instx" aria-label="Agora não">✕</button></div></div>
 
 <style>
 #vTre{padding:18px 0 30px}
@@ -858,7 +858,7 @@ let cur=null,exclL=null;
 let novoAb=false;
 const proxNova=()=>{for(let c=69;c<=90;c++){const k=String.fromCharCode(c);if(!st.t[k])return k}return null};
 function novoHTML(){const N=proxNova();if(!N)return'';
- if(!novoAb)return `<button class="trnovo" data-a="novo">＋ Criar Treino ${N}</button>`;
+ if(!novoAb)return `<button class="trnovo" data-a="novo" style="--c:var(--${N})"><span class="novoi">＋</span><span class="novot"><b>Criar Treino ${N}</b><small>Monte com o catálogo ou copie um treino</small></span><span class="seta">›</span></button>`;
  return `<div class="novoc"><div class="novoh"><b>Como montar o Treino ${N}?</b><button class="catx" data-a="novox" aria-label="Fechar">✕</button></div>
  <button class="novob" data-a="novocat"><span class="bad" style="--c:var(--${N})">${N}</span><span><b>Montar com o catálogo</b><small>Escolha os exercícios do estoque, um a um</small></span></button>
  <p class="novop">Ou comece copiando um treino que já existe:</p><div class="novol">${LET.map(l=>`<button class="novob mini2" data-a="novocp" data-l="${l}" style="--c:var(--${l})"><span class="bad">${l}</span><span><b>Copiar Treino ${l}</b><small>${esc(grp(l))}</small></span></button>`).join('')}</div></div>`}
@@ -1185,6 +1185,16 @@ addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest
 /* Trocar só aparece com o exercício aberto, no final */
 .trocaw{display:flex;justify-content:flex-end;margin-top:12px}
 .trocaw .troca{min-height:38px;padding:0 16px}
+</style>
+<style>
+/* botão criar treino: cartão no mesmo estilo dos treinos */
+.trnovo{display:flex!important;align-items:center;gap:12px;text-align:left;padding:12px 14px!important;min-height:0!important;background:#fff!important;border:2px dashed color-mix(in srgb,var(--c) 45%,#cfd8e6)!important;border-radius:18px!important;color:var(--ink)!important;box-shadow:0 1px 2px rgba(15,23,42,.05)!important;transition:transform .15s,border-color .2s,background .2s}
+.trnovo:hover,.trnovo:active{border-style:solid!important;border-color:var(--c)!important;background:color-mix(in srgb,var(--c) 5%,#fff)!important}
+.trnovo:active{transform:scale(.99)}
+.novoi{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font:900 26px/1 "Source Sans 3",sans-serif;color:#fff;background:var(--c);box-shadow:0 8px 16px -8px var(--c)}
+.novot{flex:1;min-width:0}.novot b{display:block;font-size:17px;font-weight:800}.novot small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+.trnovo .seta{color:var(--c);font-size:22px;font-weight:800}
+@media (min-width:601px){.novoi{width:52px;height:52px;font-size:30px;border-radius:15px}.novot b{font-size:19px}}
 </style>
 </body>
 </html>
