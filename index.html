@@ -75,7 +75,6 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
   <div class="aluno">
    <button class="av" id="hAv" aria-label="Abrir perfil"><span id="hAvI">C</span></button>
    <div class="alun"><small>Aluno</small><h1 id="hNome">Claudemir</h1><span class="imcc" id="hImcC">Complete seu perfil</span></div>
-   <button class="hojep" id="hHoje" aria-label="Abrir treino do dia"><span class="hl" id="hLetra">A</span><span><small id="hSub">Treino de hoje</small><b id="hTit">Treino A</b></span><i>›</i></button>
   </div>
   <div class="mets"><div><b id="mIdade">–</b><span>idade</span></div><div><b id="mPeso">–</b><span>peso</span></div><div><b id="mAlt">–</b><span>altura</span></div><div class="mimc"><b id="mImc">–</b><span>IMC</span></div></div>
   <div class="stats"><div><b id="sMes">0</b><span>treinos no mês</span></div><div><b id="sSem">0</b><span>nesta semana</span></div><div><b id="sTot">0</b><span>no total</span></div></div>
@@ -821,9 +820,7 @@ let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on'
 
 function feitas(L){let f=0,t=0;st.t[L].forEach(e=>e.s.forEach(s=>{t++;if(s.f)f++}));return[f,t]}
 
-function cab(){const L=st.prox;$('hLetra').textContent=L;$('hLetra').style.color=`var(--${L})`;$('hTit').textContent='Treino '+L;
- const ult=hist.length?hist[hist.length-1]:null;
- $('hSub').textContent=st.and&&st.and.l===L?'Em andamento':ult&&ult.data===hoje()?'Próximo (amanhã)':'Treino de hoje';
+function cab(){
  const d=new Date(),mes=dstr(d).slice(0,7);const ini=new Date(d);ini.setDate(d.getDate()-((d.getDay()+6)%7));const ini_s=dstr(ini);
  $('sMes').textContent=hist.filter(h=>h.data.startsWith(mes)).length;$('sSem').textContent=hist.filter(h=>h.data>=ini_s).length;$('sTot').textContent=hist.length}
 
@@ -965,7 +962,7 @@ $('mAnt').onclick=()=>{mesVer.setMonth(mesVer.getMonth()-1);cal()};$('mPro').onc
 
 function aba(c){const v=c===true?'cal':c||'tre';$('vTre').style.display=v==='tre'?'block':'none';$('vCal').style.display=v==='cal'?'block':'none';$('vPerf').style.display=v==='perf'?'block':'none';$('tTre').setAttribute('aria-selected',v==='tre');$('tCal').setAttribute('aria-selected',v==='cal');$('tPerf').setAttribute('aria-selected',v==='perf');if(v==='cal')cal();if(v==='perf')pTela()}
 $('tTre').onclick=()=>aba('tre');$('tCal').onclick=()=>aba('cal');$('tPerf').onclick=()=>aba('perf');
-$('hAv').onclick=()=>{aba('perf');$('navw').scrollIntoView({behavior:'smooth'})};$('hHoje').onclick=()=>{location.hash=st.prox};
+$('hAv').onclick=()=>{aba('perf');$('navw').scrollIntoView({behavior:'smooth'})};
 
 /* ===== Perfil do aluno ===== */
 const PK='fitPerfil';
