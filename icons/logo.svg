@@ -11,10 +11,12 @@
  <rect width="512" height="512" fill="url(#gb)"/>
  <rect width="512" height="512" fill="url(#st)"/>
  <g id="kb">
-  <path d="M148 250 C140 180 150 112 256 112 C362 112 372 180 364 250 L318 262 C322 200 318 162 256 162 C194 162 190 200 194 262 Z" fill="url(#m)"/>
-  <ellipse cx="256" cy="300" rx="128" ry="112" fill="url(#m)"/>
-  <rect x="168" y="388" width="176" height="20" rx="10" fill="#D89E00"/>
-  <ellipse cx="200" cy="262" rx="30" ry="16" fill="#fff" opacity=".45" transform="rotate(-35 200 262)"/>
+  <rect x="60" y="250" width="392" height="20" rx="10" fill="#fff"/>
+  <rect x="108" y="168" width="40" height="184" rx="14" fill="url(#m)"/>
+  <rect x="150" y="196" width="30" height="128" rx="12" fill="url(#m)"/>
+  <rect x="364" y="168" width="40" height="184" rx="14" fill="url(#m)"/>
+  <rect x="332" y="196" width="30" height="128" rx="12" fill="url(#m)"/>
+  <rect x="186" y="244" width="12" height="32" rx="5" fill="#cfd8e6"/><rect x="314" y="244" width="12" height="32" rx="5" fill="#cfd8e6"/>
  </g>
  <text x="256" y="462" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="54" fill="#fff" letter-spacing="2">FIT</text>
  <rect x="0" y="476" width="171" height="36" fill="#168821"/><rect x="171" y="476" width="170" height="36" fill="#FFCD07"/><rect x="341" y="476" width="171" height="36" fill="#1351B4"/>
