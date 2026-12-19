@@ -974,8 +974,16 @@ function cal(){const a=mesVer.getFullYear(),m=mesVer.getMonth();$('mTit').textCo
  $('grid').innerHTML=h;det()}
 function det(){const ss=hist.filter(h=>h.data===diaSel);
  $('det').innerHTML=`<h2 style="font-size:22px;text-transform:capitalize">${esc(fmtD(diaSel))}</h2>`+(ss.length?ss.map(s=>{const[f,t]=s.ex.reduce((a,e)=>[a[0]+e.s.filter(x=>x.f).length,a[1]+e.s.length],[0,0]);
-  return `<div class="sess" style="--c:var(--${s.l})"><h3>Treino ${esc(s.l)}</h3><div class="grp">${s.ini?esc(s.ini)+' às ':'Finalizado às '}${esc(s.fim)} · ${f}/${t} séries feitas</div><ul>${s.ex.map(e=>`<li><span>${esc(e.n)}</span><span>${e.s.map(x=>`${esc(x.r)}×${esc(x.k)}kg${x.f?'':'*'}`).join(' · ')}</span></li>`).join('')}</ul></div>`}).join('')+'<p class="grp">* série não marcada como feita</p>':'<div class="vazio">Nenhum treino gravado neste dia.</div>')}
+  return `<div class="sess" style="--c:var(--${s.l})"><h3>Treino ${esc(s.l)}</h3><div class="grp">${s.ini?esc(s.ini)+' às ':'Finalizado às '}${esc(s.fim)} · ${f}/${t} séries feitas</div><ul>${s.ex.map(e=>`<li><span>${esc(e.n)}</span><span>${e.s.map(x=>`${esc(x.r)}×${esc(x.k)}kg${x.f?'':'*'}`).join(' · ')}</span></li>`).join('')}</ul><div class="sessa"><button class="apg${apgId===s.id?' conf':''}" data-id="${esc(s.id)}">${apgId===s.id?'Toque de novo para apagar':'🗑 Apagar este registro'}</button></div></div>`}).join('')+'<p class="grp">* série não marcada como feita</p>':'<div class="vazio">Nenhum treino gravado neste dia.</div>')}
 $('grid').addEventListener('click',ev=>{const b=ev.target.closest('.dia[data-d]');if(!b)return;diaSel=b.dataset.d;cal()});
+let apgId=null;
+$('det').addEventListener('click',async ev=>{const b=ev.target.closest('.apg');if(!b)return;const id=b.dataset.id;
+ if(apgId!==id){apgId=id;det();return}
+ apgId=null;const i=hist.findIndex(h=>h.id===id);if(i<0){det();return}const r=hist[i];const ultimo=i===hist.length-1;
+ hist.splice(i,1);
+ if(ultimo&&!st.and&&st.prox===LET[(LET.indexOf(r.l)+1)%LET.length])st.prox=r.l;
+ salvar();cal();render();toast('Registro do Treino '+r.l+' apagado');
+ if(db&&dbPronto){try{await db.doc('historico/'+id).delete();sync('✓ Salvo')}catch(e){}}});
 $('mAnt').onclick=()=>{mesVer.setMonth(mesVer.getMonth()-1);cal()};$('mPro').onclick=()=>{mesVer.setMonth(mesVer.getMonth()+1);cal()};
 
 function aba(c){const v=c===true?'cal':c||'tre';$('vTre').style.display=v==='tre'?'block':'none';$('vCal').style.display=v==='cal'?'block':'none';$('vPerf').style.display=v==='perf'?'block':'none';$('tTre').setAttribute('aria-selected',v==='tre');$('tCal').setAttribute('aria-selected',v==='cal');$('tPerf').setAttribute('aria-selected',v==='perf');if(v==='cal')cal();if(v==='perf')pTela()}
@@ -1195,6 +1203,12 @@ addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest
 .novot{flex:1;min-width:0}.novot b{display:block;font-size:17px;font-weight:800}.novot small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
 .trnovo .seta{color:var(--c);font-size:22px;font-weight:800}
 @media (min-width:601px){.novoi{width:52px;height:52px;font-size:30px;border-radius:15px}.novot b{font-size:19px}}
+</style>
+<style>
+/* apagar registro do calendário */
+.sessa{display:flex;justify-content:flex-end;margin-top:10px}
+.apg{min-height:36px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid #f3c3be;color:#b42318;font-weight:700;font-size:13.5px;box-shadow:none}
+.apg.conf{background:#b42318;color:#fff;border-color:#b42318}
 </style>
 </body>
 </html>
