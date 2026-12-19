@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Academia · Claudemir</title>
-<meta name="claude:search" content="Academia de Claudemir: ficha de treino com os treinos A, B, C e D, cada um em sua própria tela. Cada exercício tem séries com repetições e peso editáveis e um check por série. Ao finalizar, o treino é gravado num calendário de histórico e o próximo treino da sequência fica marcado para o dia seguinte. Cada exercício traz um vídeo do YouTube embutido mostrando a execução.">
+<title>Claudemir FIT</title>
+<meta name="claude:search" content="Claudemir FIT: ficha de treino com os treinos A, B, C e D, cada um em sua própria tela. Cada exercício tem séries com repetições e peso editáveis e um check por série. Ao finalizar, o treino é gravado num calendário de histórico e o próximo treino da sequência fica marcado para o dia seguinte. Cada exercício traz um vídeo do YouTube embutido mostrando a execução.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#050d2b">
+<meta name="theme-color" content="#071D41">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Academia">
+<meta name="apple-mobile-web-app-title" content="Claudemir FIT">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef1fb,#0d1024);--card:light-dark(#ffffff,#171b38);--ink:light-dark(#141830,#eef0ff);--mut:light-dark(#5d6385,#a3a8cc);--line:light-dark(#dde2f3,#2a2f57);--blue:#1f3bdb;--deep:#13238f;--ok:#14a05a;--A:#1f3bdb;--B:#e8710a;--C:#12965a;--D:#8b3fd9}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -29,6 +29,25 @@ input{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1p
 </style>
 </head>
 <body>
+<div id="splash"><div class="spx"><span class="spl" id="spl"><img src="icons/icon-192.png" alt=""></span><h1 class="spt" id="spt">Claudemir <em>FIT</em></h1><div class="spb"><i></i></div><small class="sps">Carregando seus treinos…</small></div></div>
+<style>
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(700px 420px at 0 0,rgba(18,140,90,.35),transparent 70%),radial-gradient(700px 420px at 100% 100%,rgba(26,63,156,.5),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 16px),#071D41;color:#fff;transition:opacity .45s .35s}
+#splash.sai{opacity:0}
+#splash{animation:spFora .4s 5s forwards}@keyframes spFora{to{opacity:0;visibility:hidden}}
+.spx{display:flex;flex-direction:column;align-items:center;gap:14px}
+.spl{width:112px;height:112px;border-radius:30px;overflow:hidden;box-shadow:0 20px 50px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);animation:spIn .7s cubic-bezier(.3,1.4,.5,1) both;transform-origin:top left}
+.spl img{width:100%;height:100%;display:block}
+.spt{font:900 40px/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:-.01em;margin:0;animation:spUp .6s .15s both;transform-origin:top left;white-space:nowrap}
+.spt em,.brand em{font-style:normal;color:#FFCD07}
+.spb{width:180px;height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;animation:spUp .5s .3s both}
+.spb i{display:block;height:100%;width:40%;border-radius:9px;background:linear-gradient(90deg,#168821,#FFCD07,#1351B4);animation:spCarga 1s ease-in-out infinite}
+.sps{opacity:.75;font:600 14px "Source Sans 3",system-ui,sans-serif;animation:spUp .5s .4s both}
+#splash.voa .spb,#splash.voa .sps{opacity:0;transition:opacity .2s}
+#splash.voa .spl,#splash.voa .spt{transition:transform .75s cubic-bezier(.7,0,.2,1)}
+@keyframes spIn{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+@keyframes spUp{from{transform:translateY(16px);opacity:0}}
+@keyframes spCarga{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+</style>
 
 <style>
 header{background:radial-gradient(circle at 85% 10%,#4b63ff 0,transparent 45%),radial-gradient(circle at 10% 90%,#0b1670 0,transparent 50%),linear-gradient(135deg,var(--blue),var(--deep));color:#fff;padding:22px 0 64px;position:relative;overflow:hidden}
@@ -51,13 +70,14 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
 <header id="topo">
  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
  <div class="wrap">
-  <div class="top"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/></svg></span><span><b>Academia</b><i>Claudemir</i></span></div><span class="sync" id="sync">…</span></div>
+  <div class="top"><div class="brand" id="brand"><span class="logo"><img src="icons/icon-192.png" alt=""></span><span><b>Claudemir <em>FIT</em></b><i>Treinos A · B · C · D</i></span></div><span class="sync" id="sync">…</span></div>
   <div class="hoje"><div class="letra" id="hLetra">A</div><div><h1 id="hTit">Treino A</h1><p id="hSub">Próximo treino da sequência</p></div></div>
   <div class="stats"><div><b id="sMes">0</b><span>treinos no mês</span></div><div><b id="sSem">0</b><span>nesta semana</span></div><div><b id="sTot">0</b><span>no total</span></div></div>
  </div>
+ <div class="tri"></div>
 </header>
 <div class="wrap" id="navw"><nav role="tablist"><button id="tTre" role="tab" aria-selected="true">Treinos</button><button id="tCal" role="tab" aria-selected="false">Calendário</button></nav></div>
-<div class="wrap" id="instw"><div class="instc" id="instc" hidden><span class="instl"><img src="icons/icon-192.png" alt=""></span><div><b>Instale o app Academia</b><small>Abre em tela cheia e funciona sem internet</small></div><button id="inst">Instalar</button><button id="instx" aria-label="Agora não">✕</button></div></div>
+<div class="wrap" id="instw"><div class="instc" id="instc" hidden><span class="instl"><img src="icons/icon-192.png" alt=""></span><div><b>Instale o Claudemir FIT</b><small>Abre em tela cheia e funciona sem internet</small></div><button id="inst">Instalar</button><button id="instx" aria-label="Agora não">✕</button></div></div>
 
 <style>
 #vTre{padding:18px 0 30px}
@@ -366,6 +386,56 @@ input{background:#081127;border-color:#1a2a4e;color:var(--ink)}
 .popbar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,#22d3ee,#fb923c);transform-origin:left;animation:barra linear forwards}
 @keyframes barra{to{transform:scaleX(0)}}
 </style>
+<style>
+/* ===== Claudemir FIT — paleta do login SIB/ATER ===== */
+:root{color-scheme:dark;--navy:#071D41;--navy2:#0C2D63;--acc:#1351B4;--acc2:#2a6fd6;--verde:#168821;--amarelo:#FFCD07;
+--bg:#04122b;--card:#0b1f45;--card2:#10295a;--ink:#eef3fb;--mut:#9db0cc;--line:#1b3566;
+--A:#2a6fd6;--B:#1f9d55;--C:#f2b705;--D:#5b7cfa;
+--gA:linear-gradient(135deg,#2a6fd6,#0b3a86);--gB:linear-gradient(135deg,#25b061,#0b6b3a);--gC:linear-gradient(135deg,#FFD84A,#e0a800);--gD:linear-gradient(135deg,#6f8dff,#2a3f9e);
+--grad:linear-gradient(135deg,#2a6fd6,#0b3a86);--sh:0 14px 34px -14px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.3)}
+body,button,input{font-family:"Source Sans 3",system-ui,-apple-system,sans-serif}
+h1,h2,h3,.bad,.letra,.stats b,.pops b,.popc h3{font-family:"Source Sans 3",system-ui,sans-serif}
+body{background:radial-gradient(900px 420px at 0 0,rgba(18,140,90,.22),transparent 70%),radial-gradient(900px 420px at 100% 0,rgba(26,63,156,.35),transparent 70%),radial-gradient(800px 500px at 50% 100%,rgba(19,81,180,.18),transparent 70%),#04122b}
+header{background:radial-gradient(600px 300px at 0 0,rgba(18,140,90,.35),transparent 70%),radial-gradient(600px 300px at 100% 0,rgba(42,111,214,.4),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 16px),#071D41;box-shadow:0 14px 34px -14px rgba(7,29,65,.8)}
+.blob{display:none}
+.tri{position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#168821 0 33.3%,#FFCD07 33.3% 66.6%,#1351B4 66.6%)}
+.logo{width:44px;height:44px;border-radius:13px;overflow:hidden;padding:0;background:none;box-shadow:0 6px 16px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.14);animation:none}
+.logo img{width:100%;height:100%;display:block}
+.brand b{font:900 21px/1 "Source Sans 3",sans-serif}.brand i{opacity:.75}
+.letra{color:var(--navy2)}
+.hoje h1{background-image:linear-gradient(90deg,#fff,#dbe7ff)}
+.stats div{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
+nav{background:rgba(11,31,69,.9);border:1px solid var(--line);backdrop-filter:blur(10px)}
+nav button[aria-selected=true]{background:var(--grad);box-shadow:0 8px 22px -6px rgba(42,111,214,.8)}
+.tr,.ex,.cal,.sess{background:linear-gradient(160deg,rgba(16,41,90,.95),rgba(11,31,69,.95));border:1px solid var(--line)}
+.tr[style*="--C"] .bad,.tbar[style*="--C"],.fbar[style*="--C"] .fin,.tag:where(.tr[style*="--C"] *){color:#071D41}
+.tbar[style*="--C"] .volt{color:#071D41;border-color:rgba(7,29,65,.3);background:rgba(255,255,255,.35)}
+.tbar{background:var(--g),#071D41}
+input{background:#071733;border-color:#1b3566}
+.mini,.sec,.volt2{background:#0a1c3e;border-color:var(--line)}
+.chk{background:#071733;border-color:#244278}
+.chk.on{background:linear-gradient(135deg,#25b061,#0b6b3a);box-shadow:0 8px 18px -6px rgba(31,157,85,.8)}
+.ex.ok{background:linear-gradient(160deg,#0d3a2a,#0b1f45);box-shadow:0 0 0 2px #25b061,0 14px 30px -14px rgba(37,176,97,.7)}
+.prog{background:#06142f}
+.fbar{background:rgba(7,23,51,.9)}
+.dia{background:#0a1c3e}.dia.sel{background:var(--grad)}
+.instc{background:radial-gradient(300px 120px at 0 0,rgba(18,140,90,.45),transparent 70%),linear-gradient(120deg,#0C2D63,#1351B4)}
+#inst{color:#071D41;background:#FFCD07}
+.toast{background:linear-gradient(135deg,#0C2D63,#1351B4)}
+.popc{background:radial-gradient(300px 160px at 0 0,rgba(18,140,90,.4),transparent 70%),linear-gradient(160deg,#0C2D63,#071D41);box-shadow:0 30px 60px -20px rgba(0,0,0,.85),0 0 60px -12px rgba(42,111,214,.6)}
+.popc::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#168821 0 33.3%,#FFCD07 33.3% 66.6%,#1351B4 66.6%)}
+.popc h3{background-image:linear-gradient(90deg,#fff,#cfe0ff,#FFCD07)}
+.popb{background:var(--grad);box-shadow:0 12px 26px -10px rgba(42,111,214,.9)}
+.popbar{background:linear-gradient(90deg,#168821,#FFCD07,#1351B4)}
+.flut{color:#FFCD07}
+.brand.esconde{visibility:hidden}
+.vers{position:relative;margin:14px 0 4px;padding:16px 16px 14px 18px;border-radius:20px;background:radial-gradient(260px 120px at 100% 0,rgba(255,205,7,.18),transparent 70%),linear-gradient(150deg,#0C2D63,#071D41);border:1px solid rgba(255,205,7,.35);box-shadow:0 12px 30px -14px rgba(255,205,7,.35);overflow:hidden;animation:sobe .5s both}
+.vers::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#168821,#FFCD07,#1351B4)}
+.versk{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#071D41;background:#FFCD07;padding:2px 9px;border-radius:99px}
+.vers blockquote{margin:8px 0 6px;font:700 19px/1.3 "Source Sans 3",sans-serif;color:#fff}
+.vers figcaption{font-size:13px;font-weight:700;color:#FFCD07}
+
+</style>
 <script>
 {
 const LET=['A','B','C','D'];
@@ -426,7 +496,7 @@ function trHTML(L){const[f,t]=feitas(L);const and=st.and&&st.and.l===L;
 function telaHTML(L){const[f,t]=feitas(L);const ed=editando.has(L);const nx=LET[(LET.indexOf(L)+1)%4];
  return `<div class="tbar" style="--c:var(--${L})"><div class="wrap"><button class="volt" data-a="voltar" aria-label="Voltar para a lista de treinos">← Voltar</button><div><h2>Treino ${L}</h2><div class="tsub">${GRUPOS[L]} · <span class="cnt">${f}/${t}</span> séries</div></div></div></div>
  <div class="prog" style="--c:var(--${L})"><i style="width:${t?f/t*100:0}%"></i></div>
- <div class="wrap tela" style="--c:var(--${L})">${st.t[L].map((e,i)=>exHTML(L,e,i,ed)).join('')}
+ <div class="wrap tela" style="--c:var(--${L})">${(v=>`<figure class="vers"><span class="versk">Palavra do dia</span><blockquote>“${esc(v[0])}”</blockquote><figcaption>${esc(v[1])} · ACF</figcaption></figure>`)(versDia())}${st.t[L].map((e,i)=>exHTML(L,e,i,ed)).join('')}
  ${ed?`<div class="ser"><button class="mini" data-a="add" data-l="${L}">＋ Adicionar exercício</button></div>`:''}
  <div class="acoes"><button class="sec" data-a="ed" data-l="${L}">${ed?'Concluir edição':'Editar exercícios'}</button>${st.prox!==L?`<button class="sec" data-a="hj" data-l="${L}">Fazer este hoje</button>`:''}${f?`<button class="sec" data-a="lim" data-l="${L}">Limpar checks</button>`:''}</div>
  ${confirmando===L?`<div class="conf" id="conf"><p>Finalizar o Treino ${L} com <b>${f} de ${t}</b> séries feitas? Ele será gravado no calendário de hoje e o próximo passa a ser o Treino ${nx}.</p><div class="ser"><button class="fin" data-a="ok" data-l="${L}">Sim, finalizar</button><button class="sec" data-a="nao">Cancelar</button></div></div>`:''}
@@ -491,17 +561,20 @@ async function finalizar(L){const ini=st.and&&st.and.l===L?st.and.ini:null;const
  if(db&&dbPronto){try{await db.doc('historico/'+rec.id).set({j:JSON.stringify(rec)});sync('✓ Salvo')}catch(e){sync('✓ Salvo')}}}
 
 
-const FRASES=['Mandou bem, Claudemir!','Isso é constância. Continue!','Mais forte a cada série!','Foco e disciplina. Show!','Um passo de cada vez, e você está indo longe!','Disciplina vence a motivação. Parabéns!','Hoje melhor que ontem!','Posso todas as coisas em Cristo que me fortalece. — Filipenses 4:13 (ACF)','Corpo cuidado, mente leve. Segue firme!','Ninguém treina por você. E você veio!'];
+const VERS=[["Posso todas as coisas em Cristo que me fortalece.", "Filipenses 4:13"], ["O meu Deus, segundo as suas riquezas, suprirá todas as vossas necessidades em glória, por Cristo Jesus.", "Filipenses 4:19"], ["Aquele que em vós começou a boa obra a aperfeiçoará até ao dia de Jesus Cristo.", "Filipenses 1:6"], ["Dá força ao cansado, e multiplica as forças ao que não tem nenhum vigor.", "Isaías 40:29"], ["Os que esperam no Senhor renovarão as forças, subirão com asas como águias.", "Isaías 40:31"], ["Não temas, porque eu sou contigo; não te assombres, porque eu sou teu Deus.", "Isaías 41:10"], ["Eu, o Senhor teu Deus, te tomo pela tua mão direita; e te digo: Não temas, que eu te ajudo.", "Isaías 41:13"], ["Quando passares pelas águas estarei contigo.", "Isaías 43:2"], ["A minha benignidade não se desviará de ti.", "Isaías 54:10"], ["Tu conservarás em paz aquele cuja mente está firme em ti; porque ele confia em ti.", "Isaías 26:3"], ["O Senhor te guiará continuamente.", "Isaías 58:11"], ["Eis que Deus é a minha salvação; nele confiarei, e não temerei.", "Isaías 12:2"], ["A palavra de nosso Deus subsiste eternamente.", "Isaías 40:8"], ["Esforça-te, e tem bom ânimo; não temas, nem te espantes; porque o Senhor teu Deus é contigo.", "Josué 1:9"], ["Ele não te deixará nem te desamparará.", "Deuteronômio 31:6"], ["O Senhor, pois, é aquele que vai adiante de ti; ele será contigo.", "Deuteronômio 31:8"], ["É Deus o que me cinge de força e aperfeiçoa o meu caminho.", "Salmos 18:32"], ["O Senhor é a minha força e o meu escudo.", "Salmos 28:7"], ["Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.", "Salmos 46:1"], ["O Senhor é o meu pastor, nada me faltará.", "Salmos 23:1"], ["Não temeria mal algum, porque tu estás comigo.", "Salmos 23:4"], ["O Senhor é a minha luz e a minha salvação; a quem temerei?", "Salmos 27:1"], ["Provai, e vede que o Senhor é bom.", "Salmos 34:8"], ["Deleita-te também no Senhor, e te concederá os desejos do teu coração.", "Salmos 37:4"], ["Entrega o teu caminho ao Senhor; confia nele, e ele o fará.", "Salmos 37:5"], ["Lança o teu cuidado sobre o Senhor, e ele te susterá.", "Salmos 55:22"], ["Aos seus anjos dará ordem a teu respeito, para te guardarem em todos os teus caminhos.", "Salmos 91:11"], ["Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará.", "Salmos 91:1"], ["O meu socorro vem do Senhor que fez o céu e a terra.", "Salmos 121:2"], ["O Senhor guardará a tua entrada e a tua saída, desde agora e para sempre.", "Salmos 121:8"], ["Este é o dia que fez o Senhor; regozijemo-nos, e alegremo-nos nele.", "Salmos 118:24"], ["Deus é a fortaleza do meu coração, e a minha porção para sempre.", "Salmos 73:26"], ["Só ele é a minha rocha e a minha salvação.", "Salmos 62:2"], ["Instruir-te-ei, e ensinar-te-ei o caminho que deves seguir.", "Salmos 32:8"], ["Tenho posto o Senhor continuamente diante de mim.", "Salmos 16:8"], ["Bendize, ó minha alma, ao Senhor, e não te esqueças de nenhum de seus benefícios.", "Salmos 103:2"], ["O choro pode durar uma noite, mas a alegria vem pela manhã.", "Salmos 30:5"], ["Não negará bem algum aos que andam na retidão.", "Salmos 84:11"], ["O Senhor aperfeiçoará o que me toca.", "Salmos 138:8"], ["Perto está o Senhor de todos os que o invocam.", "Salmos 145:18"], ["Sara os quebrantados de coração, e lhes ata as suas feridas.", "Salmos 147:3"], ["Em paz também me deitarei e dormirei, porque só tu, Senhor, me fazes habitar em segurança.", "Salmos 4:8"], ["Lâmpada para os meus pés é tua palavra, e luz para o meu caminho.", "Salmos 119:105"], ["O Senhor é a minha rocha, e o meu lugar forte, e o meu libertador.", "Salmos 18:2"], ["Os que confiam no Senhor serão como o monte de Sião, que não se abala.", "Salmos 125:1"], ["Confia no Senhor de todo o teu coração.", "Provérbios 3:5"], ["Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.", "Provérbios 3:6"], ["Confia ao Senhor as tuas obras, e teus pensamentos serão estabelecidos.", "Provérbios 16:3"], ["Torre forte é o nome do Senhor; a ela correrá o justo, e estará em alto refúgio.", "Provérbios 18:10"], ["Sete vezes cairá o justo, e se levantará.", "Provérbios 24:16"], ["A alegria do Senhor é a vossa força.", "Neemias 8:10"], ["O Senhor pelejará por vós, e vos calareis.", "Êxodo 14:14"], ["O Senhor é a minha força, e o meu cântico.", "Êxodo 15:2"], ["O Senhor te abençoe e te guarde.", "Números 6:24"], ["Eu bem sei os pensamentos que tenho a vosso respeito: pensamentos de paz, e não de mal.", "Jeremias 29:11"], ["Clama a mim, e responder-te-ei.", "Jeremias 33:3"], ["Bendito o homem que confia no Senhor, e cuja esperança é o Senhor.", "Jeremias 17:7"], ["As suas misericórdias não têm fim; novas são cada manhã.", "Lamentações 3:22-23"], ["O Senhor é bom, ele serve de fortaleza no dia da angústia.", "Naum 1:7"], ["O Senhor teu Deus, o poderoso, está no meio de ti.", "Sofonias 3:17"], ["O Senhor Deus é a minha força.", "Habacuque 3:19"], ["Não por força nem por violência, mas sim pelo meu Espírito, diz o Senhor.", "Zacarias 4:6"], ["Buscai primeiro o reino de Deus, e a sua justiça, e todas estas coisas vos serão acrescentadas.", "Mateus 6:33"], ["Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.", "Mateus 11:28"], ["Eu estou convosco todos os dias, até a consumação dos séculos.", "Mateus 28:20"], ["Para Deus todas as coisas são possíveis.", "Mateus 19:26"], ["Pedi, e dar-se-vos-á; buscai, e encontrareis; batei, e abrir-se-vos-á.", "Mateus 7:7"], ["Tudo é possível ao que crê.", "Marcos 9:23"], ["Para Deus nada é impossível.", "Lucas 1:37"], ["Deixo-vos a paz, a minha paz vos dou.", "João 14:27"], ["Tende bom ânimo, eu venci o mundo.", "João 16:33"], ["Eu vim para que tenham vida, e a tenham com abundância.", "João 10:10"], ["Não se turbe o vosso coração; credes em Deus, crede também em mim.", "João 14:1"], ["Se, pois, o Filho vos libertar, verdadeiramente sereis livres.", "João 8:36"], ["Todas as coisas contribuem juntamente para o bem daqueles que amam a Deus.", "Romanos 8:28"], ["Se Deus é por nós, quem será contra nós?", "Romanos 8:31"], ["Em todas estas coisas somos mais do que vencedores, por aquele que nos amou.", "Romanos 8:37"], ["O Deus de esperança vos encha de todo o gozo e paz em crença.", "Romanos 15:13"], ["Fiel é Deus, que vos não deixará tentar acima do que podeis.", "1 Coríntios 10:13"], ["O vosso trabalho não é vão no Senhor.", "1 Coríntios 15:58"], ["Fazei tudo para glória de Deus.", "1 Coríntios 10:31"], ["O vosso corpo é o templo do Espírito Santo, que habita em vós.", "1 Coríntios 6:19"], ["A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza.", "2 Coríntios 12:9"], ["Se alguém está em Cristo, nova criatura é.", "2 Coríntios 5:17"], ["O interior, contudo, se renova de dia em dia.", "2 Coríntios 4:16"], ["Não nos cansemos de fazer bem, porque a seu tempo ceifaremos, se não houvermos desfalecido.", "Gálatas 6:9"], ["Fortalecei-vos no Senhor e na força do seu poder.", "Efésios 6:10"], ["Ele é poderoso para fazer tudo muito mais abundantemente além daquilo que pedimos ou pensamos.", "Efésios 3:20"], ["Tudo quanto fizerdes, fazei-o de todo o coração, como ao Senhor.", "Colossenses 3:23"], ["Fiel é o Senhor, que vos confirmará, e guardará do maligno.", "2 Tessalonicenses 3:3"], ["A piedade para tudo é proveitosa, tendo a promessa da vida presente e da que há de vir.", "1 Timóteo 4:8"], ["Deus não nos deu o espírito de temor, mas de fortaleza, e de amor, e de moderação.", "2 Timóteo 1:7"], ["Não te deixarei, nem te desampararei.", "Hebreus 13:5"], ["Corramos com paciência a carreira que nos está proposta.", "Hebreus 12:1"], ["Cheguemos, pois, com confiança ao trono da graça.", "Hebreus 4:16"], ["Fiel é o que prometeu.", "Hebreus 10:23"], ["Se algum de vós tem falta de sabedoria, peça-a a Deus, e ser-lhe-á dada.", "Tiago 1:5"], ["Chegai-vos a Deus, e ele se chegará a vós.", "Tiago 4:8"], ["Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.", "1 Pedro 5:7"], ["Maior é o que está em vós do que o que está no mundo.", "1 João 4:4"], ["Esta é a vitória que vence o mundo, a nossa fé.", "1 João 5:4"], ["Amado, desejo que te vá bem em todas as coisas, e que tenhas saúde.", "3 João 1:2"], ["Deus limpará de seus olhos toda a lágrima.", "Apocalipse 21:4"]];
+function versDia(){const d=hoje();let x=0;for(const c of d)x=(x*31+c.charCodeAt(0))>>>0;return VERS[x%VERS.length]}
+
+const FRASES=['Mandou bem, Claudemir FIT!','Isso é constância. Continue!','Mais forte a cada série!','Foco e disciplina. Show!','Um passo de cada vez, e você está indo longe!','Disciplina vence a motivação. Parabéns!','Hoje melhor que ontem!','Posso todas as coisas em Cristo que me fortalece. — Filipenses 4:13 (ACF)','Corpo cuidado, mente leve. Segue firme!','Ninguém treina por você. E você veio!'];
 const frase=()=>FRASES[Math.floor(Math.random()*FRASES.length)];
 function flutua(el,txt){const r=el.getBoundingClientRect();const s=document.createElement('span');s.className='flut';s.textContent=txt;s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1100)}
-function burst(el){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;el.classList.remove('vibra');void el.offsetWidth;el.classList.add('vibra');const r=el.getBoundingClientRect();const cs=['#38bdf8','#22d3ee','#fb923c','#fdba74','#3b82f6'];for(let i=0;i<18;i++){const s=document.createElement('span');s.className='faisca';const a=Math.random()*Math.PI*2,d=60+Math.random()*70;s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+40)+'px';s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');s.style.background=cs[i%cs.length];document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
+function burst(el){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;el.classList.remove('vibra');void el.offsetWidth;el.classList.add('vibra');const r=el.getBoundingClientRect();const cs=['#FFCD07','#25b061','#2a6fd6','#ffffff','#1351B4'];for(let i=0;i<18;i++){const s=document.createElement('span');s.className='faisca';const a=Math.random()*Math.PI*2,d=60+Math.random()*70;s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+40)+'px';s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');s.style.background=cs[i%cs.length];document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
 let popT,popH;function celebra(o){clearTimeout(popT);clearTimeout(popH);const p=$('pop');
  p.innerHTML=`<div class="popc" role="dialog" aria-live="polite"><div class="popi">${o.ic}</div><h3>${esc(o.t)}</h3><p class="popm">${esc(o.m)}</p>${o.stats?`<div class="pops">${o.stats.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`:''}${o.extra?`<p class="pope">${esc(o.extra)}</p>`:''}${o.bt?`<button class="popb">${esc(o.bt)}</button>`:''}${o.auto?'<i class="popbar"></i>':''}</div>`;
  p.hidden=false;requestAnimationFrame(()=>p.classList.add('on'));if(o.conf)confete();
  const fechar=()=>{p.classList.remove('on');popH=setTimeout(()=>{p.hidden=true},250)};
  p.onclick=ev=>{if(ev.target.closest('.popb')){if(o.fn){o.fn()}else fechar();return}if(!o.bt||ev.target===p)fechar()};
  if(o.auto){p.querySelector('.popbar').style.animationDuration=o.auto+'ms';popT=setTimeout(fechar,o.auto)}}
-function confete(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cs=['#2563eb','#06b6d4','#ffb38a','#22d3ee','#ff7f6b','#93c5fd'];for(let i=0;i<70;i++){const s=document.createElement('span');s.className='confete';s.style.left=Math.random()*100+'vw';s.style.background=cs[i%cs.length];s.style.animationDuration=(1.6+Math.random()*1.6)+'s';s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3800)}}
+function confete(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cs=['#168821','#FFCD07','#1351B4','#2a6fd6','#25b061','#ffffff'];for(let i=0;i<70;i++){const s=document.createElement('span');s.className='confete';s.style.left=Math.random()*100+'vw';s.style.background=cs[i%cs.length];s.style.animationDuration=(1.6+Math.random()*1.6)+'s';s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3800)}}
 function cal(){const a=mesVer.getFullYear(),m=mesVer.getMonth();$('mTit').textContent=mesVer.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
  const por={};hist.forEach(h=>(por[h.data]=por[h.data]||[]).push(h.l));
  const off=(new Date(a,m,1).getDay()+6)%7,nd=new Date(a,m+1,0).getDate();let h=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d=>`<div class="dow">${d}</div>`).join('');
@@ -526,7 +599,7 @@ let pedido=null;const naoMostrar=()=>{try{return localStorage.getItem('instNao')
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;if(!naoMostrar())$('instc').hidden=false});
 $('inst').onclick=async()=>{if(!pedido)return;pedido.prompt();await pedido.userChoice;pedido=null;$('instc').hidden=true};
 $('instx').onclick=()=>{$('instc').hidden=true;try{localStorage.setItem('instNao','1')}catch(e){}};
-addEventListener('appinstalled',()=>{$('instc').hidden=true;toast('App instalado! Procure o ícone Academia no celular')});sync('✓ Salvo');
+addEventListener('appinstalled',()=>{$('instc').hidden=true;toast('App instalado! Procure o ícone Claudemir FIT no celular')});sync('✓ Salvo');
 
 (async()=>{const timer=setTimeout(()=>{if(!dbPronto)sync('✓ Salvo')},10000);
  try{db=await window.claude?.use?.('db');if(!db){clearTimeout(timer);return}
@@ -540,6 +613,17 @@ addEventListener('appinstalled',()=>{$('instc').hidden=true;toast('App instalado
   if(!sn.exists&&sn.metadata?.fromCache===false&&(hist.length||localStorage.getItem(KEY)))enviar();
   for(const r of faltam){try{await db.doc('historico/'+r.id).set({j:JSON.stringify(r)})}catch(e){}}
  }catch(e){clearTimeout(timer);sync('✓ Salvo')}})();
+
+(function(){const sp=$('splash');if(!sp)return;const br=$('brand');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ br.classList.add('esconde');
+ const fim=()=>{br.classList.remove('esconde');sp.classList.add('sai');setTimeout(()=>sp.remove(),900)};
+ setTimeout(()=>{
+  if(rm||cur||getComputedStyle($('topo')).display==='none'){fim();return}
+  const L1=$('spl'),T1=$('spt'),L2=br.querySelector('.logo'),T2=br.querySelector('b');
+  const a=L1.getBoundingClientRect(),b=L2.getBoundingClientRect(),c=T1.getBoundingClientRect(),d=T2.getBoundingClientRect();
+  L1.style.animation='none';T1.style.animation='none';sp.classList.add('voa');
+  requestAnimationFrame(()=>{L1.style.transform=`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width})`;T1.style.transform=`translate(${d.left-c.left}px,${d.top-c.top}px) scale(${d.height/c.height})`});
+  setTimeout(fim,760)},1500)})();
 }
 </script>
 </body>
