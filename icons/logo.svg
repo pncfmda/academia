@@ -10,14 +10,9 @@
  <rect width="512" height="512" fill="url(#gv)"/>
  <rect width="512" height="512" fill="url(#gb)"/>
  <rect width="512" height="512" fill="url(#st)"/>
- <g id="kb">
-  <rect x="60" y="250" width="392" height="20" rx="10" fill="#fff"/>
-  <rect x="108" y="168" width="40" height="184" rx="14" fill="url(#m)"/>
-  <rect x="150" y="196" width="30" height="128" rx="12" fill="url(#m)"/>
-  <rect x="364" y="168" width="40" height="184" rx="14" fill="url(#m)"/>
-  <rect x="332" y="196" width="30" height="128" rx="12" fill="url(#m)"/>
-  <rect x="186" y="244" width="12" height="32" rx="5" fill="#cfd8e6"/><rect x="314" y="244" width="12" height="32" rx="5" fill="#cfd8e6"/>
+ <g id="kb" transform="translate(256 250) scale(1.28) translate(-256 -262)">
+  <path d="M256 384 C120 300 92 230 110 182 C130 128 206 118 256 176 C306 118 382 128 402 182 C420 230 392 300 256 384 Z" fill="url(#m)"/>
+  <polyline points="96,262 186,262 212,214 244,318 272,232 292,262 416,262" fill="none" stroke="#0C2D63" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
  </g>
- <text x="256" y="462" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="54" fill="#fff" letter-spacing="2">FIT</text>
  <rect x="0" y="476" width="171" height="36" fill="#168821"/><rect x="171" y="476" width="170" height="36" fill="#FFCD07"/><rect x="341" y="476" width="171" height="36" fill="#1351B4"/>
 </svg>
