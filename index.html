@@ -1090,5 +1090,24 @@ addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest
 .tr.prox .tag:not(.and)::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:ponto 1.6s ease-in-out infinite}
 @keyframes ponto{50%{opacity:.35}}
 </style>
+<style>
+/* cabeçalho: logo e nome centralizados, dados proporcionais */
+.top{position:relative;justify-content:center!important}
+.top .sync{position:absolute;right:0;top:0}
+.brand{flex-direction:column;align-items:center;text-align:center;gap:8px!important;margin:0 auto}
+.brand .logo{width:64px!important;height:64px!important;border-radius:18px!important}
+.brand b{font-size:26px!important;line-height:1.05!important}
+.brand i{font-size:13px!important;margin-top:2px!important;letter-spacing:.06em}
+.aluno{margin-top:16px;padding:10px 12px;gap:12px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.av{width:58px!important;height:58px!important;font-size:21px!important}
+.alun h1{font-size:20px!important}
+.mets{grid-template-columns:repeat(4,1fr)!important;gap:8px!important;margin-top:10px!important}
+.mets div{min-height:52px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6px 4px!important;border-radius:14px!important}
+.mets b{font-size:16px!important}
+.stats{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important;margin-top:8px!important}
+.stats div{justify-content:center;align-items:baseline;min-height:36px;padding:6px 8px!important;border-radius:14px!important;text-align:center}
+@media (min-width:700px){.brand .logo{width:72px!important;height:72px!important;border-radius:20px!important}.brand b{font-size:30px!important}.av{width:64px!important;height:64px!important}.mets div{min-height:58px}.mets b{font-size:18px!important}}
+@media (max-width:370px){.stats span{font-size:10px!important}.mets b{font-size:14px!important}}
+</style>
 </body>
 </html>
