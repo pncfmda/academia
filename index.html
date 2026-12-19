@@ -33,7 +33,7 @@ input{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1p
 <style>
 #splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(700px 420px at 0 0,rgba(18,140,90,.35),transparent 70%),radial-gradient(700px 420px at 100% 100%,rgba(26,63,156,.5),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 16px),#071D41;color:#fff;transition:opacity .4s .6s}
 #splash.sai{opacity:0}
-#splash{animation:spFora .4s 7.5s forwards}@keyframes spFora{to{opacity:0;visibility:hidden}}
+#splash{animation:spFora .4s 5.5s forwards}@keyframes spFora{to{opacity:0;visibility:hidden}}
 .spx{display:flex;flex-direction:column;align-items:center;gap:14px}
 .spl{width:112px;height:112px;border-radius:30px;overflow:hidden;box-shadow:0 20px 50px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);animation:spIn .7s cubic-bezier(.3,1.4,.5,1) both;transform-origin:top left}
 .spl img{width:100%;height:100%;display:block}
@@ -43,7 +43,7 @@ input{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1p
 .spb i{display:block;height:100%;width:40%;border-radius:9px;background:linear-gradient(90deg,#168821,#FFCD07,#1351B4);animation:spCarga 1s ease-in-out infinite}
 .sps{opacity:.75;font:600 14px "Source Sans 3",system-ui,sans-serif;animation:spUp .5s .4s both}
 #splash.voa .spb,#splash.voa .sps{opacity:0;transition:opacity .2s}
-#splash.voa .spl,#splash.voa .spt{transition:transform 1s cubic-bezier(.7,0,.2,1)}
+#splash.voa .spl,#splash.voa .spt{transition:transform .8s cubic-bezier(.7,0,.2,1)}
 @keyframes spIn{from{transform:scale(.4) rotate(-12deg);opacity:0}}
 @keyframes spUp{from{transform:translateY(16px);opacity:0}}
 @keyframes spCarga{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
@@ -71,7 +71,7 @@ nav button[aria-selected=true]{background:#ffb703;color:#1a1300}
 <header id="topo">
  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
  <div class="wrap">
-  <div class="top"><div class="brand" id="brand"><span class="logo"><img src="icons/icon-192.png" alt=""></span><span><b>Claudemir <em>FIT</em></b><i>Treinos A · B · C · D</i></span></div><span class="sync" id="sync">…</span></div>
+  <div class="top"><div class="brand" id="brand"><span class="logo"><img src="icons/icon-192.png" alt=""></span><span><b>Claudemir <em>FIT</em></b><i>Treinos A · B · C · D</i></span></div><span class="sync" id="sync" hidden>…</span></div>
   <div class="hoje"><div class="letra" id="hLetra">A</div><div><h1 id="hTit">Treino A</h1><p id="hSub">Próximo treino da sequência</p></div></div>
   <div class="stats"><div><b id="sMes">0</b><span>treinos no mês</span></div><div><b id="sSem">0</b><span>nesta semana</span></div><div><b id="sTot">0</b><span>no total</span></div></div>
  </div>
@@ -665,6 +665,13 @@ header::before{content:"";position:absolute;inset:-50% -20%;background:linear-gr
 .vers figcaption{font-size:11.5px;padding:3px 12px;color:#fff;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);box-shadow:none}
 .vers figcaption small{color:#4ADE80}
 .vers .vbar{height:3px;background:linear-gradient(90deg,#1351B4,#168821,#34d399,#1351B4);background-size:300% 100%}
+
+/* banner: logo e nome maiores, sem selo de salvo */
+#sync{display:none!important}
+.brand{gap:14px}
+.brand .logo{width:60px;height:60px;border-radius:17px}
+.brand b{font-size:28px;letter-spacing:-.015em}
+.brand i{font-size:14px;margin-top:4px}
 /* exercício recolhível */
 .exh[data-a=tog]{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;padding-right:22px}
 .exseta{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:20px;color:var(--mut);transition:transform .3s;line-height:1}
@@ -756,7 +763,7 @@ function exHTML(L,e,i,ed){const un=isAer(e)?'min':'rep';const ok=e.s.length&&e.s
  <div class="row cab"><span>Série</span><span>${un==='min'?'Minutos':'Repetições'}</span><span>${un==='min'?'Nível':'Peso (kg)'}</span><span>Feito</span></div>
  ${e.s.map((s,j)=>`<div class="row" data-j="${j}"><span class="n">${j+1}</span><input inputmode="numeric" data-f="r" value="${esc(s.r)}" aria-label="${un} da série ${j+1}"><input inputmode="decimal" data-f="k" value="${esc(s.k)}" aria-label="Peso da série ${j+1}"><button class="chk${s.f?' on':''}" data-a="chk" aria-pressed="${s.f}" aria-label="Série ${j+1} feita">✓</button></div>`).join('')}
  <div class="ser"><button class="mini" data-a="mais">＋ Série</button><button class="mini" data-a="menos">− Série</button></div>
- ${(id=>id?`<div class="ytw"><div class="yt"><button class="ytb" data-a="play" data-id="${id}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)" aria-label="Assistir vídeo: ${esc(e.n)}"><span>▶</span></button></div><span class="ytl">Demonstração de até 20 s · <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">ver no YouTube ↗</a></span></div>`:`<a class="vid" href="${esc(busca(e))}" target="_blank" rel="noopener">▶ Procurar vídeo no YouTube</a>`)(vidId(e))}</div></div></div>`}
+ ${(id=>id?`<div class="ytw"><div class="yt"><button class="ytb" data-a="play" data-id="${id}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)" aria-label="Assistir vídeo: ${esc(e.n)}"><span>▶</span></button></div><span class="ytl">Demonstração de até 20 s</span></div>`:`<a class="vid" href="${esc(busca(e))}" target="_blank" rel="noopener">▶ Procurar vídeo no YouTube</a>`)(vidId(e))}</div></div></div>`}
 
 function trHTML(L){const[f,t]=feitas(L);const and=st.and&&st.and.l===L;
  return `<article class="tr${st.prox===L?' prox':''}" style="--c:var(--${L})">
@@ -930,7 +937,7 @@ addEventListener('appinstalled',()=>{$('instc').hidden=true;toast('App instalado
   for(const r of faltam){try{await db.doc('historico/'+r.id).set({j:JSON.stringify(r)})}catch(e){}}
  }catch(e){clearTimeout(timer);sync('✓ Salvo')}})();
 
-(function(){const sp=$('splash');if(!sp)return;{const t0=performance.now(),msgs=['Preparando seus treinos…','Carregando exercícios…','Buscando a Palavra do dia…','Tudo pronto!'];const tick=()=>{const p=Math.min(1,(performance.now()-t0)/4000);const e=p;if($('spPct'))$('spPct').textContent=Math.round(e*100)+'%';if($('spMsg'))$('spMsg').textContent=msgs[Math.min(3,Math.floor(p*4))];if(p<1&&document.getElementById('splash'))requestAnimationFrame(tick)};requestAnimationFrame(tick)}const br=$('brand');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function(){const sp=$('splash');if(!sp)return;{const t0=performance.now(),msgs=['Preparando seus treinos…','Carregando exercícios…','Buscando a Palavra do dia…','Tudo pronto!'];const tick=()=>{const p=Math.min(1,(performance.now()-t0)/2500);const e=p;if($('spPct'))$('spPct').textContent=Math.round(e*100)+'%';if($('spMsg'))$('spMsg').textContent=msgs[Math.min(3,Math.floor(p*4))];if(p<1&&document.getElementById('splash'))requestAnimationFrame(tick)};requestAnimationFrame(tick)}const br=$('brand');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  br.classList.add('esconde');
  const fim=()=>{br.classList.remove('esconde');sp.classList.add('sai');setTimeout(()=>sp.remove(),900)};
  setTimeout(()=>{
@@ -939,7 +946,7 @@ addEventListener('appinstalled',()=>{$('instc').hidden=true;toast('App instalado
   const a=L1.getBoundingClientRect(),b=L2.getBoundingClientRect(),c=T1.getBoundingClientRect(),d=T2.getBoundingClientRect();
   L1.style.animation='none';T1.style.animation='none';sp.classList.add('voa');
   requestAnimationFrame(()=>{L1.style.transform=`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width})`;T1.style.transform=`translate(${d.left-c.left}px,${d.top-c.top}px) scale(${d.height/c.height})`});
-  setTimeout(fim,1000)},4000)})();
+  setTimeout(fim,800)},2500)})();
 addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest('.tr,.ex');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px')},{passive:true});
 
 }
